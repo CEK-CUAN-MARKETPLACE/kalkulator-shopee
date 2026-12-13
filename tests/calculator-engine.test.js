@@ -162,3 +162,34 @@ test("urutan aplikasi dimulai dari pengaturan toko dan nomor bagian berurutan", 
   }
   assert.ok(html.indexOf('id="profileCard"') < positions[1]);
 });
+
+test("form pengaturan toko memakai tipe penjual khusus untuk setiap marketplace", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  const requiredLabels = [
+    "Penjual Non-Star",
+    "Penjual Star",
+    "Penjual Star+",
+    "Penjual Shopee Mall",
+    "Marketplace / Non-Mall",
+    "Mall",
+    "Marketplace Seller / Non-LazMall",
+    "LazMall Seller",
+    "Merchant / Seller",
+    "Blibli Official Store"
+  ];
+  for (const label of requiredLabels) {
+    assert.ok(html.includes(label), "Label tipe penjual harus tersedia: " + label);
+  }
+  assert.ok(html.includes("function renderPlatform("), "Status harus dirender menurut marketplace");
+  assert.ok(html.includes("firstProductUploadDate"), "Shopee harus mencatat tanggal upload produk pertama");
+  assert.ok(html.includes("tokopediaIntegration"), "Tokopedia harus membedakan akun terintegrasi dan non-terintegrasi");
+  assert.ok(html.includes("lazadaSellerOrigin"), "Lazada harus membedakan seller lokal dan cross-border");
+  assert.ok(html.includes("blibliFulfillment"), "Blibli harus memisahkan metode fulfillment dari status toko");
+});
+
+test("panduan biaya menyebut perubahan tarif TikTok Shop dan Tokopedia 22 Desember 2026", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  assert.ok(html.includes("22 Desember 2026"));
+  assert.ok(html.includes("Mall Service Fee 1,8%"));
+  assert.ok(html.includes("Rp60.000/item"));
+});
