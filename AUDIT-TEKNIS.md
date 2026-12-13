@@ -90,3 +90,10 @@ Setiap SKU perlu menampilkan harga, diskon, kuantitas, potongan persentase, alok
 - Jangan merge ke branch utama atau mengganti website aktif sebelum seluruh tes P0 lulus dan pengguna menyetujui hasilnya.
 - Jangan menyatakan tarif otomatis selalu terbaru sebelum ada sumber tarif resmi, proses pembaruan, dan tanggal efektif yang dapat diverifikasi.
 - CEK CUAN adalah alat estimasi; pengguna tetap harus mencocokkan biaya aktual dengan laporan transaksi marketplace.
+
+
+## Status validasi otomatis
+
+Per 14 Desember 2026, workflow GitHub Actions `Calculator tests` pada commit `c123ee27040a57c4b2ac5f2f881539fbc0c614fc` selesai dengan status **success**. Job `test` berhasil menjalankan `npm test`. Delapan tes lulus, termasuk contoh alokasi biaya proses Rp1.250 untuk tiga SKU.
+
+Validasi ini menguji mesin hitung dan fungsi alokasi biaya. Tampilan browser, instalasi PWA pada perangkat nyata, mode offline, kompatibilitas iOS, serta alur deployment Netlify tetap harus diuji sebelum rilis.
