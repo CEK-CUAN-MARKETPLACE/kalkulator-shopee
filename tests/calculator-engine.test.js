@@ -145,3 +145,21 @@ test("script build dapat diparse dan menggunakan output dist", () => {
   assert.match(buildScript, /const output = path\.join\(root, "dist"\)/);
   new vm.Script(buildScript);
 });
+
+test("urutan aplikasi dimulai dari pengaturan toko dan nomor bagian berurutan", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  const sections = [...html.matchAll(/<section class="card"[^>]*>([\\s\\S]*?)<\\/section>/g)]
+    .map(match => match[1]);
+  const tags = sections.map(section => {
+    const match = section.match(/class="section-tag">([^<]+)/);
+    return match ? match[1].trim() : "";
+  });
+  assert.deepEqual(tags.slice(0, 5), [
+    "01 — Pengaturan toko",
+    "02 — Data produk",
+    "03 — Biaya marketplace",
+    "04 — Hasil perhitungan",
+    "05 — Simulasi pesanan"
+  ]);
+  assert.ok(html.indexOf('id="profileCard"') < html.indexOf("02 — Data produk"));
+});
