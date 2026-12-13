@@ -32,7 +32,7 @@ GitHub Actions menjalankan tes otomatis ketika ada perubahan di branch pengemban
 
 ## Fitur yang ada di cabang pengembangan
 
-- Kalkulator harga jual rekomendasi untuk satu produk.
+- Kalkulator harga jual rekomendasi untuk satu produk dengan kuantitas pesanan.
 - Simulasi profit satu pesanan dengan beberapa SKU.
 - Pembagian biaya proses pesanan secara proporsional berdasarkan nilai bersih produk.
 - Profil tarif toko lokal pada browser/perangkat.
