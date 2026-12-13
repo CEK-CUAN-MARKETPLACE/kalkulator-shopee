@@ -1,7 +1,8 @@
-const CACHE_NAME = "cek-cuan-marketplace-v1";
+const CACHE_NAME = "cek-cuan-marketplace-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./panduan.html",
   "./calculator-engine.js",
   "./manifest.webmanifest",
   "./assets/icon.svg"
