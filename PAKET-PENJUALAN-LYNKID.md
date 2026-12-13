@@ -27,8 +27,8 @@ Satu alat bantu untuk mengelola simulasi produk di berbagai marketplace.
 
 ### Apa yang kamu dapatkan?
 1. Tautan aplikasi web CEK CUAN MARKETPLACE.
-2. Panduan Pengguna Lengkap.
-3. Petunjuk penggunaan awal dan checklist pengecekan tarif.
+2. File Panduan Pengguna Lengkap (HTML) di dalam ZIP.
+3. Panduan mulai cepat dan checklist publikasi/penggunaan di dalam ZIP.
 
 ### Cocok untuk
 - Seller marketplace pemula maupun yang sudah aktif.
@@ -55,7 +55,7 @@ Hasil merupakan estimasi sesuai data yang dimasukkan. Selalu verifikasi tarif da
 - **Judul:** CEK CUAN MARKETPLACE — Kalkulator Potongan & Profit Seller
 - **Deskripsi:** Tempel bagian deskripsi penjualan di atas.
 - **Gambar cover:** Gunakan visual persegi 1:1, dominan navy #10243A, biru #245B9E, aksen emas #E5A83B, aksen hijau profit #20A36B. Headline: “HITUNG HARGA JUAL & PROFIT”; subheadline: “Kalkulator Potongan Marketplace”. Tampilkan mockup layar aplikasi, jangan menampilkan klaim tarif otomatis.
-- **File/tautan digital:** Berikan tautan Panduan Pengguna Lengkap dan tautan aplikasi web. Jika Lynk.id meminta file produk, unggah paket ZIP yang disediakan bersama tautan akses.
+- **File/tautan digital:** Unggah paket ZIP sebagai file produk digital. Paket sudah memuat Panduan Pengguna Lengkap (HTML), panduan mulai cepat, deskripsi, pesan pengiriman, dan checklist. Sertakan tautan aplikasi web.
 - **Harga:** Isi sendiri sebelum menerbitkan. Jangan biarkan kolom harga kosong atau placeholder tampil.
 - **Preview:** Cek halaman produk dari tampilan calon pembeli sebelum dibagikan.
 
@@ -68,8 +68,8 @@ Pembelianmu sudah kami terima. Berikut akses produk:
 🔗 **Buka Kalkulator:**  
 https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/
 
-📘 **Buka Panduan Pengguna Lengkap:**  
-https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/panduan.html
+📘 **Panduan Pengguna Lengkap:**  
+Buka file 05-PANDUAN-PENGGUNA-LENGKAP.html yang ada di dalam ZIP.
 
 **Mulai dari sini:**
 1. Buka aplikasi melalui browser HP atau komputer.
