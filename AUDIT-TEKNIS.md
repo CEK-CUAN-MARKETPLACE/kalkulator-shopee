@@ -94,7 +94,7 @@ Setiap SKU perlu menampilkan harga, diskon, kuantitas, potongan persentase, alok
 
 ## Status validasi otomatis
 
-Per 14 Desember 2026, workflow GitHub Actions `Calculator tests` pada commit `c123ee27040a57c4b2ac5f2f881539fbc0c614fc` selesai dengan status **success**. Job `test` berhasil menjalankan `npm test`. 13 tes lulus, termasuk contoh alokasi biaya proses Rp1.250 untuk tiga SKU, simulasi profit multi-produk, pemeriksaan sintaks skrip halaman, dan pemeriksaan kelengkapan aset PWA.
+Per 14 Desember 2026, workflow GitHub Actions `Calculator tests` pada commit `c123ee27040a57c4b2ac5f2f881539fbc0c614fc` selesai dengan status **success**. Job `test` berhasil menjalankan `npm test`. 14 tes lulus, termasuk contoh alokasi biaya proses Rp1.250 untuk tiga SKU, simulasi profit multi-produk, biaya proses sekali untuk beberapa unit produk yang sama, pemeriksaan sintaks skrip halaman, dan pemeriksaan kelengkapan aset PWA.
 
 Validasi ini menguji mesin hitung dan fungsi alokasi biaya. Tampilan browser, instalasi PWA pada perangkat nyata, mode offline, kompatibilitas iOS, serta alur deployment Netlify tetap harus diuji sebelum rilis.
 
@@ -110,3 +110,8 @@ Validasi ini menguji mesin hitung dan fungsi alokasi biaya. Tampilan browser, in
 ### Batasan implementasi saat ini
 
 Mode multi-produk saat ini menghitung profit dari harga jual yang dimasukkan pengguna; mode tersebut belum mencari harga jual optimal secara otomatis untuk semua SKU dalam satu checkout. Tarif persentase per SKU masih merupakan input manual dan menggunakan basis nilai setelah diskon yang disederhanakan. Profil toko tersimpan, data tarif resmi otomatis, batas maksimum biaya, serta deployment ke Netlify belum dibuat atau diuji.
+
+
+- Kalkulator harga jual satu produk kini menerima kuantitas. Biaya proses pesanan dikenakan sekali untuk seluruh kuantitas, bukan Rp1.250 berulang untuk tiap unit.
+- Profil toko dapat disimpan secara lokal; profil tidak disinkronkan ke cloud.
+- Konfigurasi Netlify gratis disiapkan melalui `netlify.toml`, tetapi site/subdomain belum dibuat atau di-deploy.
