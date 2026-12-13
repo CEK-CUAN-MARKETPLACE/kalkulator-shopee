@@ -48,6 +48,16 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
 .profile-state{background:#091827;border:1px solid var(--line);padding:11px;border-radius:10px;margin-top:12px;font-size:12px;color:var(--muted)}
 @media(max-width:480px){.profile-grid{grid-template-columns:1fr}.profile-field.full{grid-column:auto}}
 
+
+.platform-info{grid-column:1/-1;background:#0a1b2d;border:1px solid #385675;border-left:3px solid var(--gold);padding:12px;border-radius:10px;color:#c3d3e2;font-size:12px;line-height:1.55;margin-top:10px}
+.extra-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.extra-field.full{grid-column:1/-1}
+.extra-field label{font-size:12px;color:var(--muted)}
+.extra-field input,.extra-field select{padding:10px}
+.extra-check{display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);border-radius:10px;padding:10px;background:#0a1b2d;min-height:42px}
+.extra-check input{width:17px;height:17px;margin:2px 0 0;accent-color:var(--green)}
+.extra-check label{font-size:12px;color:#d9e5ef;line-height:1.4}
+
 </style>
 </head>
 <body><main>
@@ -65,12 +75,14 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
   <div class="profile-field full"><label for="profileSelect">Pilih profil tersimpan</label><select id="profileSelect"><option value="">Belum ada profil</option></select></div>
   <div class="profile-field"><label for="profileName">Nama profil</label><input id="profileName" type="text" placeholder="Contoh: Shopee Toko A"></div>
   <div class="profile-field"><label for="profilePlatform">Marketplace</label><select id="profilePlatform"><option value="Shopee">Shopee</option><option value="TikTok Shop">TikTok Shop</option><option value="Tokopedia">Tokopedia</option><option value="Lazada">Lazada</option><option value="Blibli">Blibli</option><option value="Custom">Lainnya / Custom</option></select></div>
-  <div class="profile-field"><label for="profileStatus">Status toko</label><select id="profileStatus"><option value="Non-Star">Non-Star</option><option value="Star / Star+">Star / Star+</option><option value="Mall">Mall</option><option value="Lainnya">Lainnya / Custom</option></select></div>
+  <div class="profile-field"><label for="profileStatus">Tipe penjual / status toko</label><select id="profileStatus"><option value="">Pilih marketplace dahulu</option></select></div>
   <div class="profile-field"><label for="profileCategory">Kategori / subkategori</label><input id="profileCategory" type="text" placeholder="Contoh: Sepatu non-olahraga"></div>
   <div class="profile-field"><label for="profileEffectiveDate">Tarif berlaku sejak</label><input id="profileEffectiveDate" type="date"></div>
   <div class="profile-field"><label for="profileCheckedDate">Terakhir dicek</label><input id="profileCheckedDate" type="date"></div>
   <div class="profile-field full"><label for="profileSource">Catatan sumber tarif</label><input id="profileSource" type="text" placeholder="Contoh: Seller Centre / invoice / pengumuman resmi"></div>
  </div>
+ <div class="platform-info" id="profilePlatformInfo" role="note">Pilih marketplace untuk melihat tipe penjual dan komponen biaya yang sesuai.</div>
+ <div class="profile-grid" id="profileExtraFields"></div>
  <div class="profile-actions">
   <button class="btn" id="saveProfile" type="button">Simpan profil</button>
   <button class="btn alt" id="deleteProfile" type="button">Hapus profil</button>
@@ -91,7 +103,7 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
 <div class="field"><label for="promo">Promo / biaya program (%)</label><input id="promo" type="number" min="0" max="99.99" step="0.1" value="0"></div>
 <div class="field"><label for="other">Biaya tambahan (%)</label><input id="other" type="number" min="0" max="99.99" step="0.1" value="0"></div>
 <div class="field full"><label for="orderFee">Biaya proses per pesanan (Rp)</label><input id="orderFee" type="number" min="0" step="50" value="1250" inputmode="numeric"></div>
-</div><p class="hint">Masukkan tarif sesuai profil toko dan rincian biaya yang berlaku pada Seller Centre. Tarif persentase tidak diisi otomatis agar aplikasi tidak menganggap satu tarif berlaku untuk semua penjual.</p></section>
+</div><p class="hint">Komponen biaya tiap marketplace tidak selalu memakai dasar hitung yang sama. Masukkan angka sesuai rincian penyelesaian pesanan di Seller Center. Aplikasi belum menganggap tarif yang sama berlaku untuk semua kategori atau tipe toko.</p><p class="hint" id="feeModelNote">Pilih profil marketplace di bagian 01 untuk melihat panduan komponen biaya.</p></section>
 <section class="card"><div class="section-tag">04 — Hasil perhitungan</div><h2>Ringkasan perhitungan</h2>
 <div class="result"><small>HARGA JUAL YANG DISARANKAN PER UNIT</small><div class="price" id="sellingPrice">Rp0</div><div class="buttons"><button class="btn" id="copyPrice" type="button">Salin harga</button><button class="btn alt" id="copySummary" type="button">Salin rincian</button></div></div>
 <table aria-live="polite"><tbody><tr><td>Total nilai setelah diskon (sesuai kuantitas)</td><td id="vBase">Rp0</td></tr><tr><td>Total potongan persentase</td><td id="vRate">0%</td></tr><tr><td>Potongan persentase</td><td id="vPercentFee">Rp0</td></tr><tr><td>Biaya proses pesanan</td><td id="vOrderFee">Rp0</td></tr><tr><td>Uang bersih diterima</td><td id="vNet">Rp0</td></tr><tr class="total"><td>Profit bersih</td><td id="vProfit">Rp0</td></tr></tbody></table>
@@ -346,48 +358,223 @@ setupMultiOrder();
 
 function setupProfiles(){
  const $=id=>document.getElementById(id);
- const key='cekCuanMarketplaceProfilesV1';
+ const storageKey='cekCuanMarketplaceProfilesV2';
+ const feeIds=['admin','shipping','promo','other','orderFee'];
+ const configs={
+  'Shopee':{
+   statuses:[
+    ['Non-Star','Penjual Non-Star'],
+    ['Star','Penjual Star'],
+    ['Star+','Penjual Star+'],
+    ['Shopee Mall','Penjual Shopee Mall'],
+    ['Custom','Status khusus / lainnya']
+   ],
+   note:'Shopee menggunakan status Non-Star, Star, Star+, dan Shopee Mall. Tarif administrasi dipengaruhi kategori/subkategori. Untuk Non-Star dengan upload produk pertama sebelum 1 Agustus 2026, ada ketentuan masa bebas biaya administrasi berdasarkan 50 pesanan atau 6 bulan (mana yang tercapai lebih dahulu). Biaya proses pesanan Rp1.250 per transaksi selesai; ada pengecualian 50 pesanan pertama bagi Non-Star yang memenuhi syarat tanggal upload. Gratis Ongkir XTRA dan program promosi lain adalah program terpisah/opsional.',
+   fields:[
+    {key:'firstProductUploadDate',label:'Tanggal upload produk pertama',type:'date',full:true},
+    {key:'completedOrders',label:'Pesanan selesai sejak mulai berjualan',type:'number',min:0,step:1},
+    {key:'shopeeFreeShippingXtra',label:'Ikut program Gratis Ongkir XTRA',type:'checkbox'},
+    {key:'shopeePromoXtra',label:'Ikut Promo XTRA',type:'checkbox'},
+    {key:'shopeeLiveXtra',label:'Ikut Shopee Live XTRA',type:'checkbox'},
+    {key:'shopeeVideoXtra',label:'Ikut Shopee Video XTRA',type:'checkbox'},
+    {key:'shopeeSpaylaterXtra',label:'Ikut SPayLater XTRA 0%',type:'checkbox'},
+    {key:'shopeePreorder',label:'Menjual produk Pre-order yang dikenai biaya layanan',type:'checkbox'},
+    {key:'shopeeAffiliate',label:'Menggunakan affiliate / AMS',type:'checkbox'},
+    {key:'affiliateRate',label:'Komisi affiliate / AMS (%)',type:'number',min:0,step:0.1}
+   ]
+  },
+  'TikTok Shop':{
+   statuses:[
+    ['Marketplace (Non-Mall)','Marketplace / Non-Mall'],
+    ['Mall','Mall'],
+    ['Custom','Status khusus / lainnya']
+   ],
+   note:'TikTok Shop Indonesia dan Tokopedia terhubung dalam Seller Center dengan struktur biaya inti yang sama. Komponen meliputi Komisi Platform per subkategori, Komisi Dinamis (3–8%, maksimum Rp60.000/item berdasarkan ketentuan yang diumumkan untuk periode ini), biaya pemrosesan Rp1.250 per pesanan terkirim, dan biaya layanan logistik. Mall juga memiliki Mall Service Fee 1,8% dengan batas Rp50.000/produk. Growth Xtra dan Pre-order 3% merupakan komponen terpisah. Tarif komisi Platform, Komisi Dinamis, serta diskon komisi diberitahukan akan berubah mulai 22 Desember 2026; cek tarif aktual sebelum tanggal itu dan sesudahnya.',
+   fields:[
+    {key:'tiktokGMVMax',label:'Toko menggunakan GMV Max / iklan yang memperoleh pengurangan komisi platform',type:'checkbox'},
+    {key:'tiktokGrowthXtra',label:'Status program Growth Xtra',type:'select',options:[['Tidak ikut','Tidak ikut'],['Growth Xtra','Growth Xtra'],['Growth Xtra — perlu cek level','Growth Xtra — cek detail level di Seller Center']]},
+    {key:'tiktokPreorder',label:'Menjual produk Pre-order (biaya layanan dapat berlaku)',type:'checkbox'},
+    {key:'tiktokFirst50',label:'Masih memenuhi pembebasan biaya pemrosesan 50 pesanan pertama',type:'checkbox'},
+    {key:'logisticsFeeNote',label:'Catatan biaya logistik / rute / berat',type:'text',full:true,placeholder:'Contoh: standar, Jawa–Jawa, paket 1 kg; isi nilai aktual di biaya marketplace'}
+   ]
+  },
+  'Tokopedia':{
+   statuses:[
+    ['Marketplace (Non-Mall)','Marketplace / Non-Mall'],
+    ['Mall','Mall'],
+    ['Custom','Status khusus / akun belum terintegrasi']
+   ],
+   note:'Untuk akun Tokopedia yang sudah terintegrasi dengan TikTok Shop, tipe penjual dan struktur biaya inti mengikuti skema Marketplace (Non-Mall) atau Mall yang sama di Seller Center. Status lama seperti Regular Merchant / Power Merchant jangan dipakai otomatis untuk semua akun; bila akun belum terintegrasi atau masih menampilkan skema lama, gunakan Custom dan salin tarif dari Seller Center akun tersebut. Mall Service Fee: 1,8%, maksimum Rp50.000/produk. Biaya pemrosesan Rp1.250/pesanan terkirim dan layanan logistik merupakan biaya terpisah. Tiga komponen komisi dijadwalkan berubah 22 Desember 2026.',
+   fields:[
+    {key:'tokopediaIntegration',label:'Status integrasi akun Tokopedia',type:'select',options:[['Terintegrasi dengan TikTok Shop Seller Center','Terintegrasi dengan TikTok Shop Seller Center'],['Belum terintegrasi / masih skema lama','Belum terintegrasi / masih skema lama'],['Tidak tahu — perlu cek Seller Center','Tidak tahu — perlu cek Seller Center']],full:true},
+    {key:'tokopediaGMVMax',label:'Menggunakan GMV Max / pengurangan komisi platform',type:'checkbox'},
+    {key:'tokopediaGrowthXtra',label:'Status program Growth Xtra',type:'select',options:[['Tidak ikut','Tidak ikut'],['Growth Xtra','Growth Xtra'],['Perlu cek level di Seller Center','Perlu cek level di Seller Center']]},
+    {key:'tokopediaPreorder',label:'Menjual produk Pre-order',type:'checkbox'},
+    {key:'tokopediaFirst50',label:'Masih memenuhi pembebasan biaya pemrosesan 50 pesanan pertama',type:'checkbox'},
+    {key:'logisticsFeeNote',label:'Catatan biaya logistik / rute / berat',type:'text',full:true,placeholder:'Isi sesuai rincian biaya logistik pada transaksi'}
+   ]
+  },
+  'Lazada':{
+   statuses:[
+    ['Marketplace Seller (Non-LazMall)','Marketplace Seller / Non-LazMall'],
+    ['LazMall','LazMall Seller'],
+    ['Custom','Status khusus / lainnya']
+   ],
+   note:'Lazada membedakan seller Marketplace biasa dan LazMall. Komisi kategori, biaya transaksi/pembayaran, program Free Shipping Max, serta layanan tambahan dapat berbeda. Profil lokal Indonesia juga harus dibedakan dari cross-border. Tabel LazMall yang ditemukan pada halaman publik berisi skema cross-border/China, jadi jangan dipakai sebagai preset untuk seller lokal Indonesia. Gunakan biaya aktual dari Seller Center lokal.',
+   fields:[
+    {key:'lazadaSellerOrigin',label:'Asal akun penjual',type:'select',options:[['Local Seller Indonesia','Local Seller Indonesia'],['Cross-border seller','Cross-border seller'],['Tidak tahu — cek Seller Center','Tidak tahu — cek Seller Center']]},
+    {key:'lazadaFreeShippingMax',label:'Ikut program Free Shipping Max',type:'checkbox'},
+    {key:'lazadaFulfillment',label:'Metode pemenuhan pesanan',type:'select',options:[['Seller fulfilled','Seller fulfilled'],['Fulfillment by Lazada (FBL)','Fulfillment by Lazada (FBL)'],['Campuran / lainnya','Campuran / lainnya']]},
+    {key:'lazadaStoreOpenDate',label:'Tanggal toko mulai aktif',type:'date',full:true},
+    {key:'lazadaPreorder',label:'Menjual produk Pre-order',type:'checkbox'}
+   ]
+  },
+  'Blibli':{
+   statuses:[
+    ['Merchant / Seller','Merchant / Seller'],
+    ['Blibli Official Store','Blibli Official Store'],
+    ['Custom','Status khusus / lainnya']
+   ],
+   note:'Untuk Blibli, identitas yang dapat dibedakan secara publik adalah Merchant/Seller dan Blibli Official Store (ditujukan antara lain bagi penjual atau pemegang hak merek). Fulfillment by Blibli (FBL), Click & Collect, dan Blibli Instore adalah layanan operasional, bukan level status toko. Saya belum menemukan tabel tarif merchant lokal terkini yang dapat diverifikasi secara publik; masukkan tarif dari perjanjian/merchant center akun Blibli.',
+   fields:[
+    {key:'blibliFulfillment',label:'Metode pemenuhan pesanan',type:'select',options:[['Seller fulfilled','Seller fulfilled'],['Fulfillment by Blibli (FBL)','Fulfillment by Blibli (FBL)'],['Campuran / lainnya','Campuran / lainnya']]},
+    {key:'blibliClickCollect',label:'Mengaktifkan Click & Collect',type:'checkbox'},
+    {key:'blibliInstore',label:'Mengaktifkan Blibli Instore',type:'checkbox'},
+    {key:'blibliBrandOwner',label:'Penjual / pemegang hak merek',type:'select',options:[['Pemilik merek / authorized seller','Pemilik merek / authorized seller'],['Reseller / distributor','Reseller / distributor'],['Lainnya','Lainnya']]}
+   ]
+  },
+  'Custom':{
+   statuses:[['Manual','Atur manual'],['Custom','Custom']],
+   note:'Gunakan opsi ini untuk marketplace lain atau akun dengan perjanjian khusus. Masukkan tipe toko dan setiap biaya berdasarkan perjanjian atau rincian settlement aktual.',
+   fields:[
+    {key:'customSellerType',label:'Nama status / tipe toko',type:'text',full:true,placeholder:'Tuliskan status sesuai Seller Center'},
+    {key:'customFeeNotes',label:'Catatan ketentuan biaya',type:'text',full:true,placeholder:'Tuliskan basis hitung, batas maksimum, dan periode berlaku'}
+   ]
+  }
+ };
  let profiles=[];
  try{
-  const saved=localStorage.getItem(key);
+  const saved=localStorage.getItem(storageKey)||localStorage.getItem('cekCuanMarketplaceProfilesV1');
   profiles=saved?JSON.parse(saved):[];
   if(!Array.isArray(profiles))profiles=[];
- }catch(error){profiles=[];$('profileState').textContent='Data profil tidak dapat dibaca dari penyimpanan browser.';}
- const feeIds=['admin','shipping','promo','other','orderFee'];
+ }catch(error){profiles=[];}
  function state(message){$('profileState').textContent=message;}
  function persist(){
-  try{localStorage.setItem(key,JSON.stringify(profiles));return true;}
+  try{localStorage.setItem(storageKey,JSON.stringify(profiles));return true;}
   catch(error){state('Profil gagal disimpan. Penyimpanan browser mungkin penuh atau dinonaktifkan.');return false;}
  }
  function refreshOptions(selectedId){
   const select=$('profileSelect');select.replaceChildren();
   const empty=document.createElement('option');empty.value='';empty.textContent=profiles.length?'Pilih profil toko':'Belum ada profil tersimpan';select.append(empty);
   profiles.forEach(profile=>{
-   const option=document.createElement('option');option.value=profile.id;option.textContent=profile.name+' — '+profile.platform;select.append(option);
+   const option=document.createElement('option');option.value=profile.id;
+   option.textContent=profile.name+' — '+profile.platform+' — '+(profile.status||'Status belum diatur');
+   select.append(option);
   });
   select.value=selectedId||'';
  }
+ function setOptions(select,options,selected){
+  select.replaceChildren();
+  options.forEach(([value,label])=>{
+   const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option);
+  });
+  select.value=options.some(item=>item[0]===selected)?selected:options[0][0];
+ }
+ function renderPlatform(platform,status,details){
+  const config=configs[platform]||configs.Custom;
+  const statusSelect=$('profileStatus');
+  setOptions(statusSelect,config.statuses,status||'');
+  $('profilePlatformInfo').textContent=config.note;
+  $('profileExtraFields').replaceChildren();
+  config.fields.forEach(field=>{
+   const wrap=document.createElement('div');
+   wrap.className='extra-field'+(field.full?' full':'');
+   if(field.type==='checkbox'){
+    wrap.className='extra-check';
+    const input=document.createElement('input');input.type='checkbox';input.id='extra-'+field.key;input.dataset.extraKey=field.key;
+    input.checked=Boolean(details&&details[field.key]);
+    const label=document.createElement('label');label.htmlFor=input.id;label.textContent=field.label;
+    wrap.append(input,label);
+   }else{
+    const label=document.createElement('label');label.htmlFor='extra-'+field.key;label.textContent=field.label;
+    const input=document.createElement(field.type==='select'?'select':'input');
+    if(field.type!=='select')input.type=field.type;
+    input.id='extra-'+field.key;input.dataset.extraKey=field.key;
+    if(field.placeholder)input.placeholder=field.placeholder;
+    if(field.min!==undefined)input.min=field.min;
+    if(field.step!==undefined)input.step=field.step;
+    if(field.type==='select'){
+     field.options.forEach(([value,text])=>{const option=document.createElement('option');option.value=value;option.textContent=text;input.append(option);});
+    }
+    const val=details&&details[field.key]!==undefined?details[field.key]:'';
+    if(input.tagName==='SELECT')input.value=val||field.options[0][0];else input.value=val;
+    wrap.append(label,input);
+   }
+   $('profileExtraFields').append(wrap);
+  });
+  updateFeeModelNote(platform,statusSelect.value);
+ }
+ function updateFeeModelNote(platform,status){
+  const notes={
+   'Shopee':'Shopee: biaya administrasi kategori, biaya proses per transaksi, Pre-order, dan program opsional. Star/Star+ serta Non-Star bukan tarif tunggal; kategori dan pengecualian seller baru wajib diperiksa.',
+   'TikTok Shop':'TikTok Shop: Komisi Platform + Komisi Dinamis + pemrosesan order + logistik; Growth Xtra, Pre-order, dan Mall Service Fee jika berlaku. Tarif akan berubah 22 Desember 2026.',
+   'Tokopedia':'Tokopedia terintegrasi: struktur biaya inti sama dengan TikTok Shop. Logistik dapat mengikuti kanal dan rincian order. Pastikan akun sudah terintegrasi.',
+   'Lazada':'Lazada: komisi + biaya transaksi + pemrosesan/layanan program jika berlaku. Free Shipping Max adalah program terpisah; cek biaya lokal dari Seller Center.',
+   'Blibli':'Blibli: biaya mengikuti tipe merchant, kategori, dan perjanjian layanan. FBL bukan otomatis biaya komisi; masukkan biaya dari merchant center.',
+   'Custom':'Marketplace custom: semua komponen biaya dimasukkan manual dari sumber akun.'
+  };
+  $('feeModelNote').textContent=notes[platform]||notes.Custom;
+ }
  function showAge(profile){
-  if(!profile.checkedDate){state('Profil aktif: '+profile.name+'. Belum ada tanggal pemeriksaan tarif; verifikasi tarif sebelum digunakan.');return;}
+  if(!profile.checkedDate){state('Profil aktif: '+profile.name+'. Tanggal pemeriksaan tarif belum dicatat; cocokkan angka dengan sumber resmi.');return;}
   const checked=new Date(profile.checkedDate+'T00:00:00');
   if(Number.isNaN(checked.getTime())){state('Tanggal pemeriksaan tidak valid. Periksa kembali tanggal profil.');return;}
   const days=Math.floor((Date.now()-checked.getTime())/86400000);
-  if(days>30)state('Peringatan: tarif terakhir dicek '+days+' hari lalu. Periksa ulang tarif pada sumber resmi sebelum menghitung.');
+  if(days>30)state('Peringatan: tarif terakhir dicek '+days+' hari lalu. Periksa ulang di Seller Center sebelum menghitung.');
   else if(days<0)state('Tanggal pemeriksaan berada di masa depan. Periksa kembali tanggal profil.');
-  else state('Profil aktif: '+profile.name+'. Terakhir dicek '+profile.checkedDate+'. Pastikan tarif masih berlaku.');
+  else state('Profil aktif: '+profile.name+'. Terakhir dicek '+profile.checkedDate+'.');
  }
  function loadProfile(profile){
   $('profileName').value=profile.name||'';
   $('profilePlatform').value=profile.platform||'Shopee';
-  $('profileStatus').value=profile.status||'Non-Star';
   $('profileCategory').value=profile.category||'';
   $('profileEffectiveDate').value=profile.effectiveDate||'';
   $('profileCheckedDate').value=profile.checkedDate||'';
   $('profileSource').value=profile.source||'';
+  renderPlatform(profile.platform||'Shopee',normalizeStatus(profile.platform||'Shopee',profile.status),profile.details||{});
   feeIds.forEach(id=>{$(id).value=profile.fees&&profile.fees[id]!==undefined?profile.fees[id]:0;});
   feeIds.forEach(id=>$(id).dispatchEvent(new Event('input',{bubbles:true})));
   showAge(profile);
  }
+ function normalizeStatus(platform,status){
+  const s=String(status||'');
+  if(platform==='Shopee'){
+   if(s==='Mall')return 'Shopee Mall';
+   if(s==='Star / Star+')return 'Star';
+   if(s==='Lainnya')return 'Custom';
+   if(['Non-Star','Star','Star+','Shopee Mall','Custom'].includes(s))return s;
+  }
+  if(platform==='TikTok Shop'||platform==='Tokopedia'){
+   if(s==='Non-Star'||s==='Non-Mall')return 'Marketplace (Non-Mall)';
+   if(s==='Mall')return 'Mall';
+   if(s==='Lainnya'||s==='Custom')return 'Custom';
+  }
+  if(platform==='Lazada'){
+   if(s==='Non-Star'||s==='Marketplace Seller (Non-LazMall)')return 'Marketplace Seller (Non-LazMall)';
+   if(s==='Mall'||s==='LazMall')return 'LazMall';
+   if(s==='Custom'||s==='Lainnya')return 'Custom';
+  }
+  if(platform==='Blibli'){
+   if(s==='Mall'||s==='Blibli Official Store')return 'Blibli Official Store';
+   if(s==='Non-Star'||s==='Merchant / Seller')return 'Merchant / Seller';
+   if(s==='Custom'||s==='Lainnya')return 'Custom';
+  }
+  return configs[platform]?.statuses[0][0]||'Manual';
+ }
+ $('profilePlatform').addEventListener('change',()=>{
+  renderPlatform($('profilePlatform').value,'',{});
+  state('Pilih status toko yang sesuai dengan marketplace ini. Data tarif lama tidak otomatis dipindahkan karena tiap marketplace memiliki struktur berbeda.');
+ });
  $('profileSelect').addEventListener('change',()=>{
   const profile=profiles.find(item=>item.id===$('profileSelect').value);
   if(profile)loadProfile(profile);
@@ -396,21 +583,25 @@ function setupProfiles(){
  $('saveProfile').addEventListener('click',()=>{
   const name=$('profileName').value.trim();
   if(!name){state('Isi nama profil terlebih dahulu.');$('profileName').focus();return;}
+  const platform=$('profilePlatform').value;
+  const status=$('profileStatus').value;
   const selectedId=$('profileSelect').value;
-  const existing=profiles.find(item=>item.id===selectedId)||profiles.find(item=>item.name.toLowerCase()===name.toLowerCase()&&item.platform===$('profilePlatform').value);
+  const existing=profiles.find(item=>item.id===selectedId)||profiles.find(item=>item.name.toLowerCase()===name.toLowerCase()&&item.platform===platform);
+  const details={};
+  $('profileExtraFields').querySelectorAll('[data-extra-key]').forEach(input=>{
+   details[input.dataset.extraKey]=input.type==='checkbox'?input.checked:(input.type==='number'?(input.value===''?'':Number(input.value)):input.value);
+  });
   const profile={
    id:existing?existing.id:String(Date.now())+'-'+Math.random().toString(36).slice(2,8),
-   name,
-   platform:$('profilePlatform').value,
-   status:$('profileStatus').value,
+   name,platform,status,
    category:$('profileCategory').value.trim(),
    effectiveDate:$('profileEffectiveDate').value,
    checkedDate:$('profileCheckedDate').value,
    source:$('profileSource').value.trim(),
+   details,
    fees:Object.fromEntries(feeIds.map(id=>[id,Number($(id).value)||0]))
   };
-  if(existing)profiles=profiles.map(item=>item.id===existing.id?profile:item);
-  else profiles.push(profile);
+  if(existing)profiles=profiles.map(item=>item.id===existing.id?profile:item);else profiles.push(profile);
   if(!persist())return;
   refreshOptions(profile.id);showAge(profile);
  });
@@ -422,11 +613,12 @@ function setupProfiles(){
   if(!window.confirm('Hapus profil "'+profile.name+'"?'))return;
   profiles=profiles.filter(item=>item.id!==id);
   if(!persist())return;
-  refreshOptions('');
-  $('profileName').value='';
+  refreshOptions('');$('profileName').value='';
   state('Profil berhasil dihapus dari perangkat ini.');
  });
+ // Restore old profiles and make their status marketplace-specific.
  refreshOptions('');
+ renderPlatform($('profilePlatform').value||'Shopee','Non-Star',{});
 }
 
 setupProfiles();
