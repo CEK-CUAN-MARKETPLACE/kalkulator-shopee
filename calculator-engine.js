@@ -138,5 +138,90 @@
     });
   }
 
-  return { calculateSingleProduct, allocateOrderFee };
+
+  function calculateMultiProductOrder(items, orderFee) {
+    if (!Array.isArray(items) || items.length === 0) {
+      throw new TypeError("Masukkan minimal satu produk.");
+    }
+    const normalized = items.map((item, index) => {
+      if (!item || typeof item !== "object") {
+        throw new TypeError("Data produk ke-" + (index + 1) + " tidak valid.");
+      }
+      const name = String(item.name ?? ("Produk " + (index + 1))).trim() || ("Produk " + (index + 1));
+      const hpp = finiteNonNegative("HPP " + name, item.hpp);
+      const sellingPrice = finiteNonNegative("Harga jual " + name, item.sellingPrice);
+      const discount = finiteNonNegative("Diskon " + name, item.discount ?? 0);
+      const ratePercent = finiteNonNegative("Tarif " + name, item.ratePercent ?? 0);
+      const quantity = Number(item.quantity);
+      if (sellingPrice <= 0) {
+        throw new RangeError("Harga jual " + name + " harus lebih dari Rp0.");
+      }
+      if (discount > sellingPrice) {
+        throw new RangeError("Diskon " + name + " tidak boleh melebihi harga jual.");
+      }
+      if (!Number.isInteger(quantity) || quantity <= 0) {
+        throw new RangeError("Kuantitas " + name + " harus bilangan bulat lebih dari nol.");
+      }
+      if (ratePercent >= 100) {
+        throw new RangeError("Tarif " + name + " harus kurang dari 100%.");
+      }
+      return {
+        name, hpp, sellingPrice, discount, ratePercent, quantity,
+        unitNetPrice: sellingPrice - discount
+      };
+    });
+
+    const allocations = allocateOrderFee(
+      normalized.map(item => ({
+        unitNetPrice: item.unitNetPrice,
+        quantity: item.quantity
+      })),
+      orderFee
+    );
+
+    const lines = normalized.map((item, index) => {
+      const allocation = allocations[index];
+      const salesValue = item.unitNetPrice * item.quantity;
+      const percentageFee = salesValue * item.ratePercent / 100;
+      const netProceeds = salesValue - percentageFee - allocation.allocatedFee;
+      const totalCost = item.hpp * item.quantity;
+      const netProfit = netProceeds - totalCost;
+      return {
+        ...item,
+        salesValue,
+        percentageFee,
+        allocatedOrderFee: allocation.allocatedFee,
+        allocatedOrderFeePerUnit: allocation.allocatedFeePerUnit,
+        netProceeds,
+        totalCost,
+        netProfit,
+        profitPercent: totalCost > 0 ? netProfit / totalCost * 100 : null
+      };
+    });
+
+    const summary = lines.reduce((total, line) => {
+      total.salesValue += line.salesValue;
+      total.percentageFee += line.percentageFee;
+      total.allocatedOrderFee += line.allocatedOrderFee;
+      total.netProceeds += line.netProceeds;
+      total.totalCost += line.totalCost;
+      total.netProfit += line.netProfit;
+      return total;
+    }, {
+      salesValue: 0, percentageFee: 0, allocatedOrderFee: 0,
+      netProceeds: 0, totalCost: 0, netProfit: 0
+    });
+
+    return {
+      lines,
+      summary: {
+        ...summary,
+        profitPercent: summary.totalCost > 0
+          ? summary.netProfit / summary.totalCost * 100
+          : null
+      }
+    };
+  }
+
+  return { calculateSingleProduct, allocateOrderFee, calculateMultiProductOrder };
 });
