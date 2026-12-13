@@ -495,8 +495,17 @@ ids.forEach(id=>$(id).addEventListener('input',calculate));
  'shopeeSpaylaterEligible','shopeeSpaylaterPercent','shopeeAffiliateEligible','shopeeAffiliatePercent',
  'shopeeShippingSavingsJoined','shopeeShippingSavingsFee'].forEach(id=>{
  const input=$(id);
- if(input)input.addEventListener('input',()=>{updateShopeeXtraRateInfo();calculate();});
- if(input&&input.type==='checkbox')input.addEventListener('change',()=>{updateShopeeXtraRateInfo();calculate();});
+ if(input)input.addEventListener('input',()=>{
+  if(id==='shopeeXtraJoined')syncShopeeProfileField('shopeeFreeShippingXtra',input.checked);
+  if(id==='shopeePromoProgram')syncShopeeProfileField('shopeePromoProgram',input.value);
+  if(id==='shopeeXtraClass')syncShopeeProfileField('shopeeXtraClass',input.value);
+  if(id==='shopeeProductSize')syncShopeeProfileField('shopeeProductSize',input.value);
+  updateShopeeXtraRateInfo();calculate();
+ });
+ if(input&&input.type==='checkbox')input.addEventListener('change',()=>{
+  if(id==='shopeeXtraJoined')syncShopeeProfileField('shopeeFreeShippingXtra',input.checked);
+  updateShopeeXtraRateInfo();calculate();
+ });
 });
 
 async function copy(text,button,label){
@@ -662,6 +671,12 @@ function setupMultiOrder(){
 
 setupMultiOrder();
 
+function syncShopeeProfileField(key,value){
+ const target=document.querySelector('[data-extra-key="'+key+'"]');
+ if(!target)return;
+ if(target.type==='checkbox')target.checked=Boolean(value);
+ else target.value=value==null?'':String(value);
+}
 function setupProfiles(){
  const $=id=>document.getElementById(id);
  const storageKey='cekCuanMarketplaceProfilesV2';
@@ -681,8 +696,8 @@ function setupProfiles(){
     {key:'completedOrders',label:'Pesanan selesai sebelum pesanan yang dihitung',type:'number',min:0,step:1},
     {key:'shopeeFreeShippingXtra',label:'Ikut program Gratis Ongkir XTRA',type:'checkbox'},
     {key:'shopeePromoProgram',label:'Program Promo XTRA yang aktif',type:'select',options:[['none','Tidak ikut'],['xtra','Promo XTRA (4,5%)'],['xtraPlus','Promo XTRA+ (6,5%)']]},
-    {key:'shopeeXtraClass',label:'Kelas kategori Gratis Ongkir XTRA',type:'select',options:[['A','Kelas A'],['B','Kelas B'],['C','Kelas C'],['D','Kelas D'],['E','Kelas E'],['F','Kelas F'],['G','Kelas G'],['H','Kelas H']]},
-    {key:'shopeeProductSize',label:'Ukuran produk untuk Gratis Ongkir XTRA',type:'select',options:[['regular','Ukuran biasa'],['special','Ukuran khusus']]},
+    {key:'shopeeXtraClass',label:'Kelas kategori Gratis Ongkir XTRA',type:'select',options:[['','Pilih kelas A–H'],['A','Kelas A'],['B','Kelas B'],['C','Kelas C'],['D','Kelas D'],['E','Kelas E'],['F','Kelas F'],['G','Kelas G'],['H','Kelas H']]},
+    {key:'shopeeProductSize',label:'Ukuran produk untuk Gratis Ongkir XTRA',type:'select',options:[['','Pilih ukuran produk'],['regular','Ukuran biasa'],['special','Ukuran khusus']]},
     {key:'shopeeLiveXtra',label:'Ikut Shopee Live XTRA',type:'checkbox'},
     {key:'shopeeVideoXtra',label:'Ikut Shopee Video XTRA',type:'checkbox'},
     {key:'shopeeSpaylaterXtra',label:'Ikut SPayLater XTRA 0%',type:'checkbox'},
@@ -820,6 +835,25 @@ function setupProfiles(){
     wrap.append(label,input);
    }
    $('profileExtraFields').append(wrap);
+  });
+  $('profileExtraFields').querySelectorAll('[data-extra-key]').forEach(control=>{
+   const syncToFeePanel=()=>{
+    if(platform!=='Shopee')return;
+    const key=control.dataset.extraKey;
+    if(key==='shopeeFreeShippingXtra'&&$('shopeeXtraJoined')){
+     $('shopeeXtraJoined').checked=control.checked;
+    }else if(key==='shopeePromoProgram'&&$('shopeePromoProgram')){
+     $('shopeePromoProgram').value=control.value||'none';
+    }else if(key==='shopeeXtraClass'&&$('shopeeXtraClass')){
+     $('shopeeXtraClass').value=control.value||'';
+    }else if(key==='shopeeProductSize'&&$('shopeeProductSize')){
+     $('shopeeProductSize').value=control.value||'';
+    }
+    if(typeof updateShopeeXtraRateInfo==='function')updateShopeeXtraRateInfo();
+    if(typeof calculate==='function')calculate();
+   };
+   control.addEventListener('change',syncToFeePanel);
+   if(control.type!=='checkbox'&&control.type!=='date')control.addEventListener('input',syncToFeePanel);
   });
   updateFeeModelNote(platform,statusSelect.value);
   syncMarketplaceFeeUI(platform,statusSelect.value);
@@ -960,6 +994,12 @@ function setupProfiles(){
   $('profileExtraFields').querySelectorAll('[data-extra-key]').forEach(input=>{
    details[input.dataset.extraKey]=input.type==='checkbox'?input.checked:(input.type==='number'?(input.value===''?'':Number(input.value)):input.value);
   });
+  if(platform==='Shopee'){
+   details.shopeeFreeShippingXtra=$('shopeeXtraJoined').checked;
+   details.shopeePromoProgram=$('shopeePromoProgram').value||'none';
+   details.shopeeXtraClass=$('shopeeXtraClass').value||'';
+   details.shopeeProductSize=$('shopeeProductSize').value||'';
+  }
   const profile={
    id:existing?existing.id:String(Date.now())+'-'+Math.random().toString(36).slice(2,8),
    name,platform,status,
