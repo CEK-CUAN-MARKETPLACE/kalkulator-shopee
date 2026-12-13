@@ -1,0 +1,9 @@
+{
+  "name": "cek-cuan-marketplace",
+  "private": true,
+  "version": "0.1.0",
+  "description": "CEK CUAN MARKETPLACE calculation engine and tests",
+  "scripts": {
+    "test": "node --test"
+  }
+}
