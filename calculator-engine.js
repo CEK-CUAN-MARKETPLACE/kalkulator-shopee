@@ -25,9 +25,14 @@
       throw new TypeError("Data perhitungan tidak valid.");
     }
 
-    const hpp = finiteNonNegative("HPP", input.hpp);
+    const hpp = finiteNonNegative("HPP per unit", input.hpp);
     if (hpp <= 0) {
-      throw new RangeError("HPP harus lebih dari Rp0.");
+      throw new RangeError("HPP per unit harus lebih dari Rp0.");
+    }
+
+    const quantity = Number(input.quantity ?? 1);
+    if (!Number.isInteger(quantity) || quantity <= 0) {
+      throw new RangeError("Kuantitas harus bilangan bulat lebih dari nol.");
     }
 
     const discount = finiteNonNegative("Diskon penjual", input.discount ?? 0);
@@ -51,19 +56,25 @@
 
     const rate = totalRatePercent / 100;
     const targetRate = targetPercent / 100;
+    const totalCost = hpp * quantity;
+    const targetProfit = totalCost * targetRate;
 
-    // Simulasi sederhana: seluruh persentase memakai satu basis biaya yang sama.
-    const requiredNetBeforeRounding = (hpp * (1 + targetRate) + orderFee) / (1 - rate);
-    const rawSellingPrice = requiredNetBeforeRounding + discount;
+    // Biaya proses dikenakan sekali per pesanan, bukan sekali per unit.
+    // Seluruh tarif persentase masih diasumsikan memakai satu basis yang sama.
+    const requiredBasePerUnit =
+      (totalCost + targetProfit + orderFee) / (quantity * (1 - rate));
+    const rawSellingPrice = requiredBasePerUnit + discount;
     const sellingPrice = Math.ceil((rawSellingPrice - 1e-9) / roundingStep) * roundingStep;
     const discountedPrice = Math.max(0, sellingPrice - discount);
-    const percentageFee = discountedPrice * rate;
-    const netProceeds = discountedPrice - percentageFee - orderFee;
-    const netProfit = netProceeds - hpp;
-    const targetProfit = hpp * targetRate;
+    const salesValue = discountedPrice * quantity;
+    const percentageFee = salesValue * rate;
+    const netProceeds = salesValue - percentageFee - orderFee;
+    const netProfit = netProceeds - totalCost;
 
     return {
       hpp,
+      quantity,
+      totalCost,
       discount,
       targetPercent,
       totalRatePercent,
@@ -71,11 +82,12 @@
       roundingStep,
       sellingPrice,
       discountedPrice,
+      salesValue,
       percentageFee,
       netProceeds,
       netProfit,
       targetProfit,
-      profitPercent: (netProfit / hpp) * 100,
+      profitPercent: (netProfit / totalCost) * 100,
       targetAchieved: netProfit + 1e-7 >= targetProfit
     };
   }
