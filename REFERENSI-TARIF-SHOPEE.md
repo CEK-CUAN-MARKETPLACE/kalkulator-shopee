@@ -53,3 +53,35 @@ Persentase kategori dan aturan ukuran harus diambil dari tabel terbaru yang dapa
 - Syarat dan Ketentuan Program Gratis Ongkir XTRA: https://help.shopee.co.id/portal/4/article/71196-1
 - Seller Education Hub — tabel biaya administrasi kategori/subkategori: https://seller.shopee.co.id/edu/article/15965
 - Seller Education Hub — Program Gratis Ongkir XTRA: https://seller.shopee.co.id/edu/article/7216
+
+
+---
+
+## Implementasi kalkulator Shopee — 14 Desember 2026
+
+### Komponen terstruktur yang telah diprogram
+
+| Komponen | Dasar / aturan dalam mesin | Yang harus diperiksa pengguna |
+|---|---|---|
+| Administrasi Non-Star / Star / Star+ | Tarif input manual × nilai produk setelah potongan/voucher penjual; pengecualian Non-Star dimodelkan berdasarkan first upload, order count sebelum pesanan, dan 6 bulan | Pilih tarif subkategori yang tepat dan centang konfirmasi Seller Centre |
+| Administrasi Shopee Mall | Tarif Mall dimasukkan manual | Jangan gunakan tarif Star/Star+ untuk Mall |
+| Biaya proses pesanan | Rp1.250 sekali per transaksi selesai | Pastikan tidak ada pengecualian akun |
+| Biaya Pembayaran Mall | 1,8%, maksimal Rp50.000 per kuantitas produk | Nilai persentase dan cap dibuat dapat diubah pada pengembangan berikutnya bila ketentuan berubah |
+| Gratis Ongkir XTRA | Persentase kelas A–H × harga setelah potongan, cap per kuantitas dan tanggal efektif ukuran | Periksa kelas dan ukuran; tarif override disediakan karena tabel kelas/subkategori belum terbaca penuh |
+| Pre-order | 3% bila produk memenuhi kriteria | Centang hanya jika subkategori produk termasuk daftar berbayar |
+| Promo XTRA | Nilai awal 4,5%, cap awal Rp60.000/unit | Dapat diedit; cocokkan dengan Seller Centre |
+| Promo XTRA+ | Nilai awal 6,5%, cap awal Rp80.000/unit | Dapat diedit; cocokkan dengan Seller Centre |
+| Shopee Live XTRA / Video XTRA | Dihitung bila pesanan memenuhi syarat, persentase dan cap per unit dimasukkan manual | Isi tarif dan cap sesuai Seller Centre; nilai nol tidak diizinkan bila diaktifkan |
+| SPayLater XTRA 0% | Dihitung jika pesanan memenuhi syarat dan persentase dimasukkan | Isi sesuai tenor/ketentuan akun |
+| Affiliate / AMS | Persentase komisi dihitung hanya pada pesanan teratribusi | Isi tarif komisi dan centang hanya pesanan yang berasal dari affiliate |
+| Hemat Biaya Kirim | Biaya flat sekali per pesanan | Default Rp520 hanya panduan; ketentuan resmi menyebut biaya dapat berbeda antarpenjual |
+| Biaya tambahan | Dapat ditulis per unit dan per pesanan | Cocokkan dengan laporan penghasilan/settlement |
+
+### Ketentuan penggunaan aman
+
+- Promo XTRA dan Promo XTRA+ dipilih salah satu; aplikasi menolak perhitungan jika keduanya dinyalakan sekaligus.
+- Status Shopee `Custom` tidak dihitung sebagai Non-Star. Gunakan status Shopee yang benar; jangan memaksa skema yang belum dikenali.
+- Tarif administrasi harus dikonfirmasi sudah dicek di Seller Centre. Nilai 0% hanya digunakan bila tarif akun memang 0% atau pengecualian resmi berlaku.
+- Program Live, Video, SPayLater, affiliate dan Hemat Biaya Kirim tidak dipukul rata untuk semua pesanan. Pengguna harus memilih pesanan yang memenuhi syarat.
+- Nilai Promo XTRA/XTRA+, tarif kelas A–H XTRA, dan beberapa program layanan berasal dari kombinasi syarat resmi dan referensi sekunder; periksa kembali nominal aktual akun karena program dapat berubah.
+- Semua hasil adalah estimasi. Settlement/income details Shopee merupakan rujukan akhir.
