@@ -4,45 +4,52 @@ Kalkulator potongan marketplace, harga jual, dan profit seller.
 
 ## Branch pengembangan
 
-Gunakan branch `ce-cuan-marketplace-redesign` untuk preview/deployment awal. Branch `main` masih menyimpan versi lama dan tidak perlu diubah sampai versi baru lolos QA dan disetujui.
+Gunakan branch `ce-cuan-marketplace-redesign` untuk deployment awal. Branch `main` masih menyimpan versi lama dan tidak perlu diubah sampai versi baru lolos QA dan disetujui.
 
 ## Deploy gratis ke Netlify
 
-1. Masuk ke Netlify menggunakan akun GitHub.
+**Kode sudah siap untuk Netlify, tetapi project Netlify belum dibuat karena membutuhkan otorisasi akun Netlify milik pemilik repository.**
+
+1. Buka https://app.netlify.com/start dan masuk menggunakan akun Netlify.
 2. Pilih **Add new project** → **Import an existing project**.
-3. Hubungkan repository `ridwanpangestu0706-prog/kalkulator-shopee`.
-4. Pilih branch `ce-cuan-marketplace-redesign` sebagai branch deployment.
-5. Build configuration sudah disiapkan pada `netlify.toml`:
-   - Build command: `npm test`
-   - Publish directory: `.`
+3. Pilih GitHub dan izinkan Netlify mengakses repository ini.
+4. Pilih repository `ridwanpangestu0706-prog/kalkulator-shopee`.
+5. Pilih `ce-cuan-marketplace-redesign` sebagai **production branch**. Ini membuat website baru terpisah dari situs GitHub Pages lama.
+6. Netlify akan membaca `netlify.toml`. Konfigurasi yang disiapkan:
+   - Build command: `npm run build && npm test`
+   - Publish directory: `dist`
    - Node version: `22`
-6. Setelah deploy, buka **Domain management** dan ubah nama site menjadi nama unik yang tersedia, misalnya `cekcuanmarketplace`. Alamat akhirnya mengikuti ketersediaan nama di Netlify.
+7. Klik **Deploy**. Setelah berhasil, buka **Domain management** dan ubah nama site menjadi `cekcuanmarketplace` jika nama tersebut tersedia. Alamat akhirnya menjadi `https://cekcuanmarketplace.netlify.app` hanya apabila slug itu tersedia.
 
-Jangan ganti production branch menjadi `main` sebelum perubahan memang ingin diterapkan ke website lama.
+Panduan resmi: https://docs.netlify.com/start/quickstarts/deploy-from-repository/
 
-## Menjalankan tes
+## Build dan tes lokal
 
 Memerlukan Node.js 22 atau lebih baru.
 
 ```bash
+npm run build
 npm test
 ```
 
-GitHub Actions menjalankan tes otomatis ketika ada perubahan di branch pengembangan maupun pull request ke `main`.
+Build menghasilkan folder `dist` yang hanya berisi file web aplikasi. File audit dan source tes tidak ikut diterbitkan.
 
-## Fitur yang ada di cabang pengembangan
+GitHub Actions menjalankan build dan tes otomatis ketika ada perubahan di branch pengembangan maupun pull request ke `main`.
 
-- Kalkulator harga jual rekomendasi untuk satu produk dengan kuantitas pesanan.
-- Simulasi profit satu pesanan dengan beberapa SKU.
+## Fitur di branch pengembangan
+
+- Kalkulator harga jual rekomendasi untuk produk dengan kuantitas pesanan.
+- Biaya proses dikenakan sekali per pesanan dalam kalkulator satu produk.
+- Simulasi profit pesanan multi-SKU.
 - Pembagian biaya proses pesanan secara proporsional berdasarkan nilai bersih produk.
-- Profil tarif toko lokal pada browser/perangkat.
-- Peringatan ketika tanggal pemeriksaan tarif telah lebih dari 30 hari.
-- Fondasi PWA: manifest, ikon, dan service worker.
+- Profil tarif toko lokal di browser/perangkat.
+- Peringatan jika tanggal pemeriksaan tarif lebih dari 30 hari.
+- Fondasi PWA: manifest, ikon, dan service worker dengan cache offline.
 
-## Batasan yang harus diselesaikan sebelum dijual
+## Batasan sebelum dijual
 
 - Tarif persentase masih diinput manual; belum ada sinkronisasi tarif resmi otomatis.
-- Perhitungan multi-produk menghitung profit dari harga jual yang dimasukkan, belum mencari harga jual optimal semua SKU sekaligus.
-- Batas maksimum biaya per kategori/produk dan aturan program khusus belum seluruhnya dimodelkan.
-- PWA, mode offline, serta tampilan pada browser dan perangkat nyata harus diuji sebelum rilis.
-- Alamat Netlify baru hanya dibuat setelah akun/repository dihubungkan dan nama site tersedia.
+- Perhitungan multi-produk menghitung profit dari harga jual yang dimasukkan, belum mencari harga jual optimal untuk semua SKU sekaligus.
+- Batas maksimum biaya per kategori/produk dan seluruh aturan program khusus belum dimodelkan.
+- PWA, mode offline, serta tampilan di browser dan perangkat nyata masih perlu diuji.
+- Deployment dan ketersediaan alamat Netlify belum dikonfirmasi sampai project dihubungkan melalui akun pemilik.
