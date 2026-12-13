@@ -358,7 +358,7 @@ test("admin Shopee harus dikonfirmasi sudah dicek kecuali saat pengecualian Non-
     hpp: 10000, quantity: 1, discount: 0, targetPercent: 0,
     sellerStatus: "Star", transactionDate: "2026-12-14",
     firstProductUploadDate: "", completedOrders: "",
-    adminPercent: 9, adminRateConfirmed: true, orderFee: 1250
+    adminPercent: 9, adminRateConfirmed: false, orderFee: 1250
   };
   assert.throws(() => calculateShopeeAtPrice(base, 20000), /Konfirmasi bahwa tarif administrasi/);
   const confirmed = calculateShopeeAtPrice({...base, adminRateConfirmed: true}, 20000);
