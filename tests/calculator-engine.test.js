@@ -556,7 +556,7 @@ test("XTRA class dan ukuran harus dipilih secara eksplisit, tidak boleh default 
 test("Paket Shopee menampilkan konfirmasi administrasi, sinkron profil dan input biaya manual", () => {
   const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
   assert.ok(html.includes('id="shopeeAdminConfirmed"'));
-  assert.ok(html.includes("Konfirmasi bahwa tarif administrasi sudah diperiksa di Seller Centre"));
+  assert.ok(html.includes("Saya sudah memeriksa tarif administrasi yang tepat dari Seller Centre"));
   assert.ok(html.includes("function syncShopeeProfileField"));
   assert.ok(html.includes("programControlMap"));
   assert.ok(html.includes('id="shopeeShippingSavingsFee" type="number" min="0" step="1" value=""'));
