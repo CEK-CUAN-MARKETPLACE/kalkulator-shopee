@@ -841,9 +841,22 @@ function setupProfiles(){
    const syncToFeePanel=()=>{
     if(platform!=='Shopee')return;
     const key=control.dataset.extraKey;
-    if(key==='shopeeFreeShippingXtra'&&$('shopeeXtraJoined')){
-     $('shopeeXtraJoined').checked=control.checked;
-    }else if(key==='shopeePromoProgram'&&$('shopeePromoProgram')){
+    const programControlMap={
+     shopeeFreeShippingXtra:'shopeeXtraJoined',
+     shopeeLiveXtra:'shopeeLiveXtraEligible',
+     shopeeVideoXtra:'shopeeVideoXtraEligible',
+     shopeeSpaylaterXtra:'shopeeSpaylaterEligible',
+     shopeeAffiliate:'shopeeAffiliateEligible',
+     shopeeShippingSavings:'shopeeShippingSavingsJoined',
+     shopeePreorder:'shopeePreorderEligible'
+    };
+    if(programControlMap[key]&&$(programControlMap[key])){
+     const panelControl=$(programControlMap[key]);
+     panelControl.disabled=!control.checked;
+     if(key==='shopeeFreeShippingXtra')panelControl.checked=control.checked;
+     if(!control.checked)panelControl.checked=false;
+    }
+    if(key==='shopeePromoProgram'&&$('shopeePromoProgram')){
      $('shopeePromoProgram').value=control.value||'none';
     }else if(key==='shopeeXtraClass'&&$('shopeeXtraClass')){
      $('shopeeXtraClass').value=control.value||'';
