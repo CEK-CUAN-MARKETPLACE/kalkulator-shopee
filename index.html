@@ -277,6 +277,7 @@ function syncMarketplaceFeeUI(platform,status){
   if(!$('shopeeTransactionDate').value)$('shopeeTransactionDate').value=localDateValue();
   updateShopeeXtraRateInfo();
  }
+ if(typeof calculate==='function')calculate();
 }
 function renderInvalid(message){
  current=null;
@@ -715,6 +716,7 @@ function setupProfiles(){
    $('profileExtraFields').append(wrap);
   });
   updateFeeModelNote(platform,statusSelect.value);
+  syncMarketplaceFeeUI(platform,statusSelect.value);
  }
  function updateFeeModelNote(platform,status){
   const labels={
@@ -758,6 +760,8 @@ function setupProfiles(){
   $('profileCheckedDate').value=profile.checkedDate||'';
   $('profileSource').value=profile.source||'';
   renderPlatform(profile.platform||'Shopee',normalizeStatus(profile.platform||'Shopee',profile.status),profile.details||{});
+  if($('shopeeXtraJoined'))$('shopeeXtraJoined').checked=Boolean(profile.details&&profile.details.shopeeFreeShippingXtra);
+  if($('shopeePreorderEligible'))$('shopeePreorderEligible').checked=Boolean(profile.details&&profile.details.shopeePreorder);
   feeIds.forEach(id=>{$(id).value=profile.fees&&profile.fees[id]!==undefined?profile.fees[id]:0;});
   feeIds.forEach(id=>$(id).dispatchEvent(new Event('input',{bubbles:true})));
   showAge(profile);
@@ -790,6 +794,10 @@ function setupProfiles(){
  $('profilePlatform').addEventListener('change',()=>{
   renderPlatform($('profilePlatform').value,'',{});
   state('Pilih status toko yang sesuai dengan marketplace ini. Data tarif lama tidak otomatis dipindahkan karena tiap marketplace memiliki struktur berbeda.');
+ });
+ $('profileStatus').addEventListener('change',()=>{
+  syncMarketplaceFeeUI($('profilePlatform').value,$('profileStatus').value);
+  if(typeof calculate==='function')calculate();
  });
  $('profileSelect').addEventListener('change',()=>{
   const profile=profiles.find(item=>item.id===$('profileSelect').value);
@@ -835,6 +843,7 @@ function setupProfiles(){
  // Restore old profiles and make their status marketplace-specific.
  refreshOptions('');
  renderPlatform($('profilePlatform').value||'Shopee','Non-Star',{});
+ if(typeof calculate==='function')calculate();
 }
 
 setupProfiles();
