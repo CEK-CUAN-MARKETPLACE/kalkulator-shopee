@@ -495,3 +495,69 @@ test("profil dan panel biaya menyinkronkan program dan pilihan kategori XTRA", (
   assert.ok(html.includes("details.shopeeXtraClass=$('shopeeXtraClass').value"));
   assert.ok(html.includes("details.shopeeProductSize=$('shopeeProductSize').value"));
 });
+
+test("XTRA dapat memakai tarif override yang dimasukkan dari Seller Centre", () => {
+  const result = calculateShopeeAtPrice({
+    hpp: 10000, quantity: 1, discount: 0, sellerStatus: "Star",
+    transactionDate: "2026-12-14", adminPercent: 0,
+    adminRateConfirmed: true, orderFee: 1250,
+    xtraJoined: true, xtraClass: "A", productSize: "regular",
+    rateOverride: "7.25"
+  }, 20000);
+  assert.equal(result.xtraRule.baseRatePercent, 1.5);
+  assert.equal(result.xtraRule.ratePercent, 7.25);
+  assert.equal(result.xtraRule.rateOverrideApplied, true);
+  assert.equal(result.xtraFee, 1450);
+});
+
+test("Live XTRA, Video XTRA, SPayLater, affiliate dan Hemat Biaya Kirim memakai nilai manual yang diisi", () => {
+  const base = {
+    hpp: 10000, quantity: 2, discount: 0, sellerStatus: "Star",
+    transactionDate: "2026-12-14", adminPercent: 0,
+    adminRateConfirmed: true, orderFee: 1250
+  };
+  const result = calculateShopeeAtPrice({
+    ...base,
+    liveXtraEligible: true, liveXtraPercent: 2, liveXtraCapPerUnit: 20000,
+    videoXtraEligible: true, videoXtraPercent: 3, videoXtraCapPerUnit: 20000,
+    spaylaterEligible: true, spaylaterPercent: 2.5,
+    affiliateEligible: true, affiliatePercent: 5,
+    shippingSavingsJoined: true, shippingSavingsFeePerOrder: 520
+  }, 50000);
+  assert.equal(result.liveXtraFee, 2000);
+  assert.equal(result.videoXtraFee, 3000);
+  assert.equal(result.spaylaterFee, 2500);
+  assert.equal(result.affiliateFee, 5000);
+  assert.equal(result.shippingSavingsFee, 520);
+  assert.equal(result.totalFee,
+    result.liveXtraFee + result.videoXtraFee + result.spaylaterFee +
+    result.affiliateFee + result.shippingSavingsFee + result.orderProcessingFee
+  );
+});
+
+test("Pengecualian Non-Star tidak boleh aktif untuk tanggal transaksi sebelum produk pertama di-upload", () => {
+  const result = getShopeeExemptions({
+    sellerStatus: "Non-Star",
+    firstProductUploadDate: "2026-07-15",
+    completedOrders: 10,
+    transactionDate: "2026-07-01"
+  });
+  assert.equal(result.withinSixMonths, false);
+  assert.equal(result.nonStarAdminExempt, false);
+});
+
+test("XTRA class dan ukuran harus dipilih secara eksplisit, tidak boleh default ke A/ukuran biasa", () => {
+  assert.throws(() => getShopeeXtraRule({
+    sellerStatus: "Non-Star", transactionDate: "2026-12-14",
+    xtraClass: "", productSize: ""
+  }), /Pilih ukuran produk/);
+});
+
+test("Paket Shopee menampilkan konfirmasi administrasi, sinkron profil dan input biaya manual", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  assert.ok(html.includes('id="shopeeAdminConfirmed"'));
+  assert.ok(html.includes("Konfirmasi bahwa tarif administrasi sudah diperiksa di Seller Centre"));
+  assert.ok(html.includes("function syncShopeeProfileField"));
+  assert.ok(html.includes("programControlMap"));
+  assert.ok(html.includes('id="shopeeShippingSavingsFee" type="number" min="0" step="1" value=""'));
+});
