@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
-const { calculateSingleProduct, allocateOrderFee, calculateMultiProductOrder } = require("../calculator-engine.js");
+const { calculateSingleProduct, allocateOrderFee, calculateMultiProductOrder, calculateShopeeSingleProduct, calculateShopeeAtPrice, getShopeeXtraRule, getShopeeExemptions } = require("../calculator-engine.js");
 
 test("kalkulasi dasar mencapai target setelah pembulatan", () => {
   const result = calculateSingleProduct({
@@ -202,4 +202,123 @@ test("label biaya dan catatan pajak berubah/terpisah sesuai marketplace", () => 
   assert.ok(html.includes("Komisi / biaya layanan merchant (%)"));
   assert.ok(html.includes('id="profileTaxInfo"'));
   assert.ok(html.includes("PPh 22 marketplace adalah pemungutan pajak terpisah"));
+});
+
+test("Gratis Ongkir XTRA Non-Mall memakai tarif baru mulai 1 Desember 2026", () => {
+  const regular = getShopeeXtraRule({
+    sellerStatus: "Non-Star", transactionDate: "2026-12-14",
+    xtraClass: "F", productSize: "regular"
+  });
+  const special = getShopeeXtraRule({
+    sellerStatus: "Star+", transactionDate: "2026-12-14",
+    xtraClass: "F", productSize: "special"
+  });
+  assert.equal(regular.ratePercent, 9.5);
+  assert.equal(regular.capPerUnit, 60000);
+  assert.equal(special.ratePercent, 11.5);
+  assert.equal(special.capPerUnit, 80000);
+});
+
+test("Gratis Ongkir XTRA Shopee Mall baru berubah mulai 1 Januari 2027", () => {
+  const before = getShopeeXtraRule({
+    sellerStatus: "Shopee Mall", transactionDate: "2026-12-31",
+    xtraClass: "H", productSize: "regular"
+  });
+  const after = getShopeeXtraRule({
+    sellerStatus: "Shopee Mall", transactionDate: "2027-01-01",
+    xtraClass: "H", productSize: "regular"
+  });
+  assert.equal(before.ratePercent, 8);
+  assert.equal(before.capPerUnit, 40000);
+  assert.equal(before.effective, false);
+  assert.equal(after.ratePercent, 11);
+  assert.equal(after.capPerUnit, 60000);
+  assert.equal(after.effective, true);
+});
+
+test("Gratis Ongkir XTRA dibatasi per unit produk, bukan satu kali per pesanan", () => {
+  const result = calculateShopeeAtPrice({
+    hpp: 100000, quantity: 2, discount: 0, targetPercent: 0,
+    sellerStatus: "Non-Star", transactionDate: "2026-12-14",
+    firstProductUploadDate: "2026-08-02", completedOrders: 100,
+    adminPercent: 0, orderFee: 1250,
+    xtraJoined: true, xtraClass: "H", productSize: "special",
+    preorderEligible: false, manualFeePerUnit: 0, manualFeePerOrder: 0
+  }, 1000000);
+  assert.equal(result.xtraRule.ratePercent, 13);
+  assert.equal(result.xtraFeePerUnit, 80000);
+  assert.equal(result.xtraFee, 160000);
+});
+
+test("Biaya Pembayaran Shopee Mall 1,8% dibatasi Rp50.000 per kuantitas", () => {
+  const result = calculateShopeeAtPrice({
+    hpp: 100000, quantity: 2, discount: 0, targetPercent: 0,
+    sellerStatus: "Shopee Mall", transactionDate: "2026-12-14",
+    firstProductUploadDate: "", completedOrders: "",
+    adminPercent: 0, orderFee: 1250, mallPaymentPercent: 1.8,
+    xtraJoined: false, preorderEligible: false,
+    manualFeePerUnit: 0, manualFeePerOrder: 0
+  }, 5000000);
+  assert.equal(result.mallPaymentFeePerUnit, 50000);
+  assert.equal(result.mallPaymentFee, 100000);
+});
+
+test("pengecualian admin dan biaya proses Non-Star hanya aktif selama syarat dipenuhi", () => {
+  const eligible = getShopeeExemptions({
+    sellerStatus: "Non-Star",
+    firstProductUploadDate: "2026-07-15",
+    completedOrders: 49,
+    transactionDate: "2026-12-14"
+  });
+  const overOrderLimit = getShopeeExemptions({
+    sellerStatus: "Non-Star",
+    firstProductUploadDate: "2026-07-15",
+    completedOrders: 50,
+    transactionDate: "2026-12-14"
+  });
+  const star = getShopeeExemptions({
+    sellerStatus: "Star",
+    firstProductUploadDate: "2026-07-15",
+    completedOrders: 10,
+    transactionDate: "2026-12-14"
+  });
+  assert.equal(eligible.nonStarAdminExempt, true);
+  assert.equal(eligible.orderProcessingExempt, true);
+  assert.equal(overOrderLimit.nonStarAdminExempt, false);
+  assert.equal(overOrderLimit.orderProcessingExempt, false);
+  assert.equal(star.nonStarAdminExempt, false);
+  assert.equal(star.orderProcessingExempt, false);
+});
+
+test("kalkulator Shopee mencari harga jual dengan XTRA dan biaya admin yang terpisah", () => {
+  const result = calculateShopeeSingleProduct({
+    hpp: 40000, quantity: 1, discount: 0, targetPercent: 50,
+    roundingStep: 1000, sellerStatus: "Non-Star",
+    transactionDate: "2026-12-14",
+    firstProductUploadDate: "2026-08-02", completedOrders: 100,
+    adminPercent: 9, orderFee: 1250, xtraJoined: true,
+    xtraClass: "F", productSize: "regular",
+    preorderEligible: false, manualFeePerUnit: 0, manualFeePerOrder: 0
+  });
+  assert.equal(result.sellingPrice, 76000);
+  assert.equal(result.adminFee, 6840);
+  assert.equal(result.xtraFee, 7220);
+  assert.equal(result.orderProcessingFee, 1250);
+  assert.equal(result.netProfit, 20690);
+  assert.equal(result.targetAchieved, true);
+});
+
+test("biaya Pre-order dan biaya program manual ditampilkan sebagai komponen terpisah", () => {
+  const result = calculateShopeeAtPrice({
+    hpp: 10000, quantity: 2, discount: 1000, targetPercent: 0,
+    sellerStatus: "Star", transactionDate: "2026-12-14",
+    firstProductUploadDate: "", completedOrders: "",
+    adminPercent: 0, orderFee: 1250,
+    xtraJoined: false, preorderEligible: true, preorderPercent: 3,
+    manualFeePerUnit: 500, manualFeePerOrder: 750
+  }, 20000);
+  assert.equal(result.baseTotal, 38000);
+  assert.equal(result.preorderFee, 1140);
+  assert.equal(result.manualProgramFee, 1750);
+  assert.equal(result.orderProcessingFee, 1250);
 });
