@@ -275,8 +275,17 @@
       throw new RangeError("Pilih kelas Gratis Ongkir XTRA A sampai H.");
     }
     const index = category.charCodeAt(0) - 65;
+    const baseRatePercent = table[size][index];
+    const rateOverride = input.rateOverride === "" || input.rateOverride == null
+      ? null
+      : finiteNonNegative("Tarif XTRA khusus", input.rateOverride);
+    if (rateOverride !== null && rateOverride >= 100) {
+      throw new RangeError("Tarif XTRA khusus harus kurang dari 100%.");
+    }
     return {
-      ratePercent: table[size][index],
+      ratePercent: rateOverride === null ? baseRatePercent : rateOverride,
+      baseRatePercent,
+      rateOverrideApplied: rateOverride !== null,
       capPerUnit: size === "special" ? table.specialCap : table.regularCap,
       effective,
       effectiveDate: newEffectiveDate,
@@ -347,6 +356,18 @@
     const mallPaymentRate = finiteNonNegative("Biaya pembayaran Mall", input.mallPaymentPercent ?? 1.8);
     const mallPaymentCap = finiteNonNegative("Batas biaya pembayaran Mall", input.mallPaymentCapPerUnit ?? 50000);
     const preorderRate = finiteNonNegative("Biaya layanan Pre-order", input.preorderPercent ?? 3);
+    const liveXtraRate = finiteNonNegative("Shopee Live XTRA", input.liveXtraPercent ?? 0);
+    const liveXtraCap = finiteNonNegative("Batas Shopee Live XTRA per unit", input.liveXtraCapPerUnit ?? 20000);
+    const videoXtraRate = finiteNonNegative("Shopee Video XTRA", input.videoXtraPercent ?? 0);
+    const videoXtraCap = finiteNonNegative("Batas Shopee Video XTRA per unit", input.videoXtraCapPerUnit ?? 20000);
+    const spaylaterRate = finiteNonNegative("SPayLater XTRA", input.spaylaterPercent ?? 0);
+    const affiliateEligible = Boolean(input.affiliateEligible);
+    const affiliateRate = affiliateEligible
+      ? finiteNonNegative("Komisi affiliate / AMS", input.affiliatePercent ?? 0)
+      : 0;
+    const shippingSavingsFee = input.shippingSavingsJoined
+      ? finiteNonNegative("Program Hemat Biaya Kirim per pesanan", input.shippingSavingsFeePerOrder ?? 520)
+      : 0;
     const manualPerUnit = finiteNonNegative("Biaya program lain per unit", input.manualFeePerUnit ?? 0);
     const manualPerOrder = finiteNonNegative("Biaya program lain per pesanan", input.manualFeePerOrder ?? 0);
 
@@ -370,7 +391,7 @@
     let xtraRule = null;
     let xtraFeePerUnit = 0;
     if (input.xtraJoined) {
-      xtraRule = getShopeeXtraRule(input);
+      xtraRule = getShopeeXtraRule({ ...input, sellerStatus: status });
       xtraFeePerUnit = Math.min(basePerUnit * xtraRule.ratePercent / 100, xtraRule.capPerUnit);
     }
     const xtraFee = xtraFeePerUnit * quantity;
@@ -379,7 +400,7 @@
       ? baseTotal * preorderRate / 100
       : 0;
 
-    // Promo XTRA and Promo XTRA+ are optional programs with per-quantity caps.
+    // Promo XTRA and Promo XTRA+ are mutually exclusive options in this calculator.
     const promoXtraFeePerUnit = input.promoXtraJoined
       ? Math.min(basePerUnit * 4.5 / 100, 60000)
       : 0;
@@ -389,11 +410,42 @@
       : 0;
     const promoXtraPlusFee = promoXtraPlusFeePerUnit * quantity;
 
+    const liveXtraFeePerUnit = input.liveXtraEligible
+      ? Math.min(basePerUnit * liveXtraRate / 100, liveXtraCap)
+      : 0;
+    const liveXtraFee = liveXtraFeePerUnit * quantity;
+    const videoXtraFeePerUnit = input.videoXtraEligible
+      ? Math.min(basePerUnit * videoXtraRate / 100, videoXtraCap)
+      : 0;
+    const videoXtraFee = videoXtraFeePerUnit * quantity;
+    const spaylaterFee = input.spaylaterEligible
+      ? baseTotal * spaylaterRate / 100
+      : 0;
+    const affiliateFee = affiliateEligible
+      ? baseTotal * affiliateRate / 100
+      : 0;
+
+    const totalVariableRate = effectiveAdminRate +
+      (isMall ? mallPaymentRate : 0) +
+      (input.xtraJoined ? xtraRule.ratePercent : 0) +
+      (input.preorderEligible ? preorderRate : 0) +
+      (input.promoXtraJoined ? 4.5 : 0) +
+      (input.promoXtraPlusJoined ? 6.5 : 0) +
+      (input.liveXtraEligible ? liveXtraRate : 0) +
+      (input.videoXtraEligible ? videoXtraRate : 0) +
+      (input.spaylaterEligible ? spaylaterRate : 0) +
+      affiliateRate;
+    if (totalVariableRate >= 100) {
+      throw new RangeError("Total biaya persentase Shopee harus kurang dari 100%. Periksa tarif administrasi dan program.");
+    }
+
     const orderProcessingFee = exemptions.orderProcessingExempt ? 0 : orderFeeValue;
     const manualProgramFee = manualPerUnit * quantity + manualPerOrder;
     const salesValue = baseTotal;
     const totalFee = adminFee + mallPaymentFee + xtraFee + preorderFee +
-      promoXtraFee + promoXtraPlusFee + orderProcessingFee + manualProgramFee;
+      promoXtraFee + promoXtraPlusFee + liveXtraFee + videoXtraFee +
+      spaylaterFee + affiliateFee + orderProcessingFee + shippingSavingsFee +
+      manualProgramFee;
     const netProceeds = salesValue - totalFee;
     const totalCost = hpp * quantity;
     const netProfit = netProceeds - totalCost;
@@ -425,6 +477,22 @@
       promoXtraPlusJoined: Boolean(input.promoXtraPlusJoined),
       promoXtraPlusFeePerUnit,
       promoXtraPlusFee,
+      liveXtraEligible: Boolean(input.liveXtraEligible),
+      liveXtraPercent: input.liveXtraEligible ? liveXtraRate : 0,
+      liveXtraFeePerUnit,
+      liveXtraFee,
+      videoXtraEligible: Boolean(input.videoXtraEligible),
+      videoXtraPercent: input.videoXtraEligible ? videoXtraRate : 0,
+      videoXtraFeePerUnit,
+      videoXtraFee,
+      spaylaterEligible: Boolean(input.spaylaterEligible),
+      spaylaterPercent: input.spaylaterEligible ? spaylaterRate : 0,
+      spaylaterFee,
+      affiliateEligible,
+      affiliatePercent: affiliateRate,
+      affiliateFee,
+      shippingSavingsFee,
+      totalVariableRate,
       orderProcessingFee,
       orderProcessingExempt: exemptions.orderProcessingExempt,
       manualProgramFee,
