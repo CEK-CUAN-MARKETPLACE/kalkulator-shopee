@@ -69,3 +69,35 @@ test("alokasi menolak kuantitas nol dan pesanan tanpa nilai", () => {
   assert.throws(() => allocateOrderFee([{ unitNetPrice: 1000, quantity: 0 }], 1250), /Kuantitas/);
   assert.throws(() => allocateOrderFee([{ unitNetPrice: 0, quantity: 1 }], 1250), /Total nilai bersih/);
 });
+
+test("simulasi multi-produk membagi Rp1.250 sesuai proporsi nilai bersih SKU", () => {
+  const result = calculateMultiProductOrder([
+    { name: "Produk A", hpp: 4000, sellingPrice: 10000, discount: 2000, quantity: 1, ratePercent: 0 },
+    { name: "Produk B", hpp: 8000, sellingPrice: 20000, discount: 4000, quantity: 2, ratePercent: 0 },
+    { name: "Produk C", hpp: 15000, sellingPrice: 30000, discount: 10000, quantity: 2, ratePercent: 0 }
+  ], 1250);
+  assert.deepEqual(result.lines.map(line => line.allocatedOrderFee), [125, 500, 625]);
+  assert.equal(result.summary.allocatedOrderFee, 1250);
+  assert.equal(result.summary.salesValue, 80000);
+  assert.equal(result.summary.totalCost, 50000);
+  assert.equal(result.summary.netProfit, 28750);
+});
+
+test("simulasi multi-produk menghitung potongan persentase dan profit tiap SKU", () => {
+  const result = calculateMultiProductOrder([
+    { name: "Produk A", hpp: 4000, sellingPrice: 10000, discount: 2000, quantity: 1, ratePercent: 10 },
+    { name: "Produk B", hpp: 8000, sellingPrice: 20000, discount: 4000, quantity: 2, ratePercent: 5 }
+  ], 1250);
+  assert.equal(result.summary.allocatedOrderFee, 1250);
+  assert.equal(result.lines.reduce((sum, line) => sum + line.percentageFee, 0), result.summary.percentageFee);
+  assert.equal(result.lines.reduce((sum, line) => sum + line.netProfit, 0), result.summary.netProfit);
+});
+
+test("simulasi multi-produk menolak diskon di atas harga jual dan tarif 100%", () => {
+  assert.throws(() => calculateMultiProductOrder([
+    { name: "Salah diskon", hpp: 1000, sellingPrice: 10000, discount: 11000, quantity: 1, ratePercent: 0 }
+  ], 1250), /tidak boleh melebihi harga jual/);
+  assert.throws(() => calculateMultiProductOrder([
+    { name: "Tarif", hpp: 1000, sellingPrice: 10000, discount: 0, quantity: 1, ratePercent: 100 }
+  ], 1250), /kurang dari 100%/);
+});
