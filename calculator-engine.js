@@ -377,6 +377,15 @@
     const affiliateRate = affiliateEligible
       ? finiteNonNegative("Komisi affiliate / AMS", input.affiliatePercent ?? 0)
       : 0;
+    const affiliateAdditionalDeduction = affiliateEligible
+      ? finiteNonNegative("Pengurang tambahan dasar affiliate per pesanan", input.affiliateAdditionalDeductionPerOrder ?? 0)
+      : 0;
+    const affiliateVatRate = affiliateEligible
+      ? finiteNonNegative("PPN atas komisi affiliate / AMS", input.affiliateVatPercent ?? 11)
+      : 0;
+    if (affiliateVatRate >= 100) {
+      throw new RangeError("Persentase PPN affiliate harus kurang dari 100%.");
+    }
     const shippingSavingsFee = input.shippingSavingsJoined
       ? finiteNonNegative("Program Hemat Biaya Kirim per pesanan", input.shippingSavingsFeePerOrder ?? 0)
       : 0;
@@ -451,9 +460,18 @@
     if (affiliateEligible && affiliateRate <= 0) {
       throw new RangeError("Isi komisi affiliate / AMS yang berlaku untuk pesanan ini.");
     }
-    const affiliateFee = affiliateEligible
-      ? baseTotal * affiliateRate / 100
+    // Shopee defines the affiliate commission base as net completed-purchase value.
+    // baseTotal is the item value after seller discount; additional voucher/shipping/coin deductions are entered per order.
+    const affiliateBaseValue = affiliateEligible
+      ? Math.max(0, baseTotal - affiliateAdditionalDeduction)
       : 0;
+    const affiliateFee = affiliateEligible
+      ? affiliateBaseValue * affiliateRate / 100
+      : 0;
+    const affiliateVatFee = affiliateEligible
+      ? affiliateFee * affiliateVatRate / 100
+      : 0;
+    const affiliateTotalFee = affiliateFee + affiliateVatFee;
 
     if (input.shippingSavingsJoined && shippingSavingsFee <= 0) {
       throw new RangeError("Isi biaya Program Hemat Biaya Kirim dari rincian akun. Tarif dapat berbeda antarpenjual.");
@@ -468,7 +486,7 @@
       (input.liveXtraEligible ? liveXtraRate : 0) +
       (input.videoXtraEligible ? videoXtraRate : 0) +
       (input.spaylaterEligible ? spaylaterRate : 0) +
-      affiliateRate;
+      (affiliateRate * (1 + affiliateVatRate / 100));
     if (totalVariableRate >= 100) {
       throw new RangeError("Total biaya persentase Shopee harus kurang dari 100%. Periksa tarif administrasi dan program.");
     }
@@ -478,7 +496,7 @@
     const salesValue = baseTotal;
     const totalFee = adminFee + mallPaymentFee + xtraFee + preorderFee +
       promoXtraFee + promoXtraPlusFee + liveXtraFee + videoXtraFee +
-      spaylaterFee + affiliateFee + orderProcessingFee + shippingSavingsFee +
+      spaylaterFee + affiliateFee + affiliateVatFee + orderProcessingFee + shippingSavingsFee +
       manualProgramFee;
     const netProceeds = salesValue - totalFee;
     const totalCost = hpp * quantity;
@@ -529,7 +547,12 @@
       spaylaterFee,
       affiliateEligible,
       affiliatePercent: affiliateRate,
+      affiliateAdditionalDeduction,
+      affiliateBaseValue,
       affiliateFee,
+      affiliateVatPercent: affiliateVatRate,
+      affiliateVatFee,
+      affiliateTotalFee,
       shippingSavingsFee,
       totalVariableRate,
       orderProcessingFee,
