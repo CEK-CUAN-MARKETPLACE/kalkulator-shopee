@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { calculateSingleProduct, allocateOrderFee } = require("../calculator-engine.js");
+const { calculateSingleProduct, allocateOrderFee, calculateMultiProductOrder } = require("../calculator-engine.js");
 
 test("kalkulasi dasar mencapai target setelah pembulatan", () => {
   const result = calculateSingleProduct({
