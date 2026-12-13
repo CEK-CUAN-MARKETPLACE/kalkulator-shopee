@@ -158,3 +158,23 @@ Sumber resmi: https://help.shopee.co.id/portal/4/article/73983
 - PPN default pada form adalah 11% sebagai nilai efektif referensi; pengguna dapat mengubahnya sesuai invoice/bukti pungut yang diterima. DJP menyatakan tarif PPN 12% dengan DPP nilai lain 11/12 untuk skema PMSE; cek bukti pungut akun untuk perlakuan yang dikenakan pada komisi AMS.
 
 Sumber PPN DJP: https://pajak.go.id/id/tentang-pajak/digital
+
+
+## Affiliate Marketing Solution (AMS) — dasar komisi dan PPN
+
+Syarat resmi AMS untuk penjual yang berpartisipasi (bagian 4.1–4.2) menyatakan:
+- Komisi affiliate/PPS hanya dibayar untuk Pembelian Selesai yang berasal dari tautan affiliate yang memenuhi persyaratan.
+- **Nilai Pembelian Selesai Bersih** berarti total nilai Pembelian Selesai dikurangi potongan harga, biaya kirim, voucher, dan potongan lain seperti Koin Shopee.
+- Biaya Komisi dihitung dengan mengalikan Tarif Komisi dengan Nilai Pembelian Selesai Bersih.
+- Biaya Komisi yang dibayarkan penjual **belum termasuk PPN**; penjual wajib membayar komisi beserta PPN kepada Shopee.
+
+Implementasi CEK CUAN:
+- Harga setelah diskon penjual menjadi dasar awal.
+- Pengguna dapat memasukkan pengurang tambahan per pesanan untuk ongkir, voucher, Koin Shopee, dan potongan lain yang belum tercermin pada harga setelah diskon penjual.
+- Komisi AMS dihitung dari nilai bersih tersebut dikalikan tarif komisi yang diisi pengguna.
+- PPN atas komisi dihitung terpisah, ditambahkan ke komisi, dan ditampilkan sebagai baris hasil tersendiri.
+- Nilai PPN default 11% adalah referensi efektif yang dapat diedit; DJP menjelaskan tarif nominal PPN PMSE 12% dengan dasar pengenaan 11/12, sehingga perhitungan efektifnya 11% pada basis nilai yang tidak termasuk PPN. Cocokkan dengan invoice/bukti pungut Shopee karena perlakuan dan dokumen aktual yang diterima penjual menjadi rujukan akhir.
+
+Sumber:
+- Syarat dan Ketentuan Program Affiliate Marketing Solution — Penjual yang Berpartisipasi, bagian 4.1–4.2: https://help.shopee.co.id/portal/4/article/73983
+- Informasi tarif PPN PMSE DJP: https://pajak.go.id/id/tentang-pajak/digital
