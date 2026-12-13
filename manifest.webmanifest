@@ -1,0 +1,19 @@
+{
+  "name": "CEK CUAN MARKETPLACE",
+  "short_name": "CEK CUAN",
+  "description": "Kalkulator potongan marketplace, harga jual, dan profit seller.",
+  "lang": "id-ID",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#081321",
+  "theme_color": "#10243A",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
