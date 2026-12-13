@@ -338,6 +338,11 @@ function updateShopeeXtraRateInfo(){
    ' berlaku untuk status toko ini sejak '+rule.effectiveDate+'. Pastikan kelas produk cocok dengan Seller Centre.';
  }catch(error){info.textContent=error.message;}
 }
+function syncShopeePromoSettings(){
+ const program=$('shopeePromoProgram')?.value||'none';
+ if($('promoXtraSettings'))$('promoXtraSettings').hidden=program!=='xtra';
+ if($('promoXtraPlusSettings'))$('promoXtraPlusSettings').hidden=program!=='xtraPlus';
+}
 function syncMarketplaceFeeUI(platform,status){
  const isShopee=platform==='Shopee';
  $('genericFeeFields').hidden=isShopee;
@@ -508,13 +513,18 @@ function calculate(){
 ids.forEach(id=>$(id).addEventListener('input',calculate));
 ['shopeeAdminPercent','shopeeAdminConfirmed','shopeeMallPaymentPercent','shopeeTransactionDate',
  'shopeeXtraJoined','shopeeXtraClass','shopeeProductSize','shopeePreorderEligible',
- 'shopeePromoProgram','shopeePreorderPercent','shopeeManualFeePerUnit','shopeeManualFeePerOrder',
+ 'shopeePromoProgram','shopeePromoXtraPercent','shopeePromoXtraCap','shopeePromoXtraPlusPercent','shopeePromoXtraPlusCap',
+ 'shopeePreorderPercent','shopeeManualFeePerUnit','shopeeManualFeePerOrder',
  'shopeeXtraRateOverride','shopeeLiveXtraEligible','shopeeLiveXtraPercent','shopeeLiveXtraCap',
  'shopeeVideoXtraEligible','shopeeVideoXtraPercent','shopeeVideoXtraCap',
  'shopeeSpaylaterEligible','shopeeSpaylaterPercent','shopeeAffiliateEligible','shopeeAffiliatePercent',
  'shopeeShippingSavingsJoined','shopeeShippingSavingsFee'].forEach(id=>{
  const input=$(id);
  if(input)input.addEventListener('input',()=>{
+  if(id==='shopeePromoProgram'){
+   syncShopeeProfileField('shopeePromoProgram',input.value);
+   syncShopeePromoSettings();
+  }
   if(id==='shopeeXtraJoined')syncShopeeProfileField('shopeeFreeShippingXtra',input.checked);
   if(id==='shopeePromoProgram')syncShopeeProfileField('shopeePromoProgram',input.value);
   if(id==='shopeeXtraClass')syncShopeeProfileField('shopeeXtraClass',input.value);
@@ -593,6 +603,7 @@ copySummaryButton.addEventListener('click',()=>{
  }
  copy(lines.join('\n'),copySummaryButton,'Salin rincian');
 });
+syncShopeePromoSettings();
 calculate();
 if('serviceWorker' in navigator && location.protocol === 'https:'){
  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
@@ -963,6 +974,10 @@ function setupProfiles(){
   assign('orderFee',fees.orderFee??1250);
   assign('shopeeXtraRateOverride',fees.xtraRateOverride??'');
   assign('shopeePreorderPercent',fees.preorderPercent??3);
+  assign('shopeePromoXtraPercent',fees.promoXtraPercent??4.5);
+  assign('shopeePromoXtraCap',fees.promoXtraCap??60000);
+  assign('shopeePromoXtraPlusPercent',fees.promoXtraPlusPercent??6.5);
+  assign('shopeePromoXtraPlusCap',fees.promoXtraPlusCap??80000);
   assign('shopeeManualFeePerUnit',fees.manualFeePerUnit??0);
   assign('shopeeManualFeePerOrder',fees.manualFeePerOrder??0);
   assign('shopeeLiveXtraPercent',fees.liveXtraPercent??0);
@@ -974,6 +989,7 @@ function setupProfiles(){
   assign('shopeeShippingSavingsFee',fees.shippingSavingsFee??'');
   feeIds.forEach(id=>$(id).dispatchEvent(new Event('input',{bubbles:true})));
   updateShopeeXtraRateInfo();
+  syncShopeePromoSettings();
   calculate();
   showAge(profile);
  }
@@ -1048,6 +1064,10 @@ function setupProfiles(){
     orderFee:$('orderFee').value===''?0:Number($('orderFee').value),
     xtraRateOverride:$('shopeeXtraRateOverride').value.trim(),
     preorderPercent:$('shopeePreorderPercent').value===''?3:Number($('shopeePreorderPercent').value),
+    promoXtraPercent:$('shopeePromoXtraPercent').value===''?4.5:Number($('shopeePromoXtraPercent').value),
+    promoXtraCap:$('shopeePromoXtraCap').value===''?60000:Number($('shopeePromoXtraCap').value),
+    promoXtraPlusPercent:$('shopeePromoXtraPlusPercent').value===''?6.5:Number($('shopeePromoXtraPlusPercent').value),
+    promoXtraPlusCap:$('shopeePromoXtraPlusCap').value===''?80000:Number($('shopeePromoXtraPlusCap').value),
     manualFeePerUnit:Number($('shopeeManualFeePerUnit').value)||0,
     manualFeePerOrder:Number($('shopeeManualFeePerOrder').value)||0,
     liveXtraPercent:Number($('shopeeLiveXtraPercent').value)||0,
