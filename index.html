@@ -241,55 +241,152 @@ const pct=n=>n.toLocaleString('id-ID',{maximumFractionDigits:2})+'%';
 let current=null;
 const copyPriceButton=$('copyPrice'),copySummaryButton=$('copySummary');
 
+function localDateValue(){
+ const now=new Date();
+ const y=now.getFullYear(),m=String(now.getMonth()+1).padStart(2,'0'),d=String(now.getDate()).padStart(2,'0');
+ return y+'-'+m+'-'+d;
+}
+function updateShopeeXtraRateInfo(){
+ const info=$('shopeeXtraRateInfo');
+ if(!info)return;
+ if(!$('shopeeXtraJoined').checked){
+  info.textContent='Toko tidak mengikuti Gratis Ongkir XTRA. Biaya XTRA = Rp0.';
+  return;
+ }
+ try{
+  const rule=window.CekCuanCalculator.getShopeeXtraRule({
+   sellerStatus:$('profileStatus').value,
+   transactionDate:$('shopeeTransactionDate').value,
+   xtraClass:$('shopeeXtraClass').value,
+   productSize:$('shopeeProductSize').value
+  });
+  info.textContent='Tarif kelas '+rule.category+': '+pct(rule.ratePercent)+'; batas '+money(rule.capPerUnit)+' per unit ('+
+   (rule.size==='special'?'ukuran khusus':'ukuran biasa')+'). Tarif '+(rule.effective?'baru':'lama')+
+   ' berlaku untuk status toko ini sejak '+rule.effectiveDate+'. Pastikan kelas produk cocok dengan Seller Centre.';
+ }catch(error){info.textContent=error.message;}
+}
+function syncMarketplaceFeeUI(platform,status){
+ const isShopee=platform==='Shopee';
+ $('genericFeeFields').hidden=isShopee;
+ $('shopeeFeeFields').hidden=!isShopee;
+ $('orderFeeField').querySelector('label').textContent=isShopee
+  ?'Biaya proses per transaksi selesai (Rp)'
+  :'Biaya proses / biaya tetap pesanan (Rp)';
+ $('mallPaymentField').hidden=!(isShopee&&status==='Shopee Mall');
+ if(isShopee){
+  if(!$('shopeeTransactionDate').value)$('shopeeTransactionDate').value=localDateValue();
+  updateShopeeXtraRateInfo();
+ }
+}
 function renderInvalid(message){
  current=null;
  $('sellingPrice').textContent='Periksa input';
- $('vBase').textContent='—';
- $('vRate').textContent='—';
- $('vPercentFee').textContent='—';
- $('vOrderFee').textContent='—';
- $('vNet').textContent='—';
- $('vProfit').textContent='—';
- $('vTarget').textContent='—';
- $('profitPercent').textContent='—';
- $('profitPercent').style.color='var(--red)';
+ ['vBase','vRate','vPercentFee','vOrderFee','vNet','vProfit','vTarget','profitPercent',
+  'vShopeeAdmin','vShopeeMall','vShopeeXtra','vShopeePreorder','vShopeeManual'].forEach(id=>{
+   if($(id))$(id).textContent='—';
+  });
+ ['genericRateRow','genericPercentFeeRow','shopeeAdminRow','shopeeMallRow','shopeeXtraRow',
+  'shopeePreorderRow','shopeeManualRow'].forEach(id=>{if($(id))$(id).hidden=true;});
  $('status').textContent=message;
+ $('profitPercent').style.color='var(--red)';
  copyPriceButton.disabled=true;
  copySummaryButton.disabled=true;
 }
 function calculate(){
  const value=id=>$(id).value.trim()===''?0:Number($(id).value);
  try{
-  const result=window.CekCuanCalculator.calculateSingleProduct({
-   hpp:value('capital'),
-   quantity:value('quantity'),
-   discount:value('discount'),
-   targetPercent:value('target'),
-   adminPercent:value('admin'),
-   shippingPercent:value('shipping'),
-   promoPercent:value('promo'),
-   otherPercent:value('other'),
-   orderFee:value('orderFee'),
-   roundingStep:value('rounding')
-  });
-  current=result;
-  $('sellingPrice').textContent=money(result.sellingPrice);
-  $('vBase').textContent=money(result.salesValue);
-  $('vRate').textContent=pct(result.totalRatePercent);
-  $('vPercentFee').textContent=money(result.percentageFee);
-  $('vOrderFee').textContent=money(result.orderFee);
-  $('vNet').textContent=money(result.netProceeds);
-  $('vProfit').textContent=money(result.netProfit);
-  $('vTarget').textContent=money(result.targetProfit);
-  $('profitPercent').textContent=pct(result.profitPercent);
-  $('profitPercent').style.color=result.targetAchieved?'var(--green)':'var(--red)';
-  const discountWarning=result.discount>result.hpp
-   ?' Diskon penjual lebih besar dari HPP; pastikan nilai diskon sudah benar.'
-   :'';
-  $('status').textContent=(result.targetAchieved
-   ?'Target profit tercapai berdasarkan tarif yang dimasukkan.'
-   :'Target profit belum tercapai. Periksa input.'
-  )+discountWarning;
+  const platform=$('profilePlatform').value||'Shopee';
+  let result;
+  if(platform==='Shopee'){
+   const firstUpload=$('extra-firstProductUploadDate')?.value||'';
+   const orders=$('extra-completedOrders')?.value??'';
+   result=window.CekCuanCalculator.calculateShopeeSingleProduct({
+    hpp:value('capital'),
+    quantity:value('quantity'),
+    discount:value('discount'),
+    targetPercent:value('target'),
+    roundingStep:value('rounding'),
+    sellerStatus:$('profileStatus').value||'Non-Star',
+    transactionDate:$('shopeeTransactionDate').value,
+    firstProductUploadDate:firstUpload,
+    completedOrders:orders,
+    adminPercent:value('shopeeAdminPercent'),
+    orderFee:value('orderFee'),
+    mallPaymentPercent:value('shopeeMallPaymentPercent'),
+    mallPaymentCapPerUnit:50000,
+    xtraJoined:$('shopeeXtraJoined').checked,
+    xtraClass:$('shopeeXtraClass').value,
+    productSize:$('shopeeProductSize').value,
+    preorderEligible:$('shopeePreorderEligible').checked,
+    preorderPercent:value('shopeePreorderPercent'),
+    manualFeePerUnit:value('shopeeManualFeePerUnit'),
+    manualFeePerOrder:value('shopeeManualFeePerOrder')
+   });
+   result.isShopee=true;
+   current=result;
+   $('genericRateRow').hidden=true;
+   $('genericPercentFeeRow').hidden=true;
+   $('shopeeAdminRow').hidden=false;
+   $('shopeeMallRow').hidden=result.mallPaymentFee<=0;
+   $('shopeeXtraRow').hidden=result.xtraFee<=0;
+   $('shopeePreorderRow').hidden=result.preorderFee<=0;
+   $('shopeeManualRow').hidden=result.manualProgramFee<=0;
+   $('sellingPrice').textContent=money(result.sellingPrice);
+   $('vBase').textContent=money(result.salesValue);
+   $('vShopeeAdmin').textContent=money(result.adminFee);
+   $('vShopeeMall').textContent=money(result.mallPaymentFee);
+   $('vShopeeXtra').textContent=money(result.xtraFee);
+   $('vShopeePreorder').textContent=money(result.preorderFee);
+   $('vShopeeManual').textContent=money(result.manualProgramFee);
+   $('vOrderFee').textContent=money(result.orderProcessingFee);
+   $('vNet').textContent=money(result.netProceeds);
+   $('vProfit').textContent=money(result.netProfit);
+   $('vTarget').textContent=money(result.targetProfit);
+   $('profitPercent').textContent=pct(result.profitPercent||0);
+   $('profitPercent').style.color=result.targetAchieved?'var(--green)':'var(--red)';
+   const notes=[];
+   if(result.adminExempt)notes.push('Biaya administrasi Non-Star diperkirakan bebas berdasarkan tanggal upload, jumlah pesanan, dan masa 6 bulan yang diisi.');
+   if(result.orderProcessingExempt)notes.push('Biaya proses Rp1.250 diperkirakan bebas karena masih dalam 50 pesanan pertama yang memenuhi syarat.');
+   if(result.xtraRule)notes.push('XTRA '+result.xtraRule.category+' '+pct(result.xtraRule.ratePercent)+' dengan batas '+money(result.xtraRule.capPerUnit)+' per unit.');
+   $('status').textContent=(result.targetAchieved
+    ?'Target profit tercapai berdasarkan komponen Shopee yang diisi.'
+    :'Target profit belum tercapai. Periksa input.'
+   )+(notes.length?' '+notes.join(' '):'')+' Komponen program lain hanya masuk jika nominalnya diisi.';
+  }else{
+   const generic=window.CekCuanCalculator.calculateSingleProduct({
+    hpp:value('capital'),
+    quantity:value('quantity'),
+    discount:value('discount'),
+    targetPercent:value('target'),
+    adminPercent:value('admin'),
+    shippingPercent:value('shipping'),
+    promoPercent:value('promo'),
+    otherPercent:value('other'),
+    orderFee:value('orderFee'),
+    roundingStep:value('rounding')
+   });
+   result={...generic,isShopee:false};
+   current=result;
+   $('genericRateRow').hidden=false;
+   $('genericPercentFeeRow').hidden=false;
+   ['shopeeAdminRow','shopeeMallRow','shopeeXtraRow','shopeePreorderRow','shopeeManualRow'].forEach(id=>$(id).hidden=true);
+   $('sellingPrice').textContent=money(result.sellingPrice);
+   $('vBase').textContent=money(result.salesValue);
+   $('vRate').textContent=pct(result.totalRatePercent);
+   $('vPercentFee').textContent=money(result.percentageFee);
+   $('vOrderFee').textContent=money(result.orderFee);
+   $('vNet').textContent=money(result.netProceeds);
+   $('vProfit').textContent=money(result.netProfit);
+   $('vTarget').textContent=money(result.targetProfit);
+   $('profitPercent').textContent=pct(result.profitPercent);
+   $('profitPercent').style.color=result.targetAchieved?'var(--green)':'var(--red)';
+   const discountWarning=result.discount>result.hpp
+    ?' Diskon penjual lebih besar dari HPP; pastikan nilai diskon sudah benar.':'';
+   $('status').textContent=(result.targetAchieved
+    ?'Target profit tercapai berdasarkan tarif yang dimasukkan.'
+    :'Target profit belum tercapai. Periksa input.'
+   )+discountWarning;
+  }
   copyPriceButton.disabled=false;
   copySummaryButton.disabled=false;
  }catch(error){
@@ -297,6 +394,14 @@ function calculate(){
  }
 }
 ids.forEach(id=>$(id).addEventListener('input',calculate));
+['shopeeAdminPercent','shopeeMallPaymentPercent','shopeeTransactionDate',
+ 'shopeeXtraJoined','shopeeXtraClass','shopeeProductSize','shopeePreorderEligible',
+ 'shopeePreorderPercent','shopeeManualFeePerUnit','shopeeManualFeePerOrder'].forEach(id=>{
+ const input=$(id);
+ if(input)input.addEventListener('input',()=>{updateShopeeXtraRateInfo();calculate();});
+ if(input&&input.type==='checkbox')input.addEventListener('change',()=>{updateShopeeXtraRateInfo();calculate();});
+});
+['capital','discount','quantity','target','rounding','orderFee'].forEach(id=>$(id).addEventListener('input',calculate));
 async function copy(text,button,label){
  try{
   if(navigator.clipboard&&window.isSecureContext){
@@ -317,21 +422,43 @@ copyPriceButton.addEventListener('click',()=>{
 copySummaryButton.addEventListener('click',()=>{
  if(!current)return;
  const c=current;
- const lines=[
-  'CEK CUAN MARKETPLACE',
-  'Modal per unit: '+money(c.hpp),
-  'Kuantitas: '+String(c.quantity),
-  'Diskon penjual: '+money(c.discount),
-  'Target profit: '+pct(c.targetPercent),
-  'Harga jual: '+money(c.sellingPrice),
-  'Harga jual per unit: '+money(c.sellingPrice),
-  'Total setelah diskon: '+money(c.salesValue),
-  'Total biaya persentase: '+pct(c.totalRatePercent),
-  'Potongan persentase: '+money(c.percentageFee),
-  'Biaya proses pesanan: '+money(c.orderFee),
-  'Uang bersih: '+money(c.netProceeds),
-  'Profit bersih: '+money(c.netProfit)
- ];
+ let lines;
+ if(c.isShopee){
+  lines=[
+   'CEK CUAN MARKETPLACE — SHOPEE',
+   'Status toko: '+$('profileStatus').value,
+   'Harga jual per unit: '+money(c.sellingPrice),
+   'Kuantitas: '+c.quantity,
+   'HPP total: '+money(c.totalCost),
+   'Diskon/voucher penjual per unit: '+money(c.discountPerUnit),
+   'Nilai produk setelah diskon: '+money(c.salesValue),
+   'Administrasi: '+money(c.adminFee),
+   'Biaya Pembayaran Mall: '+money(c.mallPaymentFee),
+   'Gratis Ongkir XTRA: '+money(c.xtraFee),
+   'Pre-order: '+money(c.preorderFee),
+   'Biaya program lain: '+money(c.manualProgramFee),
+   'Biaya proses pesanan: '+money(c.orderProcessingFee),
+   'Total biaya: '+money(c.totalFee),
+   'Uang bersih: '+money(c.netProceeds),
+   'Profit bersih: '+money(c.netProfit),
+   'Target profit: '+money(c.targetProfit)
+  ];
+ }else{
+  lines=[
+   'CEK CUAN MARKETPLACE',
+   'Modal per unit: '+money(c.hpp),
+   'Kuantitas: '+String(c.quantity),
+   'Diskon penjual: '+money(c.discount),
+   'Target profit: '+pct(c.targetPercent),
+   'Harga jual per unit: '+money(c.sellingPrice),
+   'Total setelah diskon: '+money(c.salesValue),
+   'Total biaya persentase: '+pct(c.totalRatePercent),
+   'Potongan persentase: '+money(c.percentageFee),
+   'Biaya proses pesanan: '+money(c.orderFee),
+   'Uang bersih: '+money(c.netProceeds),
+   'Profit bersih: '+money(c.netProfit)
+  ];
+ }
  copy(lines.join('\n'),copySummaryButton,'Salin rincian');
 });
 calculate();
