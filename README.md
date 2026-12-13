@@ -83,3 +83,8 @@ QA otomatis terbaru yang tercatat: build dan 50 tes lulus. Ini belum menggantika
 - Live/Video, SPayLater, affiliate/AMS dan Hemat Biaya Kirim hanya dihitung saat pesanan memenuhi syarat dan nilai akun sudah diisi.
 - Pre-order 3% adalah estimasi untuk kategori yang memenuhi syarat; basis hitung harus dicocokkan dengan Seller Centre.
 - Nilai kelas XTRA A–H serta beberapa program Live/Video berasal dari referensi yang perlu dikonfirmasi di Seller Centre. Aplikasi tidak menjanjikan tarif universal yang selalu terbaru.
+
+
+### Affiliate / AMS
+
+Dasar komisi AMS adalah Nilai Pembelian Selesai Bersih: nilai pembelian selesai dikurangi diskon, ongkir, voucher, dan pengurang lain seperti Koin Shopee. Komisi penjual belum termasuk PPN. Di kalkulator, pengurang tambahan per pesanan dan tarif PPN dapat diedit, lalu hasil komisi dan PPN ditampilkan terpisah. Nilai PPN awal 11% adalah referensi efektif dan harus dicocokkan dengan invoice/bukti pungut akun.
