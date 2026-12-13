@@ -54,33 +54,12 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
 <header class="head">
 <div class="brand"><div class="mark">CC</div><div><div class="eyebrow">Seller Toolkit</div><strong>CEK CUAN MARKETPLACE</strong></div></div>
 <h1>Hitung Harga Jual.<br><span style="color:var(--gold)">Jaga Profit.</span></h1>
-<p>Kalkulator praktis untuk mensimulasikan potongan marketplace, menentukan harga jual, dan memperkirakan keuntungan bersih.</p>
+<p>Atur profil toko terlebih dahulu, masukkan data produk dan biaya marketplace, lalu lihat estimasi harga jual serta profit bersih.</p>
 <div class="pill">KALKULATOR POTONGAN &amp; PROFIT MARKETPLACE</div>
 </header>
-<section class="card"><div class="section-tag">01 — Produk</div><h2>Data produk</h2><div class="fields">
-<div class="field full"><label for="capital">Modal produk / HPP per unit (Rp)</label><input id="capital" type="number" min="0" step="100" value="40000" inputmode="numeric"></div>
-<div class="field"><label for="discount">Diskon penjual per unit (Rp)</label><input id="discount" type="number" min="0" step="100" value="0" inputmode="numeric"></div>
-<div class="field"><label for="quantity">Kuantitas dalam satu pesanan</label><input id="quantity" type="number" min="1" step="1" value="1" inputmode="numeric"></div>
-<div class="field"><label for="target">Target profit dari modal (%)</label><input id="target" type="number" min="0" step="1" value="50" inputmode="decimal"></div>
-<div class="field full"><label for="rounding">Pembulatan harga jual</label><select id="rounding"><option value="100">Rp100</option><option value="500">Rp500</option><option value="1000" selected>Rp1.000</option><option value="5000">Rp5.000</option></select></div>
-</div></section>
-<section class="card"><div class="section-tag">02 — Tarif</div><h2>Biaya marketplace</h2><div class="fields">
-<div class="field"><label for="admin">Biaya administrasi (%)</label><input id="admin" type="number" min="0" max="99.99" step="0.1" value="0"></div>
-<div class="field"><label for="shipping">Gratis Ongkir / layanan (%)</label><input id="shipping" type="number" min="0" max="99.99" step="0.1" value="0"></div>
-<div class="field"><label for="promo">Promo / biaya program (%)</label><input id="promo" type="number" min="0" max="99.99" step="0.1" value="0"></div>
-<div class="field"><label for="other">Biaya tambahan (%)</label><input id="other" type="number" min="0" max="99.99" step="0.1" value="0"></div>
-<div class="field full"><label for="orderFee">Biaya proses per pesanan (Rp)</label><input id="orderFee" type="number" min="0" step="50" value="1250" inputmode="numeric"></div>
-</div><p class="hint">Masukkan tarif sesuai profil toko dan rincian biaya yang berlaku pada Seller Centre. Tarif persentase tidak diisi otomatis agar aplikasi tidak menganggap satu tarif berlaku untuk semua penjual.</p></section>
-<section class="card"><div class="section-tag">03 — Hasil simulasi</div><h2>Ringkasan perhitungan</h2>
-<div class="result"><small>HARGA JUAL YANG DISARANKAN PER UNIT</small><div class="price" id="sellingPrice">Rp0</div><div class="buttons"><button class="btn" id="copyPrice" type="button">Salin harga</button><button class="btn alt" id="copySummary" type="button">Salin rincian</button></div></div>
-<table aria-live="polite"><tbody><tr><td>Total nilai setelah diskon (sesuai kuantitas)</td><td id="vBase">Rp0</td></tr><tr><td>Total potongan persentase</td><td id="vRate">0%</td></tr><tr><td>Potongan persentase</td><td id="vPercentFee">Rp0</td></tr><tr><td>Biaya proses pesanan</td><td id="vOrderFee">Rp0</td></tr><tr><td>Uang bersih diterima</td><td id="vNet">Rp0</td></tr><tr class="total"><td>Profit bersih</td><td id="vProfit">Rp0</td></tr></tbody></table>
-<div class="profit"><div><div style="font-size:12px;color:var(--muted)">Target profit</div><b id="vTarget">Rp0</b></div><strong id="profitPercent">0%</strong></div><p class="hint" id="status" role="status">Masukkan modal produk untuk menghitung.</p>
-</section>
-
-
 <section class="card" id="profileCard">
- <div class="section-tag">05 — Pengaturan toko</div>
- <h2>Profil tarif toko</h2>
+ <div class="section-tag">01 — Pengaturan toko</div>
+ <h2>Pengaturan toko &amp; profil tarif</h2>
  <p class="hint">Simpan beberapa konfigurasi biaya agar tidak perlu mengisi tarif berulang kali. Profil disimpan di browser/perangkat ini saja.</p>
  <div class="profile-grid">
   <div class="profile-field full"><label for="profileSelect">Pilih profil tersimpan</label><select id="profileSelect"><option value="">Belum ada profil</option></select></div>
@@ -96,12 +75,34 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
   <button class="btn" id="saveProfile" type="button">Simpan profil</button>
   <button class="btn alt" id="deleteProfile" type="button">Hapus profil</button>
  </div>
- <div class="profile-state" id="profileState" role="status">Profil belum dipilih. Pilih atau buat profil baru.</div>
+ <div class="profile-state" id="profileState" role="status">Profil belum dipilih. Pilih atau buat profil toko sebelum mengisi biaya marketplace.</div>
  <p class="hint">Peringatan tarif lama adalah pengingat berdasarkan tanggal pemeriksaan yang kamu masukkan, bukan pembaruan tarif otomatis. Cocokkan kembali dengan ketentuan resmi marketplace.</p>
 </section>
+<section class="card"><div class="section-tag">02 — Data produk</div><h2>Data produk</h2><div class="fields">
+<div class="field full"><label for="capital">Modal produk / HPP per unit (Rp)</label><input id="capital" type="number" min="0" step="100" value="40000" inputmode="numeric"></div>
+<div class="field"><label for="discount">Diskon penjual per unit (Rp)</label><input id="discount" type="number" min="0" step="100" value="0" inputmode="numeric"></div>
+<div class="field"><label for="quantity">Kuantitas dalam satu pesanan</label><input id="quantity" type="number" min="1" step="1" value="1" inputmode="numeric"></div>
+<div class="field"><label for="target">Target profit dari modal (%)</label><input id="target" type="number" min="0" step="1" value="50" inputmode="decimal"></div>
+<div class="field full"><label for="rounding">Pembulatan harga jual</label><select id="rounding"><option value="100">Rp100</option><option value="500">Rp500</option><option value="1000" selected>Rp1.000</option><option value="5000">Rp5.000</option></select></div>
+</div></section>
+<section class="card"><div class="section-tag">03 — Biaya marketplace</div><h2>Biaya marketplace</h2><div class="fields">
+<div class="field"><label for="admin">Biaya administrasi (%)</label><input id="admin" type="number" min="0" max="99.99" step="0.1" value="0"></div>
+<div class="field"><label for="shipping">Gratis Ongkir / layanan (%)</label><input id="shipping" type="number" min="0" max="99.99" step="0.1" value="0"></div>
+<div class="field"><label for="promo">Promo / biaya program (%)</label><input id="promo" type="number" min="0" max="99.99" step="0.1" value="0"></div>
+<div class="field"><label for="other">Biaya tambahan (%)</label><input id="other" type="number" min="0" max="99.99" step="0.1" value="0"></div>
+<div class="field full"><label for="orderFee">Biaya proses per pesanan (Rp)</label><input id="orderFee" type="number" min="0" step="50" value="1250" inputmode="numeric"></div>
+</div><p class="hint">Masukkan tarif sesuai profil toko dan rincian biaya yang berlaku pada Seller Centre. Tarif persentase tidak diisi otomatis agar aplikasi tidak menganggap satu tarif berlaku untuk semua penjual.</p></section>
+<section class="card"><div class="section-tag">04 — Hasil perhitungan</div><h2>Ringkasan perhitungan</h2>
+<div class="result"><small>HARGA JUAL YANG DISARANKAN PER UNIT</small><div class="price" id="sellingPrice">Rp0</div><div class="buttons"><button class="btn" id="copyPrice" type="button">Salin harga</button><button class="btn alt" id="copySummary" type="button">Salin rincian</button></div></div>
+<table aria-live="polite"><tbody><tr><td>Total nilai setelah diskon (sesuai kuantitas)</td><td id="vBase">Rp0</td></tr><tr><td>Total potongan persentase</td><td id="vRate">0%</td></tr><tr><td>Potongan persentase</td><td id="vPercentFee">Rp0</td></tr><tr><td>Biaya proses pesanan</td><td id="vOrderFee">Rp0</td></tr><tr><td>Uang bersih diterima</td><td id="vNet">Rp0</td></tr><tr class="total"><td>Profit bersih</td><td id="vProfit">Rp0</td></tr></tbody></table>
+<div class="profit"><div><div style="font-size:12px;color:var(--muted)">Target profit</div><b id="vTarget">Rp0</b></div><strong id="profitPercent">0%</strong></div><p class="hint" id="status" role="status">Masukkan modal produk untuk menghitung.</p>
+</section>
+
+
+
 
 <section class="card" id="multiOrderCard">
- <div class="section-tag">04 — Simulasi pesanan</div>
+ <div class="section-tag">05 — Simulasi pesanan</div>
  <h2>Hitung beberapa produk dalam satu pesanan</h2>
  <p class="hint">Masukkan harga dan kuantitas setiap SKU. Biaya proses pesanan akan dibagi secara proporsional berdasarkan nilai produk setelah diskon penjual.</p>
  <div class="fields">
