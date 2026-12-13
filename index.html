@@ -109,7 +109,7 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
  <div class="field"><label for="other">Biaya tambahan (%)</label><input id="other" type="number" min="0" max="99.99" step="0.1" value="0"></div>
 </div>
 <div id="shopeeFeeFields" hidden>
- <div class="platform-info">**Shopee** — tarif administrasi diambil dari kategori/subkategori akun Seller Centre. Masukkan tarif persis sesuai produk; jangan memilih angka berdasarkan kategori besar saja.</div>
+ <div class="platform-info"><strong>Shopee</strong> — tarif administrasi diambil dari kategori/subkategori akun Seller Centre. Masukkan tarif persis sesuai produk; jangan memilih angka berdasarkan kategori besar saja.</div>
  <div class="fields">
   <div class="field">
    <label for="shopeeTransactionDate">Tanggal estimasi transaksi</label>
@@ -402,7 +402,7 @@ ids.forEach(id=>$(id).addEventListener('input',calculate));
  if(input)input.addEventListener('input',()=>{updateShopeeXtraRateInfo();calculate();});
  if(input&&input.type==='checkbox')input.addEventListener('change',()=>{updateShopeeXtraRateInfo();calculate();});
 });
-['capital','discount','quantity','target','rounding','orderFee'].forEach(id=>$(id).addEventListener('input',calculate));
+
 async function copy(text,button,label){
  try{
   if(navigator.clipboard&&window.isSecureContext){
@@ -761,9 +761,19 @@ function setupProfiles(){
   $('profileSource').value=profile.source||'';
   renderPlatform(profile.platform||'Shopee',normalizeStatus(profile.platform||'Shopee',profile.status),profile.details||{});
   if($('shopeeXtraJoined'))$('shopeeXtraJoined').checked=Boolean(profile.details&&profile.details.shopeeFreeShippingXtra);
-  if($('shopeePreorderEligible'))$('shopeePreorderEligible').checked=Boolean(profile.details&&profile.details.shopeePreorder);
+  if($('shopeePreorderEligible'))$('shopeePreorderEligible').checked=false;
   feeIds.forEach(id=>{$(id).value=profile.fees&&profile.fees[id]!==undefined?profile.fees[id]:0;});
+  if(profile.shopeeFees){
+   $('shopeeAdminPercent').value=profile.shopeeFees.adminPercent??0;
+   $('shopeeMallPaymentPercent').value=profile.shopeeFees.mallPaymentPercent??1.8;
+   $('orderFee').value=profile.shopeeFees.orderFee??1250;
+  }else{
+   $('shopeeAdminPercent').value=0;
+   $('shopeeMallPaymentPercent').value=1.8;
+  }
   feeIds.forEach(id=>$(id).dispatchEvent(new Event('input',{bubbles:true})));
+  updateShopeeXtraRateInfo();
+  calculate();
   showAge(profile);
  }
  function normalizeStatus(platform,status){
@@ -823,7 +833,12 @@ function setupProfiles(){
    checkedDate:$('profileCheckedDate').value,
    source:$('profileSource').value.trim(),
    details,
-   fees:Object.fromEntries(feeIds.map(id=>[id,Number($(id).value)||0]))
+   fees:Object.fromEntries(feeIds.map(id=>[id,Number($(id).value)||0])),
+   shopeeFees:platform==='Shopee'?{
+    adminPercent:Number($('shopeeAdminPercent').value)||0,
+    mallPaymentPercent:Number($('shopeeMallPaymentPercent').value)||1.8,
+    orderFee:Number($('orderFee').value)||0
+   }:undefined
   };
   if(existing)profiles=profiles.map(item=>item.id===existing.id?profile:item);else profiles.push(profile);
   if(!persist())return;
