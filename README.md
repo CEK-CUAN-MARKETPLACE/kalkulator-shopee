@@ -42,13 +42,13 @@ GitHub Actions menjalankan build dan tes otomatis ketika ada perubahan di branch
 - Biaya proses dikenakan sekali per pesanan dalam kalkulator satu produk.
 - Simulasi profit pesanan multi-SKU.
 - Pembagian biaya proses pesanan secara proporsional berdasarkan nilai bersih produk.
-- Profil tarif toko lokal di browser/perangkat.
+- Profil tarif toko lokal di browser/perangkat dengan status khusus per marketplace (Shopee, TikTok Shop, Tokopedia, Lazada, Blibli).
 - Peringatan jika tanggal pemeriksaan tarif lebih dari 30 hari.
 - Fondasi PWA: manifest, ikon, dan service worker dengan cache offline.
 
 ## Batasan sebelum dijual
 
-- Tarif persentase masih diinput manual; belum ada sinkronisasi tarif resmi otomatis.
+- Tarif persentase masih diinput manual; belum ada sinkronisasi tarif resmi otomatis. Label field dan pilihan status menyesuaikan marketplace.
 - Perhitungan multi-produk menghitung profit dari harga jual yang dimasukkan, belum mencari harga jual optimal untuk semua SKU sekaligus.
 - Batas maksimum biaya per kategori/produk dan seluruh aturan program khusus belum dimodelkan.
 - PWA, mode offline, serta tampilan di browser dan perangkat nyata masih perlu diuji.
@@ -60,3 +60,6 @@ GitHub Actions menjalankan build dan tes otomatis ketika ada perubahan di branch
 Netlify Free adalah US$0/selamanya dan mendukung proyek publik, dengan batas 300 credits/bulan. Jika batas tercapai, site dijeda hingga siklus berikutnya; paket Free memiliki hard limit dan tidak menimbulkan tagihan melewati batas. Subdomain bawaan `.netlify.app` dapat digunakan tanpa membeli domain. Jangan memilih Upgrade, paket berbayar, atau domain custom berbayar jika ingin tetap Rp0.
 
 Referensi: https://www.netlify.com/pricing/ dan https://docs.netlify.com/manage/security/secure-access-to-sites/project-visibility/
+
+
+Riset lengkap status seller dan struktur biaya tiap marketplace ada di [RISET-PROFIL-DAN-BIAYA-MARKETPLACE.md](./RISET-PROFIL-DAN-BIAYA-MARKETPLACE.md). Mesin hitung belum menerapkan seluruh basis hitung khusus, batas maksimum, dan biaya logistik semua marketplace; hasil tetap simulasi sampai modul biaya per platform selesai.
