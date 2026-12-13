@@ -134,3 +134,9 @@ test("biaya proses hanya sekali untuk satu pesanan dengan beberapa unit produk s
   assert.equal(result.netProfit, 41060);
   assert.equal(result.targetProfit, 40000);
 });
+
+test("script build dapat diparse dan menggunakan output dist", () => {
+  const buildScript = fs.readFileSync(path.join(__dirname, "../scripts/build.js"), "utf8");
+  assert.match(buildScript, /const output = path\.join\(root, "dist"\)/);
+  new vm.Script(buildScript);
+});
