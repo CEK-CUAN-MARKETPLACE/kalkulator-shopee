@@ -85,3 +85,35 @@ Persentase kategori dan aturan ukuran harus diambil dari tabel terbaru yang dapa
 - Program Live, Video, SPayLater, affiliate dan Hemat Biaya Kirim tidak dipukul rata untuk semua pesanan. Pengguna harus memilih pesanan yang memenuhi syarat.
 - Nilai Promo XTRA/XTRA+, tarif kelas A–H XTRA, dan beberapa program layanan berasal dari kombinasi syarat resmi dan referensi sekunder; periksa kembali nominal aktual akun karena program dapat berubah.
 - Semua hasil adalah estimasi. Settlement/income details Shopee merupakan rujukan akhir.
+
+
+## Penjelasan komponen tambahan pada aplikasi — 14 Desember 2026
+
+### Promo XTRA dan Promo XTRA+
+- Syarat Promo XTRA yang dibuka menyebut tarif 4,5% dengan maksimum Rp60.000 per kuantitas.
+- Syarat Promo XTRA+ yang dibuka menyebut tarif 6,5% dengan maksimum Rp80.000 per kuantitas.
+- Keduanya program tambahan dan tidak boleh dianggap biaya umum semua pesanan. Aplikasi meminta pengguna memilih satu program dan menyediakan input perubahan tarif/batas untuk menyesuaikan ketentuan akun.
+- Sumber: https://help.shopee.co.id/portal/4/article/71223-Syarat%20dan%20Ketentuan%20Program%20Promo%20Xtra dan https://help.shopee.co.id/portal/4/article/196507
+
+### Shopee Live XTRA dan Shopee Video XTRA
+Publikasi sekunder yang merangkum pemberitahuan Seller Education menyebut:
+- Tarif rujukan sekitar 3%, dengan kemungkinan 2% pada kondisi tertentu bila seller juga menggunakan Promo XTRA/Promo XTRA+.
+- Batas maksimum rujukan Rp20.000 per unit.
+- Variasi tersebut belum dapat dipastikan dari teks ketentuan resmi yang dapat dibaca secara langsung untuk seluruh akun. Aplikasi karena itu meminta tarif dan batas dari Seller Centre, dengan angka Rp20.000 hanya sebagai nilai awal referensi yang dapat diubah.
+- Rujukan sekunder: https://risetika.com/rincian-biaya-admin-shopee/ dan https://labajelas.id/biaya-admin-shopee-terbaru-2026/
+
+### SPayLater XTRA, Affiliate/AMS dan Hemat Biaya Kirim
+- SPayLater: komponen dapat mengikuti tenor dan program akun. Jangan menganggap tarif persentase berlaku universal; pengguna memasukkan nilai sesuai Seller Centre.
+- Affiliate/AMS: komisi berlaku pada pesanan yang teratribusi dan mengikuti pengaturan komisi produk/toko. Aplikasi hanya menerapkannya jika pesanan ditandai berasal dari affiliate.
+- Hemat Biaya Kirim: panduan pihak ketiga menyebut Rp520 per pesanan mulai 1 Desember 2026, tetapi sumber ketentuan Shopee menyatakan biaya dapat berbeda antarpenjual. Aplikasi tidak memberi nilai default; isi sesuai rincian penghasilan akun.
+- Rujukan sekunder untuk ringkasan program: https://risetika.com/rincian-biaya-admin-shopee/
+
+### Pengamanan input dan profil
+- Tarif administrasi harus dicentang sudah diperiksa di Seller Centre sebelum perhitungan berjalan, kecuali mesin mengenali pengecualian Non-Star yang memenuhi syarat.
+- Kelas XTRA A–H dan ukuran biasa/khusus wajib dipilih secara eksplisit; tidak ada auto-pilihan A/ukuran biasa.
+- Tarif XTRA khusus akun dapat diisi sebagai override dan hasil menampilkan label override, berbeda dari tarif kelas standar.
+- Tarif/cap Promo XTRA dan XTRA+ dapat disesuaikan, disimpan pada profil toko, dan dimasukkan ke mesin hitung.
+- Keikutsertaan program di profil toko tidak otomatis mengenakan biaya pada semua pesanan. Pengguna tetap menandai transaksi yang memenuhi syarat untuk Live/Video, SPayLater, affiliate, Hemat Biaya Kirim, dan Pre-order.
+- Hemat Biaya Kirim tidak memiliki default Rp520; input wajib diisi jika program ditandai berlaku.
+
+**Batasan:** basis hitung sejumlah komponen masih menggunakan nilai produk setelah diskon sebagai estimasi. Jika settlement Shopee pada komponen tertentu menggunakan basis, refund, atau penyesuaian lain yang berbeda, settlement tetap menjadi rujukan akhir.
