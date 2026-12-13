@@ -188,13 +188,13 @@ Per 14 Desember 2026, kalkulator Shopee satu produk telah dipisahkan dari mesin 
 
 ### Komponen Shopee yang sudah dimodelkan
 
-1. **Biaya administrasi** — persentase input berdasarkan status dan subkategori; dihitung pada nilai produk setelah potongan/voucher penjual. Pengguna wajib mencentang konfirmasi bahwa tarif telah diperiksa di Seller Centre. Status `Custom` ditolak agar tidak otomatis dianggap Non-Star.
+1. **Biaya administrasi** — persentase input berdasarkan status dan subkategori; dihitung pada nilai produk setelah potongan/voucher penjual. Pengguna wajib mencentang konfirmasi bahwa tarif telah diperiksa di Seller Centre. Status `Custom` ditolak agar tidak otomatis dianggap Non-Star. Konfirmasi tarif administrasi disimpan dalam profil.
 2. **Pengecualian Non-Star** — memeriksa tanggal upload produk pertama, jumlah pesanan selesai sebelum pesanan yang dihitung, serta batas enam bulan. Pengecualian biaya proses 50 pesanan pertama dimodelkan terpisah dari pengecualian administrasi.
 3. **Biaya proses pesanan** — default Rp1.250 sekali per transaksi selesai, bukan sekali per SKU atau per kuantitas. Pengecualian 50 pesanan pertama untuk Non-Star yang memenuhi syarat dimodelkan.
 4. **Biaya Pembayaran Shopee Mall** — default 1,8%, maksimum Rp50.000 per kuantitas produk.
 5. **Gratis Ongkir XTRA** — kelas A–H, ukuran biasa/khusus, pergantian tanggal tarif Non-Mall/Mall, batas maksimum per kuantitas; pengguna dapat memasukkan override tarif akun.
 6. **Pre-order** — 3% hanya jika pengguna menandai produk sebagai kategori Pre-order yang memenuhi syarat.
-7. **Promo XTRA atau Promo XTRA+** — pilihan saling eksklusif; nilai awal tarif/batas dapat diedit sesuai Seller Centre.
+7. **Promo XTRA atau Promo XTRA+** — pilihan saling eksklusif; tarif dan batas per unit dapat diedit dan disimpan dalam profil sesuai Seller Centre.
 8. **Shopee Live XTRA dan Shopee Video XTRA** — dihitung hanya ketika pesanan memenuhi syarat dan pengguna memasukkan tarif/batas per unit dari akun.
 9. **SPayLater XTRA** — dihitung hanya untuk pesanan yang memenuhi syarat; tarif berdasarkan tenor harus dimasukkan.
 10. **Affiliate/AMS** — komisi dihitung hanya bila pesanan teratribusi dan pengguna memasukkan tarif.
@@ -213,6 +213,11 @@ Semua komponen biaya yang dihitung ditampilkan sebagai baris terpisah pada ringk
 
 ### Status QA
 
-Build statis berhasil dan **48 tes otomatis lulus** pada commit `c3b7d83ee046de20eba20ae07b45fd1c83892b58`. Cakupan termasuk rumus, alokasi biaya per pesanan, pengecualian Non-Star, Mall fee cap, XTRA caps/tanggal, program opsional, konfirmasi admin, status Custom, sintaks halaman dan service worker, serta urutan bagian.
+Build statis berhasil dan **50 tes otomatis lulus** pada branch `ce-cuan-marketplace-redesign` (commit teruji terbaru `cc958b89ae9c0ad71b09651947161ef3579673c2`). Cakupan termasuk rumus, alokasi biaya per pesanan, pengecualian Non-Star, Mall fee cap, XTRA caps/tanggal, program opsional, konfirmasi admin, status Custom, sintaks halaman dan service worker, serta urutan bagian.
 
 Pengujian otomatis belum menggantikan QA browser/perangkat nyata, khususnya perilaku instalasi PWA/offline dan penggunaan profil tersimpan di Netlify.
+
+
+### Pengaturan Promo XTRA yang dapat diedit
+
+Kolom tarif dan batas maksimum Promo XTRA / Promo XTRA+ sekarang tersedia secara terpisah dan tersimpan pada profil toko. Nilai awal merupakan referensi, bukan jaminan tarif akun. Bagian yang aktif mengikuti pilihan program; kalkulator menolak jika kedua program dipilih bersamaan.
