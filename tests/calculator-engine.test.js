@@ -529,9 +529,11 @@ test("Live XTRA, Video XTRA, SPayLater, affiliate dan Hemat Biaya Kirim memakai 
   assert.equal(result.spaylaterFee, 2500);
   assert.equal(result.affiliateFee, 5000);
   assert.equal(result.shippingSavingsFee, 520);
+  assert.equal(result.affiliateVatFee, 550);
   assert.equal(result.totalFee,
     result.liveXtraFee + result.videoXtraFee + result.spaylaterFee +
-    result.affiliateFee + result.shippingSavingsFee + result.orderProcessingFee
+    result.affiliateFee + result.affiliateVatFee +
+    result.shippingSavingsFee + result.orderProcessingFee
   );
 });
 
