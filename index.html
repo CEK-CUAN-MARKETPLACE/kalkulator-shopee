@@ -14,6 +14,27 @@ main{max-width:760px;margin:auto;padding:22px 15px 44px}.head{padding:8px 3px 18
 .result{background:linear-gradient(135deg,#164637,#102f35);border:1px solid #287457;border-radius:14px;padding:17px}.result small{font-size:11px;letter-spacing:.1em;font-weight:850;color:#b7e3d1}.price{font-size:clamp(34px,9vw,46px);font-weight:900;line-height:1.2;color:#6ee0ae;margin:7px 0 13px;overflow-wrap:anywhere}.buttons{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid #397b64;border-radius:10px;background:#204b3d;color:#e3fff2;padding:9px 13px;font:inherit;font-weight:750;cursor:pointer}.btn.alt{background:#1c2b40;border-color:var(--line);color:var(--text)}
 table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}tr.total td{font-weight:900;border:0;padding-top:13px}.profit{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;margin-top:12px;border-radius:11px;background:#091827}.profit strong{font-size:22px;color:#6ee0ae}.notice{background:#091827;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--muted);font-size:12px;margin-top:12px}.footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}.section-tag{font-size:10px;color:var(--gold);font-weight:850;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
 @media(max-width:480px){.fields{grid-template-columns:1fr}.full{grid-column:auto}.card{padding:15px}main{padding-top:15px}}
+
+.sku-row{border:1px solid var(--line);border-radius:14px;background:#0a1b2d;padding:13px;margin-top:12px}
+.sku-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.sku-head strong{font-size:13px;color:#e8f2fb}
+.sku-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sku-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.sku-field.full{grid-column:1/-1}
+.sku-field label{font-size:12px;color:var(--muted)}
+.sku-field input{padding:10px}
+.remove-sku{border:1px solid #744b4b;color:#ffc2c2;background:#2d1c25;border-radius:9px;padding:7px 10px;font:inherit;font-size:12px;cursor:pointer}
+.summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
+.summary-metric{background:#091827;border:1px solid var(--line);border-radius:11px;padding:11px;min-width:0}
+.summary-metric small{display:block;color:var(--muted);font-size:11px}
+.summary-metric strong{display:block;font-size:17px;margin-top:4px;overflow-wrap:anywhere}
+.order-table-wrap{overflow-x:auto;margin-top:12px}
+.order-table{min-width:650px;margin:0}
+.order-table th{font-size:11px;color:var(--muted);text-align:left;padding:9px;border-bottom:1px solid var(--line)}
+.order-table td{font-size:12px;padding:9px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:480px){.sku-fields{grid-template-columns:1fr}.sku-field.full{grid-column:auto}.summary-grid{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body><main>
@@ -41,6 +62,46 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
 <table aria-live="polite"><tbody><tr><td>Harga setelah diskon penjual</td><td id="vBase">Rp0</td></tr><tr><td>Total potongan persentase</td><td id="vRate">0%</td></tr><tr><td>Potongan persentase</td><td id="vPercentFee">Rp0</td></tr><tr><td>Biaya proses pesanan</td><td id="vOrderFee">Rp0</td></tr><tr><td>Uang bersih diterima</td><td id="vNet">Rp0</td></tr><tr class="total"><td>Profit bersih</td><td id="vProfit">Rp0</td></tr></tbody></table>
 <div class="profit"><div><div style="font-size:12px;color:var(--muted)">Target profit</div><b id="vTarget">Rp0</b></div><strong id="profitPercent">0%</strong></div><p class="hint" id="status" role="status">Masukkan modal produk untuk menghitung.</p>
 </section>
+
+<section class="card" id="multiOrderCard">
+ <div class="section-tag">04 — Simulasi pesanan</div>
+ <h2>Hitung beberapa produk dalam satu pesanan</h2>
+ <p class="hint">Masukkan harga dan kuantitas setiap SKU. Biaya proses pesanan akan dibagi secara proporsional berdasarkan nilai produk setelah diskon penjual.</p>
+ <div class="fields">
+  <div class="field">
+   <label for="multiOrderFee">Biaya proses pesanan (Rp)</label>
+   <input id="multiOrderFee" type="number" min="0" step="50" value="1250" inputmode="numeric">
+  </div>
+  <div class="field">
+   <label>Daftar produk</label>
+   <button class="btn alt" id="addSku" type="button">+ Tambah produk</button>
+  </div>
+ </div>
+ <div id="multiSkuList"></div>
+ <div class="buttons" style="margin-top:13px">
+  <button class="btn" id="calculateOrder" type="button">Hitung pesanan</button>
+  <button class="btn alt" id="resetOrder" type="button">Reset simulasi</button>
+ </div>
+ <p class="hint" id="multiError" role="status"></p>
+ <div id="multiResults" hidden>
+  <div class="summary-grid">
+   <div class="summary-metric"><small>Total nilai setelah diskon</small><strong id="multiSales">Rp0</strong></div>
+   <div class="summary-metric"><small>Total potongan persentase</small><strong id="multiPercentageFees">Rp0</strong></div>
+   <div class="summary-metric"><small>Biaya proses dialokasikan</small><strong id="multiAllocatedFee">Rp0</strong></div>
+   <div class="summary-metric"><small>Uang bersih diterima</small><strong id="multiNet">Rp0</strong></div>
+   <div class="summary-metric"><small>Total modal produk</small><strong id="multiCost">Rp0</strong></div>
+   <div class="summary-metric"><small>Profit bersih pesanan</small><strong id="multiProfit">Rp0</strong></div>
+  </div>
+  <div class="order-table-wrap">
+   <table class="order-table">
+    <thead><tr><th>Produk</th><th>Qty</th><th>Nilai bersih</th><th>Potongan %</th><th>Biaya proses</th><th>Profit</th></tr></thead>
+    <tbody id="multiResultsBody"></tbody>
+   </table>
+  </div>
+ </div>
+ <div class="notice"><b style="color:#e8f2fb">Asumsi mode pesanan.</b> Tarif persentase dimasukkan per SKU dan disederhanakan memakai basis nilai setelah diskon. Biaya proses pesanan dialokasikan ke setiap SKU secara proporsional dan pembagian rupiahnya dijaga agar total alokasi tepat sama dengan biaya pesanan. Biaya dengan batas maksimum per unit, basis hitung khusus, atau aturan bertingkat belum otomatis dimodelkan.</div>
+</section>
+
 <div class="notice"><b style="color:#e8f2fb">Catatan simulasi.</b> Perhitungan mengikuti angka yang dimasukkan pengguna. Biaya proses di sini diperlakukan sebagai biaya untuk satu unit/satu pesanan pada simulasi. Untuk pesanan multi-produk, alokasi biaya per transaksi perlu dihitung terpisah agar tidak dibebankan penuh berulang kali ke setiap produk. Tarif marketplace dapat berbeda menurut kategori, status toko, program, dan tanggal berlaku. Selalu cocokkan hasil dengan rincian transaksi aktual.</div>
 <div class="footer"><strong style="color:#e8f2fb">CEK CUAN MARKETPLACE</strong><br>Kalkulator Potongan &amp; Profit Marketplace<br><span>Perhitungan dilakukan di perangkat ini.</span><br><span>Gunakan menu browser untuk menambahkan aplikasi ke layar utama.</span></div>
 </main>
@@ -150,4 +211,94 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){
  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 }
 })();
+
+function setupMultiOrder(){
+ const list=$('multiSkuList');
+ const money=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+ const pct=n=>n.toLocaleString('id-ID',{maximumFractionDigits:2})+'%';
+ let rowNumber=0;
+ function addRow(){
+  rowNumber++;
+  const row=document.createElement('div');
+  row.className='sku-row';
+  const head=document.createElement('div');
+  head.className='sku-head';
+  const title=document.createElement('strong');
+  title.textContent='Produk '+rowNumber;
+  const remove=document.createElement('button');
+  remove.type='button';remove.className='remove-sku';remove.textContent='Hapus';
+  remove.addEventListener('click',()=>{
+   if(list.children.length<=1){$('multiError').textContent='Minimal harus ada satu produk.';return;}
+   row.remove();$('multiResults').hidden=true;$('multiError').textContent='';
+  });
+  head.append(title,remove);row.append(head);
+  const grid=document.createElement('div');grid.className='sku-fields';
+  const definitions=[
+   {key:'name',label:'Nama produk',type:'text',value:'Produk '+rowNumber,full:true},
+   {key:'hpp',label:'HPP per unit (Rp)',type:'number',value:'0',min:'0'},
+   {key:'sellingPrice',label:'Harga jual per unit (Rp)',type:'number',value:'0',min:'0'},
+   {key:'discount',label:'Diskon penjual per unit (Rp)',type:'number',value:'0',min:'0'},
+   {key:'quantity',label:'Kuantitas',type:'number',value:'1',min:'1',step:'1'},
+   {key:'ratePercent',label:'Total potongan persentase (%)',type:'number',value:'0',min:'0',step:'0.01'}
+  ];
+  definitions.forEach(def=>{
+   const wrapper=document.createElement('div');wrapper.className='sku-field'+(def.full?' full':'');
+   const label=document.createElement('label');label.textContent=def.label;
+   const input=document.createElement('input');
+   input.type=def.type;input.dataset.field=def.key;input.value=def.value;input.id='multi-'+rowNumber+'-'+def.key;
+   if(def.min!==undefined)input.min=def.min;
+   if(def.step!==undefined)input.step=def.step;
+   if(def.type==='number')input.inputMode='decimal';
+   label.htmlFor=input.id;wrapper.append(label,input);grid.append(wrapper);
+  });
+  row.append(grid);list.append(row);$('multiResults').hidden=true;
+ }
+ function run(){
+  try{
+   const items=Array.from(list.querySelectorAll('.sku-row')).map(row=>{
+    const get=key=>row.querySelector('[data-field="'+key+'"]').value;
+    return {
+     name:get('name'),
+     hpp:get('hpp')===''?0:Number(get('hpp')),
+     sellingPrice:get('sellingPrice')===''?0:Number(get('sellingPrice')),
+     discount:get('discount')===''?0:Number(get('discount')),
+     quantity:Number(get('quantity')),
+     ratePercent:get('ratePercent')===''?0:Number(get('ratePercent'))
+    };
+   });
+   const fee=$('multiOrderFee').value===''?0:Number($('multiOrderFee').value);
+   const result=window.CekCuanCalculator.calculateMultiProductOrder(items,fee);
+   const s=result.summary;
+   $('multiSales').textContent=money(s.salesValue);
+   $('multiPercentageFees').textContent=money(s.percentageFee);
+   $('multiAllocatedFee').textContent=money(s.allocatedOrderFee);
+   $('multiNet').textContent=money(s.netProceeds);
+   $('multiCost').textContent=money(s.totalCost);
+   $('multiProfit').textContent=money(s.netProfit);
+   $('multiProfit').style.color=s.netProfit>=0?'#6ee0ae':'var(--red)';
+   const body=$('multiResultsBody');body.replaceChildren();
+   result.lines.forEach(line=>{
+    const tr=document.createElement('tr');
+    [line.name,String(line.quantity),money(line.salesValue),pct(line.ratePercent),money(line.allocatedOrderFee),money(line.netProfit)].forEach(value=>{
+     const td=document.createElement('td');td.textContent=value;tr.append(td);
+    });
+    body.append(tr);
+   });
+   $('multiError').textContent='Simulasi berhasil. Total alokasi biaya proses = '+money(s.allocatedOrderFee)+'.';
+   $('multiResults').hidden=false;
+  }catch(error){
+   $('multiResults').hidden=true;
+   $('multiError').textContent=error instanceof Error?error.message:'Periksa kembali data produk.';
+  }
+ }
+ $('addSku').addEventListener('click',addRow);
+ $('calculateOrder').addEventListener('click',run);
+ $('resetOrder').addEventListener('click',()=>{
+  list.replaceChildren();rowNumber=0;addRow();$('multiOrderFee').value='1250';
+  $('multiError').textContent='';$('multiResults').hidden=true;
+ });
+ addRow();
+}
+
+setupMultiOrder();
 </script></body></html>
