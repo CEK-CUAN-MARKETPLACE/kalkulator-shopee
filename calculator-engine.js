@@ -269,7 +269,10 @@
     const newEffectiveDate = mall ? "2027-01-01" : "2026-12-01";
     const effective = transactionDate >= new Date(newEffectiveDate + "T00:00:00");
     const table = effective ? SHOPEE_XTRA_RATES.new : SHOPEE_XTRA_RATES.old;
-    const size = input.productSize === "special" ? "special" : "regular";
+    const size = input.productSize;
+    if (size !== "regular" && size !== "special") {
+      throw new RangeError("Pilih ukuran produk untuk tarif Gratis Ongkir XTRA.");
+    }
     const category = String(input.xtraClass || "").toUpperCase();
     if (!/^[A-H]$/.test(category)) {
       throw new RangeError("Pilih kelas Gratis Ongkir XTRA A sampai H.");
@@ -314,7 +317,7 @@
     if (uploadedBeforeCutoff && transactionDate) {
       const sixMonthsLater = new Date(firstUpload);
       sixMonthsLater.setMonth(sixMonthsLater.getMonth() + 6);
-      withinSixMonths = transactionDate <= sixMonthsLater;
+      withinSixMonths = transactionDate >= firstUpload && transactionDate <= sixMonthsLater;
     }
 
     // The published table uses the 50-order and 6-month thresholds.
@@ -352,6 +355,7 @@
     const baseTotal = basePerUnit * quantity;
     const status = input.sellerStatus || "Non-Star";
     const adminRate = finiteNonNegative("Biaya administrasi", input.adminPercent ?? 0);
+    const adminRateConfirmed = Boolean(input.adminRateConfirmed);
     const orderFeeValue = finiteNonNegative("Biaya proses pesanan", input.orderFee ?? 1250);
     const mallPaymentRate = finiteNonNegative("Biaya pembayaran Mall", input.mallPaymentPercent ?? 1.8);
     const mallPaymentCap = finiteNonNegative("Batas biaya pembayaran Mall", input.mallPaymentCapPerUnit ?? 50000);
@@ -380,6 +384,9 @@
 
     const exemptions = getShopeeExemptions(input);
     const effectiveAdminRate = exemptions.nonStarAdminExempt ? 0 : adminRate;
+    if (!exemptions.nonStarAdminExempt && !adminRateConfirmed) {
+      throw new RangeError("Konfirmasi bahwa tarif administrasi sudah diperiksa di Seller Centre.");
+    }
     const adminFee = baseTotal * effectiveAdminRate / 100;
 
     const isMall = status === "Shopee Mall";
@@ -401,6 +408,9 @@
       : 0;
 
     // Promo XTRA and Promo XTRA+ are mutually exclusive options in this calculator.
+    if (input.promoXtraJoined && input.promoXtraPlusJoined) {
+      throw new RangeError("Pilih salah satu: Promo XTRA atau Promo XTRA+.");
+    }
     const promoXtraFeePerUnit = input.promoXtraJoined
       ? Math.min(basePerUnit * 4.5 / 100, 60000)
       : 0;
@@ -410,20 +420,36 @@
       : 0;
     const promoXtraPlusFee = promoXtraPlusFeePerUnit * quantity;
 
+    if (input.liveXtraEligible && (liveXtraRate <= 0 || liveXtraCap <= 0)) {
+      throw new RangeError("Isi tarif dan batas Live XTRA sesuai rincian Seller Centre.");
+    }
     const liveXtraFeePerUnit = input.liveXtraEligible
       ? Math.min(basePerUnit * liveXtraRate / 100, liveXtraCap)
       : 0;
     const liveXtraFee = liveXtraFeePerUnit * quantity;
+    if (input.videoXtraEligible && (videoXtraRate <= 0 || videoXtraCap <= 0)) {
+      throw new RangeError("Isi tarif dan batas Video XTRA sesuai rincian Seller Centre.");
+    }
     const videoXtraFeePerUnit = input.videoXtraEligible
       ? Math.min(basePerUnit * videoXtraRate / 100, videoXtraCap)
       : 0;
     const videoXtraFee = videoXtraFeePerUnit * quantity;
+    if (input.spaylaterEligible && spaylaterRate <= 0) {
+      throw new RangeError("Isi tarif SPayLater XTRA sesuai tenor dan rincian Seller Centre.");
+    }
     const spaylaterFee = input.spaylaterEligible
       ? baseTotal * spaylaterRate / 100
       : 0;
+    if (affiliateEligible && affiliateRate <= 0) {
+      throw new RangeError("Isi komisi affiliate / AMS yang berlaku untuk pesanan ini.");
+    }
     const affiliateFee = affiliateEligible
       ? baseTotal * affiliateRate / 100
       : 0;
+
+    if (input.shippingSavingsJoined && shippingSavingsFee <= 0) {
+      throw new RangeError("Isi biaya Program Hemat Biaya Kirim dari rincian akun. Tarif dapat berbeda antarpenjual.");
+    }
 
     const totalVariableRate = effectiveAdminRate +
       (isMall ? mallPaymentRate : 0) +
@@ -460,6 +486,7 @@
       baseTotal,
       adminPercent: effectiveAdminRate,
       adminFee,
+      adminRateConfirmed,
       adminExempt: exemptions.nonStarAdminExempt,
       mallPaymentPercent: isMall ? mallPaymentRate : 0,
       mallPaymentFeePerUnit,
