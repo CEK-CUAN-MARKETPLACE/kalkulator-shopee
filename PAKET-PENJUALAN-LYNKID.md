@@ -27,8 +27,8 @@ Satu alat bantu untuk mengelola simulasi produk di berbagai marketplace.
 
 ### Apa yang kamu dapatkan?
 1. Tautan aplikasi web CEK CUAN MARKETPLACE.
-2. File Panduan Pengguna Lengkap (HTML) di dalam ZIP.
-3. Panduan mulai cepat dan checklist publikasi/penggunaan di dalam ZIP.
+2. Tautan Panduan Pengguna Lengkap yang dapat dibuka di browser dan disimpan sebagai PDF.
+3. Petunjuk penggunaan awal, contoh hitung, FAQ, dan checklist seller di dalam halaman panduan.
 
 ### Cocok untuk
 - Seller marketplace pemula maupun yang sudah aktif.
@@ -55,7 +55,9 @@ Hasil merupakan estimasi sesuai data yang dimasukkan. Selalu verifikasi tarif da
 - **Judul:** CEK CUAN MARKETPLACE — Kalkulator Potongan & Profit Seller
 - **Deskripsi:** Tempel bagian deskripsi penjualan di atas.
 - **Gambar cover:** Gunakan visual persegi 1:1, dominan navy #10243A, biru #245B9E, aksen emas #E5A83B, aksen hijau profit #20A36B. Headline: “HITUNG HARGA JUAL & PROFIT”; subheadline: “Kalkulator Potongan Marketplace”. Tampilkan mockup layar aplikasi, jangan menampilkan klaim tarif otomatis.
-- **File/tautan digital:** Unggah paket ZIP sebagai file produk digital. Paket sudah memuat Panduan Pengguna Lengkap (HTML), panduan mulai cepat, deskripsi, pesan pengiriman, dan checklist. Sertakan tautan aplikasi web.
+- **Tautan digital utama:** https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/panduan.html
+- **Tautan kalkulator langsung:** https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/
+- Atur produk Digital Products agar pembeli menerima tautan halaman panduan. Halaman panduan memiliki tombol untuk membuka kalkulator dan opsi cetak/simpan sebagai PDF.
 - **Harga:** Isi sendiri sebelum menerbitkan. Jangan biarkan kolom harga kosong atau placeholder tampil.
 - **Preview:** Cek halaman produk dari tampilan calon pembeli sebelum dibagikan.
 
@@ -69,7 +71,7 @@ Pembelianmu sudah kami terima. Berikut akses produk:
 https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/
 
 📘 **Panduan Pengguna Lengkap:**  
-Buka file 05-PANDUAN-PENGGUNA-LENGKAP.html yang ada di dalam ZIP.
+https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/panduan.html
 
 **Mulai dari sini:**
 1. Buka aplikasi melalui browser HP atau komputer.
@@ -100,10 +102,10 @@ Belum. Versi saat ini menggunakan tautan publik tanpa login/kode aktivasi.
 
 ## Checklist sebelum klik Terbitkan
 - Tentukan harga jual dan harga promo bila digunakan.
-- Masukkan tautan aplikasi dan panduan yang benar ke produk digital.
+- Masukkan tautan panduan sebagai tautan produk digital utama dan tautan kalkulator sebagai akses langsung tambahan bila diinginkan.
 - Unggah cover produk 1:1.
 - Uji tautan aplikasi dan panduan melalui mode incognito.
-- Pastikan pesan pengiriman sesuai produk yang benar-benar diterima pembeli.
+- Pastikan pesan pengiriman menyertakan tautan panduan dan kalkulator yang benar.
 - Jangan menulis “tarif otomatis update”, “semua marketplace full otomatis”, “akun pribadi”, atau “kode aktivasi” karena fitur tersebut belum tersedia.
 - Terbitkan produk, lalu buka dari sisi calon pembeli untuk memastikan alur pembelian dan pengiriman berfungsi.
 
