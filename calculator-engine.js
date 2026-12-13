@@ -370,7 +370,7 @@
       ? finiteNonNegative("Komisi affiliate / AMS", input.affiliatePercent ?? 0)
       : 0;
     const shippingSavingsFee = input.shippingSavingsJoined
-      ? finiteNonNegative("Program Hemat Biaya Kirim per pesanan", input.shippingSavingsFeePerOrder ?? 520)
+      ? finiteNonNegative("Program Hemat Biaya Kirim per pesanan", input.shippingSavingsFeePerOrder ?? 0)
       : 0;
     const manualPerUnit = finiteNonNegative("Biaya program lain per unit", input.manualFeePerUnit ?? 0);
     const manualPerOrder = finiteNonNegative("Biaya program lain per pesanan", input.manualFeePerOrder ?? 0);
