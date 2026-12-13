@@ -456,6 +456,8 @@ copySummaryButton.addEventListener('click',()=>{
    'Biaya Pembayaran Mall: '+money(c.mallPaymentFee),
    'Gratis Ongkir XTRA: '+money(c.xtraFee),
    'Pre-order: '+money(c.preorderFee),
+   'Promo XTRA: '+money(c.promoXtraFee),
+   'Promo XTRA+: '+money(c.promoXtraPlusFee),
    'Biaya program lain: '+money(c.manualProgramFee),
    'Biaya proses pesanan: '+money(c.orderProcessingFee),
    'Total biaya: '+money(c.totalFee),
@@ -596,7 +598,7 @@ function setupProfiles(){
     {key:'firstProductUploadDate',label:'Tanggal upload produk pertama',type:'date',full:true},
     {key:'completedOrders',label:'Pesanan selesai sejak mulai berjualan',type:'number',min:0,step:1},
     {key:'shopeeFreeShippingXtra',label:'Ikut program Gratis Ongkir XTRA',type:'checkbox'},
-    {key:'shopeePromoXtra',label:'Ikut Promo XTRA',type:'checkbox'},
+    {key:'shopeePromoProgram',label:'Program Promo XTRA yang aktif',type:'select',options:[['none','Tidak ikut'],['xtra','Promo XTRA (4,5%)'],['xtraPlus','Promo XTRA+ (6,5%)']]},
     {key:'shopeeLiveXtra',label:'Ikut Shopee Live XTRA',type:'checkbox'},
     {key:'shopeeVideoXtra',label:'Ikut Shopee Video XTRA',type:'checkbox'},
     {key:'shopeeSpaylaterXtra',label:'Ikut SPayLater XTRA 0%',type:'checkbox'},
@@ -780,6 +782,7 @@ function setupProfiles(){
   $('profileSource').value=profile.source||'';
   renderPlatform(profile.platform||'Shopee',normalizeStatus(profile.platform||'Shopee',profile.status),profile.details||{});
   if($('shopeeXtraJoined'))$('shopeeXtraJoined').checked=Boolean(profile.details&&profile.details.shopeeFreeShippingXtra);
+  if($('shopeePromoProgram'))$('shopeePromoProgram').value=(profile.details&&profile.details.shopeePromoProgram)||'none';
   if($('shopeePreorderEligible'))$('shopeePreorderEligible').checked=false;
   feeIds.forEach(id=>{$(id).value=profile.fees&&profile.fees[id]!==undefined?profile.fees[id]:0;});
   if(profile.shopeeFees){
