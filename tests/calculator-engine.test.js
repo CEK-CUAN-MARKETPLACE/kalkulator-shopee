@@ -676,3 +676,45 @@ test("form Affiliate menampilkan pengurang dasar komisi dan PPN secara terpisah"
   assert.ok(html.includes("affiliateAdditionalDeductionPerOrder:value('shopeeAffiliateAdditionalDeduction')"));
   assert.ok(html.includes("affiliateVatPercent:value('shopeeAffiliateVatPercent')"));
 });
+
+test("AMS memakai nilai pembelian selesai bersih setelah pengurang ongkir, voucher dan koin", () => {
+  const result = calculateShopeeAtPrice({
+    hpp: 20000,
+    quantity: 2,
+    discount: 0,
+    sellerStatus: "Star",
+    transactionDate: "2026-12-14",
+    adminPercent: 0,
+    adminRateConfirmed: true,
+    orderFee: 1250,
+    affiliateEligible: true,
+    affiliatePercent: 5,
+    affiliateAdditionalDeductionPerOrder: 10000,
+    affiliateVatPercent: 11
+  }, 50000);
+  assert.equal(result.baseTotal, 100000);
+  assert.equal(result.affiliateBaseValue, 90000);
+  assert.equal(result.affiliateFee, 4500);
+  assert.equal(result.affiliateVatFee, 495);
+  assert.equal(result.affiliateTotalFee, 4995);
+  assert.equal(result.netProfit, 100000 - 1245 - 1250 - 40000);
+});
+
+test("PPN atas komisi AMS bisa diubah mengikuti invoice atau bukti pungut", () => {
+  const result = calculateShopeeAtPrice({
+    hpp: 20000,
+    quantity: 1,
+    discount: 0,
+    sellerStatus: "Star",
+    transactionDate: "2026-12-14",
+    adminPercent: 0,
+    adminRateConfirmed: true,
+    orderFee: 0,
+    affiliateEligible: true,
+    affiliatePercent: 5,
+    affiliateVatPercent: 12
+  }, 40000);
+  assert.equal(result.affiliateFee, 2000);
+  assert.equal(result.affiliateVatFee, 240);
+  assert.equal(result.affiliateTotalFee, 2240);
+});
