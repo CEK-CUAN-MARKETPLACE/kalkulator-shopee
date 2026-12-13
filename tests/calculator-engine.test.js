@@ -732,3 +732,13 @@ test("judul bagian 03 berubah menjadi Biaya Shopee saat profil Shopee dipilih", 
   assert.ok(html.includes("isShopee?'Biaya Shopee':'Biaya marketplace'"));
   assert.ok(html.includes("if(!isShopee){"));
 });
+
+test("Cloudflare Worker config matches CEK CUAN project name and serves dist assets", () => {
+  const root = path.join(__dirname, "..");
+  const configText = fs.readFileSync(path.join(root, "wrangler.jsonc"), "utf8");
+  const config = JSON.parse(configText);
+  assert.equal(config.name, "cek-cuan-marketplace");
+  assert.equal(config.assets.directory, "./dist");
+  assert.equal(config.compatibility_date, "2026-12-14");
+  assert.equal(fs.existsSync(path.join(root, "scripts/build.js")), true);
+});
