@@ -71,4 +71,15 @@ Mesin Shopee sudah memisahkan biaya administrasi, pengecualian Non-Star, proses 
 
 **Penting:** nilai tabel kategori/subkategori lengkap tidak diisi otomatis. Tarif administrasi harus dikonfirmasi manual; program yang bersifat per pesanan hanya dihitung jika pengguna menandai pesanan yang benar-benar memenuhi syarat. Nilai Promo XTRA/XTRA+, Live/Video, dan Hemat Biaya Kirim bisa berbeda menurut akun atau ketentuan aktif dan perlu diverifikasi.
 
-Latest recorded QA: 50 automated tests passed. This does not replace browser/device QA or checking actual order settlement.
+QA otomatis terbaru yang tercatat: build dan 50 tes lulus. Ini belum menggantikan QA browser/HP, pengujian PWA/offline, atau pencocokan settlement transaksi riil.
+
+
+### Detail penting mesin Shopee
+
+- Tarif administrasi tetap dimasukkan manual per subkategori dan memerlukan konfirmasi Seller Centre.
+- Mall payment fee 1,8% dengan cap Rp50.000/unit dipisahkan dari administrasi.
+- Gratis Ongkir XTRA menggunakan tanggal transaksi, tipe ukuran, kelas A–H, batas per kuantitas, dan opsi override tarif akun.
+- Promo XTRA/XTRA+ bisa disesuaikan tarif dan cap akun; hanya satu program dapat aktif pada satu waktu.
+- Live/Video, SPayLater, affiliate/AMS dan Hemat Biaya Kirim hanya dihitung saat pesanan memenuhi syarat dan nilai akun sudah diisi.
+- Pre-order 3% adalah estimasi untuk kategori yang memenuhi syarat; basis hitung harus dicocokkan dengan Seller Centre.
+- Nilai kelas XTRA A–H serta beberapa program Live/Video berasal dari referensi yang perlu dikonfirmasi di Seller Centre. Aplikasi tidak menjanjikan tarif universal yang selalu terbaru.
