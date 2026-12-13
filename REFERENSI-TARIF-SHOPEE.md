@@ -73,7 +73,7 @@ Persentase kategori dan aturan ukuran harus diambil dari tabel terbaru yang dapa
 | Promo XTRA+ | Nilai awal 6,5%, cap awal Rp80.000/unit | Dapat diedit; cocokkan dengan Seller Centre |
 | Shopee Live XTRA / Video XTRA | Dihitung bila pesanan memenuhi syarat, persentase dan cap per unit dimasukkan manual | Isi tarif dan cap sesuai Seller Centre; nilai nol tidak diizinkan bila diaktifkan |
 | SPayLater XTRA 0% | Dihitung jika pesanan memenuhi syarat dan persentase dimasukkan | Isi sesuai tenor/ketentuan akun |
-| Affiliate / AMS | Persentase komisi dihitung hanya pada pesanan teratribusi | Isi tarif komisi dan centang hanya pesanan yang berasal dari affiliate |
+| Affiliate / AMS | Komisi dihitung dari Nilai Pembelian Selesai Bersih setelah diskon, ongkir, voucher, dan potongan lain seperti Koin Shopee; PPN komisi terpisah | Isi tarif, pengurang tambahan per pesanan, serta PPN sesuai invoice; gunakan hanya pada pesanan teratribusi |
 | Hemat Biaya Kirim | Biaya flat sekali per pesanan | Default Rp520 hanya panduan; ketentuan resmi menyebut biaya dapat berbeda antarpenjual |
 | Biaya tambahan | Dapat ditulis per unit dan per pesanan | Cocokkan dengan laporan penghasilan/settlement |
 
@@ -178,3 +178,19 @@ Implementasi CEK CUAN:
 Sumber:
 - Syarat dan Ketentuan Program Affiliate Marketing Solution — Penjual yang Berpartisipasi, bagian 4.1–4.2: https://help.shopee.co.id/portal/4/article/73983
 - Informasi tarif PPN PMSE DJP: https://pajak.go.id/id/tentang-pajak/digital
+
+
+### Perhitungan Affiliate/AMS pada CEK CUAN
+
+Implementasi kalkulator:
+- Nilai dasar = harga jual × kuantitas, setelah diskon penjual yang dicatat pada Data Produk.
+- Pengurang tambahan per pesanan diinput terpisah untuk voucher lain, biaya kirim, Koin Shopee, atau potongan lain yang belum masuk di diskon penjual.
+- Dasar nilai bersih AMS = nilai dasar dikurangi pengurang tambahan, minimum Rp0.
+- Komisi = tarif affiliate × dasar nilai bersih AMS.
+- PPN komisi dihitung setelah komisi, ditampilkan terpisah, dan dijumlahkan ke total biaya.
+
+Ketentuan resmi AMS menyatakan komisi berlaku pada Pembelian Selesai yang berasal dari tautan affiliate dan komisi penjual belum termasuk PPN. Pastikan pengurang tambahan tidak menggandakan diskon yang telah dimasukkan pada Data Produk. Tarif PPN awal di kalkulator 11% efektif adalah referensi yang dapat diubah; invoice/bukti pungut aktual adalah rujukan terakhir.
+
+Sumber resmi:
+- https://help.shopee.co.id/portal/4/article/73983
+- https://pajak.go.id/id/tentang-pajak/digital
