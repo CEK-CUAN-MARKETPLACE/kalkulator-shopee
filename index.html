@@ -453,7 +453,9 @@ function calculate(){
    current=result;
    $('genericRateRow').hidden=false;
    $('genericPercentFeeRow').hidden=false;
-   ['shopeeAdminRow','shopeeMallRow','shopeeXtraRow','shopeePreorderRow','shopeeManualRow'].forEach(id=>$(id).hidden=true);
+   ['shopeeAdminRow','shopeeMallRow','shopeeXtraRow','shopeePreorderRow','shopeePromoXtraRow',
+    'shopeePromoXtraPlusRow','shopeeLiveXtraRow','shopeeVideoXtraRow','shopeeSpaylaterRow',
+    'shopeeAffiliateRow','shopeeShippingSavingsRow','shopeeManualRow'].forEach(id=>$(id).hidden=true);
    $('sellingPrice').textContent=money(result.sellingPrice);
    $('vBase').textContent=money(result.salesValue);
    $('vRate').textContent=pct(result.totalRatePercent);
@@ -669,7 +671,7 @@ function setupProfiles(){
    note:'Shopee menggunakan status Non-Star, Star, Star+, dan Shopee Mall. Tarif administrasi dipengaruhi kategori/subkategori. Untuk Non-Star dengan upload produk pertama sebelum 1 Agustus 2026, ada ketentuan masa bebas biaya administrasi berdasarkan 50 pesanan atau 6 bulan (mana yang tercapai lebih dahulu). Biaya proses pesanan Rp1.250 per transaksi selesai; ada pengecualian 50 pesanan pertama bagi Non-Star yang memenuhi syarat tanggal upload. Gratis Ongkir XTRA dan program promosi lain adalah program terpisah/opsional.',
    fields:[
     {key:'firstProductUploadDate',label:'Tanggal upload produk pertama',type:'date',full:true},
-    {key:'completedOrders',label:'Pesanan selesai sejak mulai berjualan',type:'number',min:0,step:1},
+    {key:'completedOrders',label:'Pesanan selesai sebelum pesanan yang dihitung',type:'number',min:0,step:1},
     {key:'shopeeFreeShippingXtra',label:'Ikut program Gratis Ongkir XTRA',type:'checkbox'},
     {key:'shopeePromoProgram',label:'Program Promo XTRA yang aktif',type:'select',options:[['none','Tidak ikut'],['xtra','Promo XTRA (4,5%)'],['xtraPlus','Promo XTRA+ (6,5%)']]},
     {key:'shopeeXtraClass',label:'Kelas kategori Gratis Ongkir XTRA',type:'select',options:[['A','Kelas A'],['B','Kelas B'],['C','Kelas C'],['D','Kelas D'],['E','Kelas E'],['F','Kelas F'],['G','Kelas G'],['H','Kelas H']]},
@@ -862,8 +864,21 @@ function setupProfiles(){
   if($('shopeePromoProgram'))$('shopeePromoProgram').value=details.shopeePromoProgram||'none';
   if($('shopeeXtraClass'))$('shopeeXtraClass').value=details.shopeeXtraClass||'A';
   if($('shopeeProductSize'))$('shopeeProductSize').value=details.shopeeProductSize||'regular';
-  // Per-order attribution/eligibility toggles are reset when opening a store profile.
-  ['shopeeLiveXtraEligible','shopeeVideoXtraEligible','shopeeSpaylaterEligible','shopeeAffiliateEligible','shopeeShippingSavingsJoined'].forEach(id=>{if($(id))$(id).checked=false;});
+  // Per-order fees are charged only when the store is enrolled and this order qualifies.
+  const programAccess=[
+   ['shopeeXtraJoined','shopeeFreeShippingXtra'],
+   ['shopeeLiveXtraEligible','shopeeLiveXtra'],
+   ['shopeeVideoXtraEligible','shopeeVideoXtra'],
+   ['shopeeSpaylaterEligible','shopeeSpaylaterXtra'],
+   ['shopeeAffiliateEligible','shopeeAffiliate'],
+   ['shopeeShippingSavingsJoined','shopeeShippingSavings']
+  ];
+  programAccess.forEach(([control,key])=>{
+   if($(control)){
+    $(control).checked=control==='shopeeXtraJoined'&&Boolean(details[key]);
+    $(control).disabled=!Boolean(details[key]);
+   }
+  });
   if($('shopeePreorderEligible'))$('shopeePreorderEligible').checked=false;
   feeIds.forEach(id=>{$(id).value=profile.fees&&profile.fees[id]!==undefined?profile.fees[id]:0;});
   const fees=profile.shopeeFees||{};
