@@ -48,7 +48,7 @@ GitHub Actions menjalankan build dan tes otomatis ketika ada perubahan di branch
 
 ## Batasan sebelum dijual
 
-- Tarif persentase masih diinput manual; belum ada sinkronisasi tarif resmi otomatis. Label field dan pilihan status menyesuaikan marketplace.
+- Tarif kategori/subkategori Shopee dan komponen seller-specific tetap perlu dikonfirmasi atau diisi manual dari Seller Centre; belum ada sinkronisasi tarif resmi otomatis. Label field dan pilihan status menyesuaikan marketplace.
 - Perhitungan multi-produk menghitung profit dari harga jual yang dimasukkan, belum mencari harga jual optimal untuk semua SKU sekaligus.
 - Batas maksimum biaya per kategori/produk dan seluruh aturan program khusus belum dimodelkan.
 - PWA, mode offline, serta tampilan di browser dan perangkat nyata masih perlu diuji.
@@ -63,3 +63,12 @@ Referensi: https://www.netlify.com/pricing/ dan https://docs.netlify.com/manage/
 
 
 Riset lengkap status seller dan struktur biaya tiap marketplace ada di [RISET-PROFIL-DAN-BIAYA-MARKETPLACE.md](./RISET-PROFIL-DAN-BIAYA-MARKETPLACE.md). Mesin hitung belum menerapkan seluruh basis hitung khusus, batas maksimum, dan biaya logistik semua marketplace; hasil tetap simulasi sampai modul biaya per platform selesai.
+
+
+## Cakupan kalkulator Shopee saat ini
+
+Mesin Shopee sudah memisahkan biaya administrasi, pengecualian Non-Star, proses per transaksi, biaya Mall, Gratis Ongkir XTRA, Pre-order, Promo XTRA/XTRA+, Live/Video XTRA, SPayLater, affiliate/AMS, Hemat Biaya Kirim, dan biaya manual. Lihat `REFERENSI-TARIF-SHOPEE.md` untuk aturan, batas sumber tarif, dan hal yang tetap harus dicocokkan di Seller Centre.
+
+**Penting:** nilai tabel kategori/subkategori lengkap tidak diisi otomatis. Tarif administrasi harus dikonfirmasi manual; program yang bersifat per pesanan hanya dihitung jika pengguna menandai pesanan yang benar-benar memenuhi syarat. Nilai Promo XTRA/XTRA+, Live/Video, dan Hemat Biaya Kirim bisa berbeda menurut akun atau ketentuan aktif dan perlu diverifikasi.
+
+Latest recorded QA: 48 automated tests passed. This does not replace browser/device QA or checking actual order settlement.
