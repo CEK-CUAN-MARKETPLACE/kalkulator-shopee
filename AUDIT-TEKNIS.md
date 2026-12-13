@@ -1,0 +1,92 @@
+# Audit Teknis — CEK CUAN MARKETPLACE
+
+Tanggal: 14 Desember 2026  
+Cabang kerja: `ce-cuan-marketplace-redesign`  
+Status: audit awal; belum merupakan persetujuan rilis produksi.
+
+## Ruang lingkup
+
+Audit ini memeriksa kode kalkulator satu produk pada `index.html` lama dan rancangan identitas pada cabang redesign. Pengujian angka di bawah mereplikasi rumus kalkulator secara aritmetika. Ini belum menggantikan pengujian browser lintas perangkat, validasi tarif resmi, ataupun pengujian transaksi marketplace nyata.
+
+## Temuan utama
+
+### 1. Rumus harga jual satu produk
+
+Rumus dasar saat ini:
+
+- Tarif gabungan = jumlah semua input persentase.
+- Dasar potongan = harga jual setelah diskon penjual.
+- Harga jual sebelum pembulatan = `(HPP × (1 + target profit) + biaya proses) / (1 - tarif gabungan) + diskon penjual`.
+- Harga jual dibulatkan ke atas sesuai pilihan.
+- Profit bersih = harga setelah diskon − potongan persentase − biaya proses − HPP.
+
+Rumus ini konsisten untuk simulasi sederhana satu item/satu pesanan, dengan asumsi semua tarif persentase memiliki basis hitung yang sama dan biaya proses dikenakan satu kali. Asumsi itu tidak selalu cocok untuk semua komponen biaya marketplace.
+
+### 2. Hasil uji aritmetika
+
+| Skenario | Input | Hasil yang dihitung | Catatan |
+|---|---|---:|---|
+| Dasar | HPP Rp40.000, target 50%, tarif 24,5%, biaya proses Rp1.250, pembulatan Rp1.000 | Harga jual Rp82.000; profit Rp20.660 | Target Rp20.000 tercapai |
+| Tanpa tarif persentase | HPP Rp40.000, target 0%, tarif 0%, biaya Rp1.250, pembulatan Rp1.000 | Harga jual Rp42.000; profit Rp750 | Selisih positif berasal dari pembulatan |
+| Diskon penjual | Sama dengan skenario dasar, diskon Rp10.000 | Harga jual Rp92.000; harga setelah diskon Rp82.000; profit Rp20.660 | Secara matematis konsisten dengan asumsi basis potongan |
+| Diskon melebihi HPP | Sama dengan skenario dasar, diskon Rp45.000 | Harga jual Rp127.000; harga setelah diskon Rp82.000; profit Rp20.660 | Peringatan saat ini menyebut diskon harus dicek, tetapi belum menghalangi perhitungan |
+| HPP nol/kosong | HPP Rp0, target 50%, tarif 24,5%, biaya proses Rp1.250 | Harga jual Rp0 tetapi profit -Rp1.250 | Perlu validasi input; jangan tampilkan hasil seolah perhitungan sah |
+
+### 3. Bug dan risiko yang perlu diperbaiki
+
+1. **HPP kosong/nol:** kalkulator masih memasukkan biaya proses dan menghasilkan profit negatif meskipun harga jual Rp0. Validasi HPP wajib sebelum hasil ditampilkan.
+2. **Tarif tidak valid:** ketika total tarif mencapai 100% atau lebih, fungsi berhenti lebih awal tetapi objek hasil kalkulasi sebelumnya dapat tetap tersimpan. Tombol salin berpotensi menyalin hasil lama. Reset hasil dan nonaktifkan tombol salin saat input tidak valid.
+3. **Biaya proses per pesanan:** UI belum memiliki kuantitas atau daftar beberapa SKU. Rp1.250 tidak boleh dipotong penuh pada setiap produk dalam satu checkout.
+4. **Model tarif terlalu sederhana:** menjumlah semua persentase mengasumsikan seluruh potongan memakai basis yang sama. Tarif nyata dapat memiliki kategori, status toko, batas maksimum per unit, program opsional, dan tanggal efektif yang berbeda.
+5. **Validasi input:** batas HTML `min` dan `max` belum ditegakkan secara penuh oleh fungsi hitung. Perlu validasi nilai, batas wajar, pesan kesalahan, dan format angka.
+6. **Kalkulator masih berorientasi Shopee:** nama merek sudah menjadi CEK CUAN MARKETPLACE, tetapi cakupan tarif selain Shopee belum tersedia. Jangan memberi kesan bahwa semua marketplace sudah didukung.
+7. **PWA belum lengkap di root repository:** HTML lama merujuk ke manifest, service worker, dan ikon yang tidak ditemukan pada akar repository. Rancangan tahap pertama belum memasang ulang aset PWA; fitur instalasi perlu dibuat dan diuji terpisah.
+8. **Tidak ada profil tarif tersimpan:** tarif masih dimasukkan manual setiap kali. Profil toko, status penjual, kategori produk, serta tanggal berlaku perlu disimpan di perangkat.
+9. **Belum ada riwayat/simpan simulasi:** belum tersedia penyimpanan hasil, duplikasi produk, atau ekspor ringkasan.
+10. **Rilis belum diuji:** perlu pengujian browser dan perangkat nyata, termasuk mode offline bila PWA didukung.
+
+## Desain perhitungan multi-produk yang disarankan
+
+Untuk biaya proses pesanan Rp1.250 yang dibagi proporsional:
+
+- Nilai bersih item = harga per unit setelah diskon penjual × kuantitas.
+- Total nilai bersih semua item = jumlah seluruh nilai bersih item.
+- Alokasi biaya proses per SKU = nilai bersih SKU / total nilai bersih pesanan × biaya proses pesanan.
+- Biaya proses per unit = alokasi biaya proses SKU / kuantitas SKU.
+
+Setiap SKU perlu menampilkan harga, diskon, kuantitas, potongan persentase, alokasi biaya proses, uang bersih, dan profit. Pembagian harus diuji agar jumlah seluruh alokasi sama persis dengan biaya proses pesanan (dengan penanganan selisih pembulatan).
+
+## Rekomendasi arsitektur fitur
+
+### Prioritas P0 — akurasi dasar
+- Pisahkan mesin hitung dari antarmuka.
+- Validasi input HPP, diskon, tarif, dan target profit.
+- Tangani input tidak valid tanpa menyisakan hasil lama.
+- Buat tes otomatis untuk rumus, pembulatan, diskon, dan error cases.
+- Tegaskan asumsi setiap biaya dan basis perhitungannya.
+
+### Prioritas P1 — fitur inti seller
+- Mode satu produk dan mode satu pesanan multi-produk.
+- Alokasi biaya proses per pesanan secara proporsional.
+- Kuantitas, tambah/hapus SKU, dan ringkasan pesanan.
+- Profil toko yang bisa disimpan dan dipilih.
+
+### Prioritas P2 — tarif dan pembaruan
+- Pilih marketplace dan status toko.
+- Pilih kategori/subkategori produk.
+- Pisahkan biaya wajib, biaya program opsional, biaya promosi, serta komisi afiliasi.
+- Simpan sumber tarif, tanggal efektif, tanggal pembaruan, dan versi.
+- Peringatan tarif lama dan input manual dengan label sumber.
+
+### Prioritas P3 — pengalaman produk berbayar
+- PWA: manifest, ikon, service worker, dan pengujian instalasi.
+- Riwayat simulasi, ekspor/berbagi ringkasan, serta panduan.
+- Halaman tentang aplikasi, versi kalkulator, dan ketentuan penggunaan.
+- Pengujian QA sebelum deployment dan listing Lynk.id.
+
+## Batasan dan keputusan rilis
+
+- Rancangan ulang identitas yang berada di pull request masih berupa tahap awal.
+- Jangan merge ke branch utama atau mengganti website aktif sebelum seluruh tes P0 lulus dan pengguna menyetujui hasilnya.
+- Jangan menyatakan tarif otomatis selalu terbaru sebelum ada sumber tarif resmi, proses pembaruan, dan tanggal efektif yang dapat diverifikasi.
+- CEK CUAN adalah alat estimasi; pengguna tetap harus mencocokkan biaya aktual dengan laporan transaksi marketplace.
