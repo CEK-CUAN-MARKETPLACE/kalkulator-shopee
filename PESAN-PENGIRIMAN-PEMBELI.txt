@@ -4,15 +4,15 @@ Akses Kalkulator:
 https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/
 
 Panduan Pengguna Lengkap:
-Buka file 05-PANDUAN-PENGGUNA-LENGKAP.html di dalam ZIP yang kamu unduh.
+https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/panduan.html
 
 MULAI PAKAI:
-1. Buka aplikasi melalui browser HP atau komputer.
-2. Buat profil toko dan pilih marketplace.
-3. Masukkan HPP, diskon, jumlah produk, dan target profit.
-4. Masukkan tarif yang berlaku pada akun seller kamu.
+1. Buka panduan untuk mengenal semua fitur CEK CUAN.
+2. Klik tombol “Mulai Hitung Sekarang” atau “Buka Kalkulator”.
+3. Buat profil toko dan pilih marketplace.
+4. Masukkan HPP, diskon, jumlah produk, target profit, dan tarif dari akun seller.
 5. Lihat estimasi harga jual, uang bersih, dan profit.
-6. Cocokkan dengan rincian transaksi aktual.
+6. Cocokkan hasil dengan rincian transaksi aktual.
 
 PENTING:
 - Tarif marketplace perlu diperiksa dan dimasukkan sendiri.
