@@ -146,6 +146,17 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
   <p class="hint" id="shopeeXtraRateInfo">Pilih kelas sesuai rincian program di Seller Centre. Tarif akan mengikuti tanggal transaksi dan status toko.</p>
  </div>
  <div class="platform-info" style="margin-top:12px">
+  <div class="field">
+   <label for="shopeePromoProgram">Program Promo XTRA</label>
+   <select id="shopeePromoProgram">
+    <option value="none">Tidak ikut program promo XTRA</option>
+    <option value="xtra">Promo XTRA — 4,5% (maks. Rp60.000/unit)</option>
+    <option value="xtraPlus">Promo XTRA+ — 6,5% (maks. Rp80.000/unit)</option>
+   </select>
+  </div>
+  <p class="hint">Program promo bersifat berdasarkan undangan/konfirmasi Shopee. Pilih satu program sesuai status keikutsertaan toko.</p>
+ </div>
+ <div class="platform-info" style="margin-top:12px">
   <div class="extra-check">
    <input id="shopeePreorderEligible" type="checkbox">
    <label for="shopeePreorderEligible">Produk ini termasuk kategori Pre-order yang dikenai biaya layanan</label>
@@ -178,6 +189,8 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
 <tr id="shopeeMallRow" hidden><td>Biaya Pembayaran Mall</td><td id="vShopeeMall">Rp0</td></tr>
 <tr id="shopeeXtraRow" hidden><td>Biaya Gratis Ongkir XTRA</td><td id="vShopeeXtra">Rp0</td></tr>
 <tr id="shopeePreorderRow" hidden><td>Biaya layanan Pre-order</td><td id="vShopeePreorder">Rp0</td></tr>
+<tr id="shopeePromoXtraRow" hidden><td>Biaya Promo XTRA</td><td id="vShopeePromoXtra">Rp0</td></tr>
+<tr id="shopeePromoXtraPlusRow" hidden><td>Biaya Promo XTRA+</td><td id="vShopeePromoXtraPlus">Rp0</td></tr>
 <tr id="shopeeManualRow" hidden><td>Biaya program lainnya</td><td id="vShopeeManual">Rp0</td></tr>
 <tr><td>Biaya proses / biaya tetap pesanan</td><td id="vOrderFee">Rp0</td></tr>
 <tr><td>Uang bersih diterima</td><td id="vNet">Rp0</td></tr>
@@ -283,11 +296,11 @@ function renderInvalid(message){
  current=null;
  $('sellingPrice').textContent='Periksa input';
  ['vBase','vRate','vPercentFee','vOrderFee','vNet','vProfit','vTarget','profitPercent',
-  'vShopeeAdmin','vShopeeMall','vShopeeXtra','vShopeePreorder','vShopeeManual'].forEach(id=>{
+  'vShopeeAdmin','vShopeeMall','vShopeeXtra','vShopeePreorder','vShopeePromoXtra','vShopeePromoXtraPlus','vShopeeManual'].forEach(id=>{
    if($(id))$(id).textContent='—';
   });
  ['genericRateRow','genericPercentFeeRow','shopeeAdminRow','shopeeMallRow','shopeeXtraRow',
-  'shopeePreorderRow','shopeeManualRow'].forEach(id=>{if($(id))$(id).hidden=true;});
+  'shopeePreorderRow','shopeePromoXtraRow','shopeePromoXtraPlusRow','shopeeManualRow'].forEach(id=>{if($(id))$(id).hidden=true;});
  $('status').textContent=message;
  $('profitPercent').style.color='var(--red)';
  copyPriceButton.disabled=true;
@@ -319,6 +332,8 @@ function calculate(){
     xtraClass:$('shopeeXtraClass').value,
     productSize:$('shopeeProductSize').value,
     preorderEligible:$('shopeePreorderEligible').checked,
+    promoXtraJoined:$('shopeePromoProgram').value==='xtra',
+    promoXtraPlusJoined:$('shopeePromoProgram').value==='xtraPlus',
     preorderPercent:value('shopeePreorderPercent'),
     manualFeePerUnit:value('shopeeManualFeePerUnit'),
     manualFeePerOrder:value('shopeeManualFeePerOrder')
@@ -331,6 +346,8 @@ function calculate(){
    $('shopeeMallRow').hidden=result.mallPaymentFee<=0;
    $('shopeeXtraRow').hidden=result.xtraFee<=0;
    $('shopeePreorderRow').hidden=result.preorderFee<=0;
+   $('shopeePromoXtraRow').hidden=result.promoXtraFee<=0;
+   $('shopeePromoXtraPlusRow').hidden=result.promoXtraPlusFee<=0;
    $('shopeeManualRow').hidden=result.manualProgramFee<=0;
    $('sellingPrice').textContent=money(result.sellingPrice);
    $('vBase').textContent=money(result.salesValue);
@@ -338,6 +355,8 @@ function calculate(){
    $('vShopeeMall').textContent=money(result.mallPaymentFee);
    $('vShopeeXtra').textContent=money(result.xtraFee);
    $('vShopeePreorder').textContent=money(result.preorderFee);
+   $('vShopeePromoXtra').textContent=money(result.promoXtraFee);
+   $('vShopeePromoXtraPlus').textContent=money(result.promoXtraPlusFee);
    $('vShopeeManual').textContent=money(result.manualProgramFee);
    $('vOrderFee').textContent=money(result.orderProcessingFee);
    $('vNet').textContent=money(result.netProceeds);
@@ -397,7 +416,7 @@ function calculate(){
 ids.forEach(id=>$(id).addEventListener('input',calculate));
 ['shopeeAdminPercent','shopeeMallPaymentPercent','shopeeTransactionDate',
  'shopeeXtraJoined','shopeeXtraClass','shopeeProductSize','shopeePreorderEligible',
- 'shopeePreorderPercent','shopeeManualFeePerUnit','shopeeManualFeePerOrder'].forEach(id=>{
+ 'shopeePromoProgram','shopeePreorderPercent','shopeeManualFeePerUnit','shopeeManualFeePerOrder'].forEach(id=>{
  const input=$(id);
  if(input)input.addEventListener('input',()=>{updateShopeeXtraRateInfo();calculate();});
  if(input&&input.type==='checkbox')input.addEventListener('change',()=>{updateShopeeXtraRateInfo();calculate();});
