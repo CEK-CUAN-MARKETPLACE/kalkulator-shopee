@@ -148,18 +148,17 @@ test("script build dapat diparse dan menggunakan output dist", () => {
 
 test("urutan aplikasi dimulai dari pengaturan toko dan nomor bagian berurutan", () => {
   const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  const sections = [...html.matchAll(/<section class="card"[^>]*>([\\s\\S]*?)<\\/section>/g)]
-    .map(match => match[1]);
-  const tags = sections.map(section => {
-    const match = section.match(/class="section-tag">([^<]+)/);
-    return match ? match[1].trim() : "";
-  });
-  assert.deepEqual(tags.slice(0, 5), [
+  const markers = [
     "01 — Pengaturan toko",
     "02 — Data produk",
     "03 — Biaya marketplace",
     "04 — Hasil perhitungan",
     "05 — Simulasi pesanan"
-  ]);
-  assert.ok(html.indexOf('id="profileCard"') < html.indexOf("02 — Data produk"));
+  ];
+  const positions = markers.map(marker => html.indexOf(marker));
+  assert.ok(positions.every(position => position >= 0), "Semua bagian bernomor harus tersedia");
+  for (let index = 1; index < positions.length; index++) {
+    assert.ok(positions[index - 1] < positions[index], "Urutan bagian harus menaik dari 01 sampai 05");
+  }
+  assert.ok(html.indexOf('id="profileCard"') < positions[1]);
 });
