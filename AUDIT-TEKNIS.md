@@ -258,4 +258,17 @@ Sumber AMS resmi untuk dasar nilai bersih dan PPN:
 - DJP, PPN PMSE: tarif nominal 12% pada dasar pengenaan pajak 11/12: https://pajak.go.id/id/tentang-pajak/digital
 
 
-QA build terbaru: **55 tes otomatis lulus**, termasuk AMS net-purchase base, pengurang tambahan, dan PPN komisi.
+QA build terbaru: **57 tes otomatis lulus**, termasuk AMS net-purchase base, pengurang tambahan, dan PPN komisi.
+
+## QA tampilan bagian 03 — 14 Desember 2026
+
+Dari tangkapan layar Netlify, panel biaya generik tetap terlihat ketika Shopee dipilih, sedangkan panel biaya Shopee khusus masih tersembunyi. Akar masalahnya adalah aturan CSS `.fields { display:grid }` menimpa perilaku atribut HTML `hidden`.
+
+Perbaikan:
+- Menambahkan aturan global `[hidden]{display:none!important}` agar panel yang tidak aktif benar-benar disembunyikan, termasuk subpanel program.
+- Saat Shopee dipilih, panel generik disembunyikan dan panel khusus Shopee ditampilkan.
+- Judul bagian 03 berubah menjadi **Biaya Shopee**.
+- Label biaya generik tidak lagi diubah ketika marketplace Shopee dipilih.
+- Catatan Shopee di bagian 03 tidak lagi menyatakan seluruh komponen dihitung dengan satu basis yang sama.
+
+Validasi CI terbaru pada commit `6decfc065a3bd6c91622f807cfc379590478a02b`: build berhasil dan **57 tes lulus, 0 gagal**. Pengujian visual aktual setelah deployment Netlify tetap perlu dilakukan melalui browser pemilik proyek.
