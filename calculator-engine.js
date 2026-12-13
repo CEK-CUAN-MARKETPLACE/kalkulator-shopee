@@ -354,12 +354,20 @@
     const basePerUnit = Math.max(0, sellingPrice - discount);
     const baseTotal = basePerUnit * quantity;
     const status = input.sellerStatus || "Non-Star";
+    if (!["Non-Star", "Star", "Star+", "Shopee Mall"].includes(status)) {
+      throw new RangeError("Status toko Shopee tidak dikenali. Pilih Non-Star, Star, Star+, atau Shopee Mall; jangan gunakan status Custom untuk kalkulator Shopee.");
+    }
     const adminRate = finiteNonNegative("Biaya administrasi", input.adminPercent ?? 0);
     const adminRateConfirmed = Boolean(input.adminRateConfirmed);
     const orderFeeValue = finiteNonNegative("Biaya proses pesanan", input.orderFee ?? 1250);
     const mallPaymentRate = finiteNonNegative("Biaya pembayaran Mall", input.mallPaymentPercent ?? 1.8);
     const mallPaymentCap = finiteNonNegative("Batas biaya pembayaran Mall", input.mallPaymentCapPerUnit ?? 50000);
     const preorderRate = finiteNonNegative("Biaya layanan Pre-order", input.preorderPercent ?? 3);
+    // Promo XTRA defaults are editable because seller-specific terms should be checked in Seller Centre.
+    const promoXtraRate = finiteNonNegative("Tarif Promo XTRA", input.promoXtraPercent ?? 4.5);
+    const promoXtraCap = finiteNonNegative("Batas Promo XTRA per unit", input.promoXtraCapPerUnit ?? 60000);
+    const promoXtraPlusRate = finiteNonNegative("Tarif Promo XTRA+", input.promoXtraPlusPercent ?? 6.5);
+    const promoXtraPlusCap = finiteNonNegative("Batas Promo XTRA+ per unit", input.promoXtraPlusCapPerUnit ?? 80000);
     const liveXtraRate = finiteNonNegative("Shopee Live XTRA", input.liveXtraPercent ?? 0);
     const liveXtraCap = finiteNonNegative("Batas Shopee Live XTRA per unit", input.liveXtraCapPerUnit ?? 20000);
     const videoXtraRate = finiteNonNegative("Shopee Video XTRA", input.videoXtraPercent ?? 0);
@@ -412,11 +420,11 @@
       throw new RangeError("Pilih salah satu: Promo XTRA atau Promo XTRA+.");
     }
     const promoXtraFeePerUnit = input.promoXtraJoined
-      ? Math.min(basePerUnit * 4.5 / 100, 60000)
+      ? Math.min(basePerUnit * promoXtraRate / 100, promoXtraCap)
       : 0;
     const promoXtraFee = promoXtraFeePerUnit * quantity;
     const promoXtraPlusFeePerUnit = input.promoXtraPlusJoined
-      ? Math.min(basePerUnit * 6.5 / 100, 80000)
+      ? Math.min(basePerUnit * promoXtraPlusRate / 100, promoXtraPlusCap)
       : 0;
     const promoXtraPlusFee = promoXtraPlusFeePerUnit * quantity;
 
@@ -455,8 +463,8 @@
       (isMall ? mallPaymentRate : 0) +
       (input.xtraJoined ? xtraRule.ratePercent : 0) +
       (input.preorderEligible ? preorderRate : 0) +
-      (input.promoXtraJoined ? 4.5 : 0) +
-      (input.promoXtraPlusJoined ? 6.5 : 0) +
+      (input.promoXtraJoined ? promoXtraRate : 0) +
+      (input.promoXtraPlusJoined ? promoXtraPlusRate : 0) +
       (input.liveXtraEligible ? liveXtraRate : 0) +
       (input.videoXtraEligible ? videoXtraRate : 0) +
       (input.spaylaterEligible ? spaylaterRate : 0) +
@@ -499,9 +507,13 @@
       preorderPercent: input.preorderEligible ? preorderRate : 0,
       preorderFee,
       promoXtraJoined: Boolean(input.promoXtraJoined),
+      promoXtraPercent: input.promoXtraJoined ? promoXtraRate : 0,
+      promoXtraCapPerUnit: input.promoXtraJoined ? promoXtraCap : 0,
       promoXtraFeePerUnit,
       promoXtraFee,
       promoXtraPlusJoined: Boolean(input.promoXtraPlusJoined),
+      promoXtraPlusPercent: input.promoXtraPlusJoined ? promoXtraPlusRate : 0,
+      promoXtraPlusCapPerUnit: input.promoXtraPlusJoined ? promoXtraPlusCap : 0,
       promoXtraPlusFeePerUnit,
       promoXtraPlusFee,
       liveXtraEligible: Boolean(input.liveXtraEligible),
