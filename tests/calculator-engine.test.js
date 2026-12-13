@@ -561,3 +561,45 @@ test("Paket Shopee menampilkan konfirmasi administrasi, sinkron profil dan input
   assert.ok(html.includes("programControlMap"));
   assert.ok(html.includes('id="shopeeShippingSavingsFee" type="number" min="0" step="1" value=""'));
 });
+
+test("Shopee menolak status Custom agar tidak menerapkan tarif Non-Star secara keliru", () => {
+  assert.throws(() => calculateShopeeAtPrice({
+    hpp: 10000, quantity: 1, sellerStatus: "Custom",
+    transactionDate: "2026-12-14", adminPercent: 0,
+    adminRateConfirmed: true, xtraJoined: false
+  }, 20000), /Status toko Shopee tidak dikenali/);
+});
+
+test("tarif dan batas Promo XTRA dapat disesuaikan dari tarif Seller Centre", () => {
+  const base = {
+    hpp: 10000, quantity: 2, discount: 0, targetPercent: 0,
+    sellerStatus: "Star", transactionDate: "2026-12-14",
+    firstProductUploadDate: "", completedOrders: "",
+    adminPercent: 0, adminRateConfirmed: true, orderFee: 1250,
+    xtraJoined: false, preorderEligible: false
+  };
+  const promo = calculateShopeeAtPrice({
+    ...base, promoXtraJoined: true, promoXtraPercent: 5,
+    promoXtraCapPerUnit: 300
+  }, 20000);
+  const promoPlus = calculateShopeeAtPrice({
+    ...base, promoXtraPlusJoined: true, promoXtraPlusPercent: 7,
+    promoXtraPlusCapPerUnit: 400
+  }, 20000);
+  assert.equal(promo.promoXtraFeePerUnit, 300);
+  assert.equal(promo.promoXtraFee, 600);
+  assert.equal(promoPlus.promoXtraPlusFeePerUnit, 400);
+  assert.equal(promoPlus.promoXtraPlusFee, 800);
+});
+
+test("form Promo XTRA memuat tarif dan batas editable serta menyimpannya ke profil", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  for (const id of [
+    "shopeePromoXtraPercent","shopeePromoXtraCap",
+    "shopeePromoXtraPlusPercent","shopeePromoXtraPlusCap",
+    "promoXtraSettings","promoXtraPlusSettings"
+  ]) assert.ok(html.includes('id="'+id+'"'), "Missing promo setting "+id);
+  assert.ok(html.includes("promoXtraPercent:$('shopeePromoXtraPercent')"));
+  assert.ok(html.includes("promoXtraPlusPercent:$('shopeePromoXtraPlusPercent')"));
+  assert.ok(html.includes("function syncShopeePromoSettings()"));
+});
