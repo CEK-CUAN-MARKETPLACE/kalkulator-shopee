@@ -241,7 +241,7 @@ test("Gratis Ongkir XTRA dibatasi per unit produk, bukan satu kali per pesanan",
     hpp: 100000, quantity: 2, discount: 0, targetPercent: 0,
     sellerStatus: "Non-Star", transactionDate: "2026-12-14",
     firstProductUploadDate: "2026-08-02", completedOrders: 100,
-    adminPercent: 0, adminRateConfirmed: true, orderFee: 1250,
+    adminPercent: 0, adminRateConfirmed: true, adminRateConfirmed: true, orderFee: 1250,
     xtraJoined: true, xtraClass: "H", productSize: "special",
     preorderEligible: false, manualFeePerUnit: 0, manualFeePerOrder: 0
   }, 1000000);
@@ -255,7 +255,7 @@ test("Biaya Pembayaran Shopee Mall 1,8% dibatasi Rp50.000 per kuantitas", () => 
     hpp: 100000, quantity: 2, discount: 0, targetPercent: 0,
     sellerStatus: "Shopee Mall", transactionDate: "2026-12-14",
     firstProductUploadDate: "", completedOrders: "",
-    adminPercent: 0, adminRateConfirmed: true, orderFee: 1250, mallPaymentPercent: 1.8,
+    adminPercent: 0, adminRateConfirmed: true, adminRateConfirmed: true, orderFee: 1250, mallPaymentPercent: 1.8,
     xtraJoined: false, preorderEligible: false,
     manualFeePerUnit: 0, manualFeePerOrder: 0
   }, 5000000);
@@ -296,7 +296,7 @@ test("kalkulator Shopee mencari harga jual dengan XTRA dan biaya admin yang terp
     roundingStep: 1000, sellerStatus: "Non-Star",
     transactionDate: "2026-12-14",
     firstProductUploadDate: "2026-08-02", completedOrders: 100,
-    adminPercent: 9, adminRateConfirmed: true, orderFee: 1250, xtraJoined: true,
+    adminPercent: 9, adminRateConfirmed: true, adminRateConfirmed: true, orderFee: 1250, xtraJoined: true,
     xtraClass: "F", productSize: "regular",
     preorderEligible: false, manualFeePerUnit: 0, manualFeePerOrder: 0
   });
@@ -313,7 +313,7 @@ test("biaya Pre-order dan biaya program manual ditampilkan sebagai komponen terp
     hpp: 10000, quantity: 2, discount: 1000, targetPercent: 0,
     sellerStatus: "Star", transactionDate: "2026-12-14",
     firstProductUploadDate: "", completedOrders: "",
-    adminPercent: 0, adminRateConfirmed: true, orderFee: 1250,
+    adminPercent: 0, adminRateConfirmed: true, adminRateConfirmed: true, orderFee: 1250,
     xtraJoined: false, preorderEligible: true, preorderPercent: 3,
     manualFeePerUnit: 500, manualFeePerOrder: 750
   }, 20000);
@@ -328,7 +328,7 @@ test("Promo XTRA dan XTRA+ punya tarif serta batas maksimum per kuantitas", () =
     hpp: 100000, quantity: 2, discount: 0, targetPercent: 0,
     sellerStatus: "Star", transactionDate: "2026-12-14",
     firstProductUploadDate: "", completedOrders: "",
-    adminPercent: 0, adminRateConfirmed: true, orderFee: 1250, xtraJoined: false,
+    adminPercent: 0, adminRateConfirmed: true, adminRateConfirmed: true, orderFee: 1250, xtraJoined: false,
     preorderEligible: false, manualFeePerUnit: 0, manualFeePerOrder: 0
   };
   const promo = calculateShopeeAtPrice({
@@ -358,7 +358,7 @@ test("admin Shopee harus dikonfirmasi sudah dicek kecuali saat pengecualian Non-
     hpp: 10000, quantity: 1, discount: 0, targetPercent: 0,
     sellerStatus: "Star", transactionDate: "2026-12-14",
     firstProductUploadDate: "", completedOrders: "",
-    adminPercent: 9, orderFee: 1250
+    adminPercent: 9, adminRateConfirmed: true, orderFee: 1250
   };
   assert.throws(() => calculateShopeeAtPrice(base, 20000), /Konfirmasi bahwa tarif administrasi/);
   const confirmed = calculateShopeeAtPrice({...base, adminRateConfirmed: true}, 20000);
@@ -370,7 +370,7 @@ test("Live XTRA, Video XTRA, SPayLater dan affiliate hanya dihitung bila pesanan
     hpp: 10000, quantity: 2, discount: 0, targetPercent: 0,
     sellerStatus: "Star", transactionDate: "2026-12-14",
     firstProductUploadDate: "", completedOrders: "",
-    adminPercent: 0, adminRateConfirmed: true, orderFee: 1250,
+    adminPercent: 0, adminRateConfirmed: true, adminRateConfirmed: true, orderFee: 1250,
     xtraJoined: false, preorderEligible: false
   };
   const result = calculateShopeeAtPrice({
@@ -396,7 +396,7 @@ test("Hemat Biaya Kirim dikenakan sekali per pesanan dan nilainya dapat disesuai
     hpp: 10000, quantity: 3, discount: 0, targetPercent: 0,
     sellerStatus: "Star", transactionDate: "2026-12-14",
     firstProductUploadDate: "", completedOrders: "",
-    adminPercent: 0, adminRateConfirmed: true, orderFee: 1250,
+    adminPercent: 0, adminRateConfirmed: true, adminRateConfirmed: true, orderFee: 1250,
     xtraJoined: false, preorderEligible: false,
     shippingSavingsJoined: true, shippingSavingsFeePerOrder: 520
   }, 20000);
@@ -423,8 +423,75 @@ test("pesanan dengan kedua program Promo XTRA aktif ditolak untuk mencegah biaya
     hpp: 10000, quantity: 1, discount: 0,
     sellerStatus: "Star", transactionDate: "2026-12-14",
     firstProductUploadDate: "", completedOrders: "",
-    adminPercent: 0, adminRateConfirmed: true,
+    adminPercent: 0, adminRateConfirmed: true, adminRateConfirmed: true,
     promoXtraJoined: true, promoXtraPlusJoined: true,
     xtraJoined: false, preorderEligible: false
   }, 20000), /Pilih salah satu/);
+});
+
+test("Shopee menolak hasil jika tarif administrasi belum dikonfirmasi", () => {
+  assert.throws(() => calculateShopeeAtPrice({
+    hpp: 10000, quantity: 1, discount: 0, sellerStatus: "Star",
+    transactionDate: "2026-12-14", adminPercent: 5,
+    adminRateConfirmed: false, orderFee: 1250
+  }, 20000), /sudah diperiksa di Seller Centre/);
+});
+
+test("Shopee tetap mengizinkan tarif administrasi 0% bila pengguna mengonfirmasi", () => {
+  const result = calculateShopeeAtPrice({
+    hpp: 10000, quantity: 1, discount: 0, sellerStatus: "Star",
+    transactionDate: "2026-12-14", adminPercent: 0,
+    adminRateConfirmed: true, orderFee: 1250
+  }, 20000);
+  assert.equal(result.adminFee, 0);
+  assert.equal(result.adminRateConfirmed, true);
+});
+
+test("XTRA menolak kelas atau ukuran produk yang belum dipilih", () => {
+  assert.throws(() => getShopeeXtraRule({
+    sellerStatus: "Non-Star", transactionDate: "2026-12-14",
+    xtraClass: "", productSize: ""
+  }), /Pilih ukuran produk/);
+});
+
+test("Program opsional tidak boleh menghitung tarif 0 tanpa nominal yang diisi", () => {
+  const base = {
+    hpp: 10000, quantity: 1, discount: 0, sellerStatus: "Star",
+    transactionDate: "2026-12-14", adminPercent: 0,
+    adminRateConfirmed: true, orderFee: 1250
+  };
+  assert.throws(() => calculateShopeeAtPrice({
+    ...base, liveXtraEligible: true, liveXtraPercent: 0, liveXtraCapPerUnit: 20000
+  }, 20000), /tarif dan batas Live XTRA/);
+  assert.throws(() => calculateShopeeAtPrice({
+    ...base, videoXtraEligible: true, videoXtraPercent: 0, videoXtraCapPerUnit: 20000
+  }, 20000), /tarif dan batas Video XTRA/);
+  assert.throws(() => calculateShopeeAtPrice({
+    ...base, spaylaterEligible: true, spaylaterPercent: 0
+  }, 20000), /tarif SPayLater/);
+  assert.throws(() => calculateShopeeAtPrice({
+    ...base, affiliateEligible: true, affiliatePercent: 0
+  }, 20000), /komisi affiliate/);
+  assert.throws(() => calculateShopeeAtPrice({
+    ...base, shippingSavingsJoined: true, shippingSavingsFeePerOrder: 0
+  }, 20000), /Program Hemat Biaya Kirim/);
+});
+
+test("Promo XTRA dan Promo XTRA+ tidak boleh dihitung bersamaan", () => {
+  assert.throws(() => calculateShopeeAtPrice({
+    hpp: 10000, quantity: 1, discount: 0, sellerStatus: "Star",
+    transactionDate: "2026-12-14", adminPercent: 0,
+    adminRateConfirmed: true, orderFee: 1250,
+    promoXtraJoined: true, promoXtraPlusJoined: true
+  }, 20000), /Pilih salah satu/);
+});
+
+test("profil dan panel biaya menyinkronkan program dan pilihan kategori XTRA", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  assert.ok(html.includes("function syncShopeeProfileField"));
+  assert.ok(html.includes("syncToFeePanel"));
+  assert.ok(html.includes("details.shopeeFreeShippingXtra=$('shopeeXtraJoined').checked"));
+  assert.ok(html.includes("details.shopeePromoProgram=$('shopeePromoProgram').value"));
+  assert.ok(html.includes("details.shopeeXtraClass=$('shopeeXtraClass').value"));
+  assert.ok(html.includes("details.shopeeProductSize=$('shopeeProductSize').value"));
 });
