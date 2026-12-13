@@ -1,5 +1,8 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
 const { calculateSingleProduct, allocateOrderFee, calculateMultiProductOrder } = require("../calculator-engine.js");
 
 test("kalkulasi dasar mencapai target setelah pembulatan", () => {
@@ -100,4 +103,20 @@ test("simulasi multi-produk menolak diskon di atas harga jual dan tarif 100%", (
   assert.throws(() => calculateMultiProductOrder([
     { name: "Tarif", hpp: 1000, sellingPrice: 10000, discount: 0, quantity: 1, ratePercent: 100 }
   ], 1250), /kurang dari 100%/);
+});
+
+test("skrip inline halaman web memiliki sintaks JavaScript valid", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
+    .map(match => match[1])
+    .filter(script => script.trim().length > 0);
+  assert.ok(scripts.length > 0, "Halaman harus memiliki skrip inline");
+  scripts.forEach(script => new vm.Script(script));
+});
+
+test("referensi aset PWA pada root proyek tersedia", () => {
+  const root = path.join(__dirname, "..");
+  for (const asset of ["manifest.webmanifest", "sw.js", "calculator-engine.js", "assets/icon.svg"]) {
+    assert.equal(fs.existsSync(path.join(root, asset)), true, asset + " harus tersedia");
+  }
 });
