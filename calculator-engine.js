@@ -235,5 +235,244 @@
     };
   }
 
-  return { calculateSingleProduct, allocateOrderFee, calculateMultiProductOrder };
+
+  const SHOPEE_XTRA_RATES = {
+    old: {
+      regular: [1, 2, 3.5, 5.5, 6, 6.5, 7.5, 8],
+      special: [2.5, 3.5, 5, 7, 7.5, 8, 9, 9.5],
+      regularCap: 40000,
+      specialCap: 60000
+    },
+    new: {
+      regular: [1.5, 5, 6.5, 8.5, 9, 9.5, 10.5, 11],
+      special: [3.5, 7, 8.5, 10.5, 11, 11.5, 12.5, 13],
+      regularCap: 60000,
+      specialCap: 80000
+    }
+  };
+
+  function parseISODate(value, label) {
+    if (!value) return null;
+    const date = new Date(String(value) + "T00:00:00");
+    if (Number.isNaN(date.getTime())) {
+      throw new RangeError(label + " tidak valid.");
+    }
+    return date;
+  }
+
+  function getShopeeXtraRule(input) {
+    const transactionDate = parseISODate(input.transactionDate, "Tanggal transaksi");
+    if (!transactionDate) {
+      throw new RangeError("Tanggal transaksi wajib diisi untuk menghitung Gratis Ongkir XTRA.");
+    }
+    const mall = input.sellerStatus === "Shopee Mall";
+    const newEffectiveDate = mall ? "2027-01-01" : "2026-12-01";
+    const effective = transactionDate >= new Date(newEffectiveDate + "T00:00:00");
+    const table = effective ? SHOPEE_XTRA_RATES.new : SHOPEE_XTRA_RATES.old;
+    const size = input.productSize === "special" ? "special" : "regular";
+    const category = String(input.xtraClass || "").toUpperCase();
+    if (!/^[A-H]$/.test(category)) {
+      throw new RangeError("Pilih kelas Gratis Ongkir XTRA A sampai H.");
+    }
+    const index = category.charCodeAt(0) - 65;
+    return {
+      ratePercent: table[size][index],
+      capPerUnit: size === "special" ? table.specialCap : table.regularCap,
+      effective,
+      effectiveDate: newEffectiveDate,
+      size,
+      category,
+      capType: size
+    };
+  }
+
+  function getShopeeExemptions(input) {
+    const status = input.sellerStatus || "Non-Star";
+    const firstUpload = parseISODate(input.firstProductUploadDate, "Tanggal upload produk pertama");
+    const transactionDate = parseISODate(input.transactionDate, "Tanggal transaksi");
+    const completedOrders = input.completedOrders === "" || input.completedOrders == null
+      ? null
+      : Number(input.completedOrders);
+
+    if (completedOrders !== null && (!Number.isInteger(completedOrders) || completedOrders < 0)) {
+      throw new RangeError("Jumlah pesanan selesai harus bilangan bulat nol atau lebih.");
+    }
+
+    const uploadedBeforeCutoff = Boolean(
+      firstUpload && firstUpload < new Date("2026-08-01T00:00:00")
+    );
+    let withinSixMonths = false;
+    if (uploadedBeforeCutoff && transactionDate) {
+      const sixMonthsLater = new Date(firstUpload);
+      sixMonthsLater.setMonth(sixMonthsLater.getMonth() + 6);
+      withinSixMonths = transactionDate <= sixMonthsLater;
+    }
+
+    // The published table uses the 50-order and 6-month thresholds.
+    // Eligibility stays active only while neither threshold has been exceeded.
+    const nonStarAdminExempt =
+      status === "Non-Star" &&
+      uploadedBeforeCutoff &&
+      completedOrders !== null &&
+      completedOrders < 50 &&
+      withinSixMonths;
+
+    // The first 50 completed orders are free for qualifying Non-Star sellers
+    // whose first product was uploaded before 1 August 2026.
+    const orderProcessingExempt =
+      status === "Non-Star" &&
+      uploadedBeforeCutoff &&
+      completedOrders !== null &&
+      completedOrders < 50;
+
+    return {
+      firstUploadKnown: Boolean(firstUpload),
+      completedOrdersKnown: completedOrders !== null,
+      uploadedBeforeCutoff,
+      withinSixMonths,
+      nonStarAdminExempt,
+      orderProcessingExempt
+    };
+  }
+
+  function calculateShopeeAtPrice(input, sellingPrice) {
+    const quantity = Number(input.quantity ?? 1);
+    const hpp = finiteNonNegative("HPP per unit", input.hpp);
+    const discount = finiteNonNegative("Diskon/voucher penjual per unit", input.discount ?? 0);
+    const basePerUnit = Math.max(0, sellingPrice - discount);
+    const baseTotal = basePerUnit * quantity;
+    const status = input.sellerStatus || "Non-Star";
+    const adminRate = finiteNonNegative("Biaya administrasi", input.adminPercent ?? 0);
+    const orderFeeValue = finiteNonNegative("Biaya proses pesanan", input.orderFee ?? 1250);
+    const mallPaymentRate = finiteNonNegative("Biaya pembayaran Mall", input.mallPaymentPercent ?? 1.8);
+    const mallPaymentCap = finiteNonNegative("Batas biaya pembayaran Mall", input.mallPaymentCapPerUnit ?? 50000);
+    const preorderRate = finiteNonNegative("Biaya layanan Pre-order", input.preorderPercent ?? 3);
+    const manualPerUnit = finiteNonNegative("Biaya program lain per unit", input.manualFeePerUnit ?? 0);
+    const manualPerOrder = finiteNonNegative("Biaya program lain per pesanan", input.manualFeePerOrder ?? 0);
+
+    if (quantity <= 0 || !Number.isInteger(quantity)) {
+      throw new RangeError("Kuantitas harus bilangan bulat lebih dari nol.");
+    }
+    if (sellingPrice < 0) {
+      throw new RangeError("Harga jual tidak boleh negatif.");
+    }
+
+    const exemptions = getShopeeExemptions(input);
+    const effectiveAdminRate = exemptions.nonStarAdminExempt ? 0 : adminRate;
+    const adminFee = baseTotal * effectiveAdminRate / 100;
+
+    const isMall = status === "Shopee Mall";
+    const mallPaymentFeePerUnit = isMall
+      ? Math.min(basePerUnit * mallPaymentRate / 100, mallPaymentCap)
+      : 0;
+    const mallPaymentFee = mallPaymentFeePerUnit * quantity;
+
+    let xtraRule = null;
+    let xtraFeePerUnit = 0;
+    if (input.xtraJoined) {
+      xtraRule = getShopeeXtraRule(input);
+      xtraFeePerUnit = Math.min(basePerUnit * xtraRule.ratePercent / 100, xtraRule.capPerUnit);
+    }
+    const xtraFee = xtraFeePerUnit * quantity;
+
+    const preorderFee = input.preorderEligible
+      ? baseTotal * preorderRate / 100
+      : 0;
+
+    const orderProcessingFee = exemptions.orderProcessingExempt ? 0 : orderFeeValue;
+    const manualProgramFee = manualPerUnit * quantity + manualPerOrder;
+    const salesValue = baseTotal;
+    const totalFee = adminFee + mallPaymentFee + xtraFee + preorderFee +
+      orderProcessingFee + manualProgramFee;
+    const netProceeds = salesValue - totalFee;
+    const totalCost = hpp * quantity;
+    const netProfit = netProceeds - totalCost;
+
+    return {
+      sellingPricePerUnit: sellingPrice,
+      hppPerUnit: hpp,
+      quantity,
+      discountPerUnit: discount,
+      salesValue,
+      basePerUnit,
+      baseTotal,
+      adminPercent: effectiveAdminRate,
+      adminFee,
+      adminExempt: exemptions.nonStarAdminExempt,
+      mallPaymentPercent: isMall ? mallPaymentRate : 0,
+      mallPaymentFeePerUnit,
+      mallPaymentFee,
+      xtraJoined: Boolean(input.xtraJoined),
+      xtraRule,
+      xtraFeePerUnit,
+      xtraFee,
+      preorderEligible: Boolean(input.preorderEligible),
+      preorderPercent: input.preorderEligible ? preorderRate : 0,
+      preorderFee,
+      orderProcessingFee,
+      orderProcessingExempt: exemptions.orderProcessingExempt,
+      manualProgramFee,
+      totalFee,
+      netProceeds,
+      totalCost,
+      netProfit,
+      profitPercent: totalCost > 0 ? netProfit / totalCost * 100 : null,
+      exemptions
+    };
+  }
+
+  function calculateShopeeSingleProduct(input) {
+    if (!input || typeof input !== "object") {
+      throw new TypeError("Data perhitungan Shopee tidak valid.");
+    }
+    const hpp = finiteNonNegative("HPP per unit", input.hpp);
+    if (hpp <= 0) throw new RangeError("HPP per unit harus lebih dari Rp0.");
+    const quantity = Number(input.quantity ?? 1);
+    if (!Number.isInteger(quantity) || quantity <= 0) {
+      throw new RangeError("Kuantitas harus bilangan bulat lebih dari nol.");
+    }
+    const targetPercent = finiteNonNegative("Target profit", input.targetPercent ?? 0);
+    const step = finiteNonNegative("Pembulatan harga", input.roundingStep ?? 1000);
+    if (step <= 0) throw new RangeError("Pembulatan harga harus lebih dari nol.");
+
+    const transactionDate = parseISODate(input.transactionDate, "Tanggal transaksi");
+    if (!transactionDate) throw new RangeError("Tanggal transaksi wajib diisi.");
+
+    const targetProfit = hpp * quantity * targetPercent / 100;
+    const discount = finiteNonNegative("Diskon/voucher penjual per unit", input.discount ?? 0);
+    let low = Math.max(0, Math.floor(discount));
+    let high = Math.max(1000, Math.ceil(hpp * (1 + targetPercent / 100) + discount + 5000));
+
+    let probe = calculateShopeeAtPrice(input, high);
+    while (probe.netProfit < targetProfit && high < 1e12) {
+      high = Math.min(1e12, high * 2);
+      probe = calculateShopeeAtPrice(input, high);
+    }
+    if (probe.netProfit < targetProfit) {
+      throw new RangeError("Target profit tidak dapat dicapai dengan kombinasi biaya yang dimasukkan.");
+    }
+
+    while (low < high) {
+      const mid = Math.floor((low + high) / 2);
+      const result = calculateShopeeAtPrice(input, mid);
+      if (result.netProfit >= targetProfit) high = mid;
+      else low = mid + 1;
+    }
+
+    const rawRequiredPrice = high;
+    const sellingPrice = Math.ceil((rawRequiredPrice - 1e-9) / step) * step;
+    const result = calculateShopeeAtPrice(input, sellingPrice);
+    return {
+      ...result,
+      rawRequiredPrice,
+      sellingPrice,
+      roundingStep: step,
+      targetPercent,
+      targetProfit,
+      targetAchieved: result.netProfit + 1e-7 >= targetProfit
+    };
+  }
+
+
+  return { calculateSingleProduct, calculateShopeeSingleProduct, calculateShopeeAtPrice, getShopeeXtraRule, getShopeeExemptions, allocateOrderFee, calculateMultiProductOrder };
 });
