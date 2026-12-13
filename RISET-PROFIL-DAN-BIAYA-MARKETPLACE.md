@@ -80,6 +80,18 @@ Kedua program merupakan biaya tambahan di luar biaya administrasi dan hanya untu
 - Untuk simulasi saat ini, aplikasi memperkirakan 3% dari nilai produk setelah diskon. Ini ditandai sebagai estimasi; cocokkan dengan rincian penghasilan sebelum digunakan untuk keputusan harga.
 - Shopee Live/Video XTRA, SPayLater XTRA, affiliate/AMS, Hemat Biaya Kirim, dan biaya lain dimasukkan sebagai nominal manual per unit/per pesanan berdasarkan laporan akun. Biaya Hemat Biaya Kirim secara resmi dapat bervariasi antarpenjual, sehingga tidak diberi angka default tetap.
 
+### Program Live/Video, SPayLater, Affiliate dan Hemat Biaya Kirim — tingkat kepastian
+
+Komponen ini tidak boleh dianggap berlaku pada semua pesanan:
+- **Live XTRA / Video XTRA:** ringkasan pihak ketiga yang merujuk Seller Education menyebut tarif rujukan 3%, dengan variasi 2% pada kondisi tertentu saat Promo XTRA/XTRA+ digunakan, dan cap Rp20.000 per unit. Angka/variasi per akun belum dapat diverifikasi langsung dari ketentuan resmi yang terbaca; aplikasi meminta tarif serta cap manual dan menampilkannya sebagai nilai sesuai akun.
+- **SPayLater XTRA 0%:** komponen mengikuti tenor/program. Tarif tenor tidak ditanam otomatis; pengguna memasukkan angka sesuai Seller Centre.
+- **Affiliate / AMS:** hanya diterapkan jika transaksi benar-benar teratribusi dan tarif komisi cocok dengan pengaturan produk/toko. Bukan biaya administrasi universal.
+- **Program Hemat Biaya Kirim:** sumber sekunder menyebut contoh Rp520/pesanan sejak 1 Desember 2026, tetapi ketentuan menyatakan biaya dapat berbeda antarpenjual. Aplikasi membiarkan kolom kosong dan meminta nominal yang tampak di rincian akun.
+
+Rujukan sekunder untuk konteks, bukan pengganti ketentuan akun:
+- https://risetika.com/rincian-biaya-admin-shopee/
+- https://labajelas.id/biaya-admin-shopee-terbaru-2026/
+
 ### Implementasi mesin hitung Shopee
 1. Administrasi: persentase manual dari subkategori, memakai harga jual setelah diskon/voucher penjual.
 2. Biaya Pembayaran Mall: 1,8%, capped Rp50.000/unit, hanya Mall.
