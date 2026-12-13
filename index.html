@@ -189,13 +189,13 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
    <div class="field full">
     <div class="extra-check"><input id="shopeeLiveXtraEligible" type="checkbox"><label for="shopeeLiveXtraEligible">Pesanan berasal dari Shopee Live XTRA</label></div>
    </div>
-   <div class="field"><label for="shopeeLiveXtraPercent">Tarif Live XTRA (%)</label><input id="shopeeLiveXtraPercent" type="number" min="0" max="99.99" step="0.1" value="0"></div>
-   <div class="field"><label for="shopeeLiveXtraCap">Batas Live XTRA per unit (Rp)</label><input id="shopeeLiveXtraCap" type="number" min="0" step="1" value="20000"></div>
+   <div class="field"><label for="shopeeLiveXtraPercent">Tarif Live XTRA sesuai akun (%)</label><input id="shopeeLiveXtraPercent" type="number" min="0" max="99.99" step="0.1" value="0"></div>
+   <div class="field"><label for="shopeeLiveXtraCap">Batas Live XTRA per unit (Rp)</label><input id="shopeeLiveXtraCap" type="number" min="0" step="1" value="20000"><p class="hint">Rujukan publik menyebut batas Rp20.000 per unit; cocokkan dengan Seller Centre akun.</p></div>
    <div class="field full">
     <div class="extra-check"><input id="shopeeVideoXtraEligible" type="checkbox"><label for="shopeeVideoXtraEligible">Pesanan berasal dari Shopee Video XTRA</label></div>
    </div>
-   <div class="field"><label for="shopeeVideoXtraPercent">Tarif Video XTRA (%)</label><input id="shopeeVideoXtraPercent" type="number" min="0" max="99.99" step="0.1" value="0"></div>
-   <div class="field"><label for="shopeeVideoXtraCap">Batas Video XTRA per unit (Rp)</label><input id="shopeeVideoXtraCap" type="number" min="0" step="1" value="20000"></div>
+   <div class="field"><label for="shopeeVideoXtraPercent">Tarif Video XTRA sesuai akun (%)</label><input id="shopeeVideoXtraPercent" type="number" min="0" max="99.99" step="0.1" value="0"></div>
+   <div class="field"><label for="shopeeVideoXtraCap">Batas Video XTRA per unit (Rp)</label><input id="shopeeVideoXtraCap" type="number" min="0" step="1" value="20000"><p class="hint">Rujukan publik menyebut batas Rp20.000 per unit; cocokkan dengan Seller Centre akun.</p></div>
    <div class="field full">
     <div class="extra-check"><input id="shopeeSpaylaterEligible" type="checkbox"><label for="shopeeSpaylaterEligible">Pesanan ini dibayar dengan SPayLater XTRA 0%</label></div>
    </div>
@@ -333,9 +333,12 @@ function updateShopeeXtraRateInfo(){
    productSize:$('shopeeProductSize').value,
    rateOverride:$('shopeeXtraRateOverride').value.trim()
   });
-  info.textContent='Tarif kelas '+rule.category+': '+pct(rule.ratePercent)+'; batas '+money(rule.capPerUnit)+' per unit ('+
-   (rule.size==='special'?'ukuran khusus':'ukuran biasa')+'). Tarif '+(rule.effective?'baru':'lama')+
-   ' berlaku untuk status toko ini sejak '+rule.effectiveDate+'. Pastikan kelas produk cocok dengan Seller Centre.';
+  const rateLabel=rule.rateOverrideApplied
+   ?'Tarif override akun '+pct(rule.ratePercent)+' (tarif kelas '+rule.category+' normalnya '+pct(rule.baseRatePercent)+')'
+   :'Tarif kelas '+rule.category+': '+pct(rule.ratePercent);
+  info.textContent=rateLabel+'; batas '+money(rule.capPerUnit)+' per unit ('+
+   (rule.size==='special'?'ukuran khusus':'ukuran biasa')+'). Tarif kelas '+(rule.effective?'baru':'lama')+
+   ' berlaku untuk status toko ini sejak '+rule.effectiveDate+'. Pastikan kelas, ukuran, dan tarif khusus cocok dengan Seller Centre.';
  }catch(error){info.textContent=error.message;}
 }
 function syncShopeePromoSettings(){
