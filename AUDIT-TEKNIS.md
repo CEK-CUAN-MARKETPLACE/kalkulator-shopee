@@ -221,3 +221,28 @@ Pengujian otomatis belum menggantikan QA browser/perangkat nyata, khususnya peri
 ### Pengaturan Promo XTRA yang dapat diedit
 
 Kolom tarif dan batas maksimum Promo XTRA / Promo XTRA+ sekarang tersedia secara terpisah dan tersimpan pada profil toko. Nilai awal merupakan referensi, bukan jaminan tarif akun. Bagian yang aktif mengikuti pilihan program; kalkulator menolak jika kedua program dipilih bersamaan.
+
+
+### Cakupan rinci mesin Shopee — 14 Desember 2026
+
+Bagian 03 kini memakai panel Shopee khusus dan tidak menjumlah seluruh komponen ke satu tarif gabungan. Mesin Shopee menghitung komponen terpisah:
+- Administrasi per subkategori, dengan checkbox konfirmasi bahwa nilai diperiksa pada Seller Centre.
+- Pengecualian Non-Star untuk upload pertama sebelum 1 Agustus 2026 sesuai tanggal transaksi dan pesanan selesai sebelumnya.
+- Biaya proses Rp1.250 sekali per transaksi, dengan pengecualian 50 pesanan pertama yang memenuhi syarat.
+- Biaya Pembayaran Shopee Mall 1,8%, maksimum Rp50.000 per kuantitas.
+- Gratis Ongkir XTRA berdasarkan kelas A–H, ukuran biasa/khusus, tanggal efektif menurut Mall/Non-Mall, dan tarif override akun.
+- Pre-order 3% untuk kategori yang memenuhi syarat; basis nilai setelah diskon ditandai sebagai estimasi karena tabel dan basis rinci kategori tidak dapat dibaca penuh dari halaman publik.
+- Promo XTRA 4,5% / cap referensi Rp60.000 dan Promo XTRA+ 6,5% / cap referensi Rp80.000. Rate dan cap dapat diedit untuk mencerminkan tarif akun; kedua program saling eksklusif.
+- Live XTRA, Video XTRA, SPayLater, affiliate/AMS, Hemat Biaya Kirim, serta biaya manual per unit/per pesanan. Program berbasis akun/atribusi memerlukan pilihan bahwa transaksi memenuhi syarat dan nominal aktual dari Seller Centre.
+
+### Peringatan kualitas data Shopee
+
+- Mapping lengkap tarif administrasi kategori/subkategori tidak tersedia dari halaman Seller Education yang bisa dibaca publik. Tarif administrasi tetap input manual dan memerlukan konfirmasi.
+- Tabel kelas Gratis Ongkir XTRA A–H yang dipakai adalah referensi perubahan program yang dirujuk publikasi industri/Seller Education; kelas produk tetap harus dicocokkan di Seller Centre. Tarif override tersedia.
+- Promo XTRA/Promo XTRA+ mempunyai nilai awal berdasarkan ketentuan publik, tetapi dapat diubah pada profil sesuai Seller Centre.
+- Rujukan publik sekunder menyebut Live/Video XTRA sekitar 3% (kadang 2% bila digabung program Promo XTRA tertentu) dengan batas Rp20.000 per unit. Karena tidak seluruh variasi tarif dapat diverifikasi langsung dari ketentuan akun resmi, tarif dan cap tetap input manual.
+- Tarif SPayLater dan komisi affiliate berbeda sesuai tenor, pengaturan toko/produk, atau atribusi pesanan; tidak diisi otomatis.
+- Program Hemat Biaya Kirim dapat berbeda antarpenjual. Walau panduan sekunder menyebut Rp520 per pesanan sejak 1 Desember 2026, aplikasi tidak mengisi angka itu otomatis; pengguna memasukkan biaya sesuai rincian akun.
+- Seluruh persentase selain yang dihitung secara khusus masih memakai basis estimasi harga setelah diskon penjual. Bila settlement memakai basis lain, refund, atau batas tambahan, cocokkan hasil dengan rincian penghasilan.
+
+**QA terakhir:** commit `cc958b89ae9c0ad71b09651947161ef3579673c2` menjalankan build statis dan 50 tes otomatis dengan hasil lulus. Tes otomatis tidak menggantikan QA browser/HP dan pemeriksaan transaksi riil.
