@@ -634,3 +634,43 @@ test("tarif override Gratis Ongkir XTRA ditandai berbeda dari tarif kelas standa
   assert.ok(html.includes("promoXtraCap"));
   assert.ok(html.includes("promoXtraPlusCap"));
 });
+
+test("Affiliate/AMS menghitung komisi dari nilai pembelian bersih dan memisahkan PPN", () => {
+  const result = calculateShopeeAtPrice({
+    hpp: 10000, quantity: 2, discount: 0,
+    sellerStatus: "Star", transactionDate: "2026-12-14",
+    adminPercent: 0, adminRateConfirmed: true,
+    orderFee: 1250, xtraJoined: false, preorderEligible: false,
+    affiliateEligible: true, affiliatePercent: 5,
+    affiliateAdditionalDeductionPerOrder: 2000,
+    affiliateVatPercent: 11
+  }, 10000);
+  assert.equal(result.affiliateBaseValue, 18000);
+  assert.equal(result.affiliateFee, 900);
+  assert.equal(result.affiliateVatFee, 99);
+  assert.equal(result.affiliateTotalFee, 999);
+  assert.equal(result.totalFee, 2249);
+});
+
+test("Affiliate/AMS menolak komisi nol ketika order ditandai teratribusi dan membatasi tarif PPN", () => {
+  const base = {
+    hpp: 10000, quantity: 1, discount: 0,
+    sellerStatus: "Star", transactionDate: "2026-12-14",
+    adminPercent: 0, adminRateConfirmed: true,
+    orderFee: 1250, affiliateEligible: true,
+    affiliateAdditionalDeductionPerOrder: 0
+  };
+  assert.throws(() => calculateShopeeAtPrice({...base, affiliatePercent: 0}, 20000), /komisi affiliate/);
+  assert.throws(() => calculateShopeeAtPrice({...base, affiliatePercent: 5, affiliateVatPercent: 100}, 20000), /PPN affiliate harus kurang dari 100%/);
+});
+
+test("form Affiliate menampilkan pengurang dasar komisi dan PPN secara terpisah", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  for (const id of [
+    "shopeeAffiliateAdditionalDeduction","shopeeAffiliateVatPercent",
+    "shopeeAffiliateBaseRow","vShopeeAffiliateBase",
+    "shopeeAffiliateVatRow","vShopeeAffiliateVat"
+  ]) assert.ok(html.includes('id="'+id+'"'), "Missing affiliate base/VAT field "+id);
+  assert.ok(html.includes("affiliateAdditionalDeductionPerOrder:value('shopeeAffiliateAdditionalDeduction')"));
+  assert.ok(html.includes("affiliateVatPercent:value('shopeeAffiliateVatPercent')"));
+});
