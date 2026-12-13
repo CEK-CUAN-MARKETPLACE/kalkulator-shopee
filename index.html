@@ -59,6 +59,8 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
 .extra-check label{font-size:12px;color:#d9e5ef;line-height:1.4}
 
 .platform-info .extra-check{margin:0}.platform-info .fields{margin-top:10px}.platform-info .hint{margin-bottom:0}
+
+[hidden]{display:none!important}
 </style>
 </head>
 <body><main>
@@ -101,7 +103,7 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
 </div></section>
 <section class="card" id="feeCard">
 <div class="section-tag">03 — Biaya marketplace</div>
-<h2>Biaya marketplace</h2>
+<h2 id="feeCardHeading">Biaya marketplace</h2>
 <div class="fields" id="genericFeeFields">
  <div class="field"><label for="admin">Biaya administrasi / komisi (%)</label><input id="admin" type="number" min="0" max="99.99" step="0.1" value="0"></div>
  <div class="field"><label for="shipping">Biaya layanan / gratis ongkir (%)</label><input id="shipping" type="number" min="0" max="99.99" step="0.1" value="0"></div>
@@ -354,6 +356,7 @@ function syncMarketplaceFeeUI(platform,status){
  const isShopee=platform==='Shopee';
  $('genericFeeFields').hidden=isShopee;
  $('shopeeFeeFields').hidden=!isShopee;
+ $('feeCardHeading').textContent=isShopee?'Biaya Shopee':'Biaya marketplace';
  $('orderFeeField').querySelector('label').textContent=isShopee
   ?'Biaya proses per transaksi selesai (Rp)'
   :'Biaya proses / biaya tetap pesanan (Rp)';
@@ -934,13 +937,20 @@ function setupProfiles(){
    'Blibli':'Blibli: masukkan komisi/biaya merchant dari Merchant Center atau perjanjian. Official Store adalah tipe toko; FBL, Click & Collect, dan Blibli Instore adalah layanan operasional yang terpisah.',
    'Custom':'Marketplace custom: masukkan tiap komponen sesuai rincian transaksi dan ketentuan akun.'
   };
+  const isShopee=platform==='Shopee';
   const ids=['admin','shipping','promo','other','orderFee'];
   const values=labels[platform]||labels.Custom;
-  ids.forEach((id,index)=>{
-   const label=document.querySelector('label[for="'+id+'"]');
-   if(label)label.textContent=values[index];
-  });
-  $('feeModelNote').textContent=(note[platform]||note.Custom)+' Catatan: kalkulator saat ini menyederhanakan semua persentase ke satu basis hitung. Jangan gabungkan komponen dengan dasar berbeda, batas maksimum, atau pengecualian sebelum cocokkan dengan rincian settlement. PPh 22 marketplace adalah pemungutan pajak terpisah, bukan komisi platform.';
+  // Generic fee labels are only used by non-Shopee marketplaces.
+  if(!isShopee){
+   ids.forEach((id,index)=>{
+    const label=document.querySelector('label[for="'+id+'"]');
+    if(label)label.textContent=values[index];
+   });
+  }
+  const caveat=isShopee
+   ?' Mesin Shopee memisahkan biaya berdasarkan aturan yang tersedia. Tarif subkategori, basis AMS, biaya program berbasis pesanan, dan rincian pengembalian tetap harus dicocokkan dengan Seller Centre/settlement.'
+   :' Kalkulator marketplace ini masih memakai simulasi persentase umum. Jangan gabungkan komponen dengan dasar berbeda, batas maksimum, atau pengecualian sebelum dicocokkan dengan rincian settlement.';
+  $('feeModelNote').textContent=(note[platform]||note.Custom)+caveat+' PPh 22 marketplace adalah pemungutan pajak terpisah, bukan komisi platform.';
  }
  function showAge(profile){
   if(!profile.checkedDate){state('Profil aktif: '+profile.name+'. Tanggal pemeriksaan tarif belum dicatat; cocokkan angka dengan sumber resmi.');return;}
