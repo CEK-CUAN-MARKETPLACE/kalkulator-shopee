@@ -203,7 +203,9 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
    <div class="field full">
     <div class="extra-check"><input id="shopeeAffiliateEligible" type="checkbox"><label for="shopeeAffiliateEligible">Pesanan ini berasal dari Affiliate / AMS</label></div>
    </div>
-   <div class="field full"><label for="shopeeAffiliatePercent">Komisi affiliate / AMS untuk pesanan ini (%)</label><input id="shopeeAffiliatePercent" type="number" min="0" max="99.99" step="0.1" value="0"><p class="hint">Diaktifkan hanya untuk pesanan yang teratribusi affiliate. Isi tarif sesuai pengaturan komisi produk/toko.</p></div>
+   <div class="field full"><label for="shopeeAffiliatePercent">Komisi affiliate / AMS untuk pesanan ini (%)</label><input id="shopeeAffiliatePercent" type="number" min="0" max="99.99" step="0.1" value="0"><p class="hint">Komisi dikalikan dengan Nilai Pembelian Selesai Bersih sesuai syarat AMS, bukan otomatis hanya harga produk.</p></div>
+   <div class="field full"><label for="shopeeAffiliateAdditionalDeduction">Pengurang tambahan dasar Affiliate/AMS per pesanan (Rp)</label><input id="shopeeAffiliateAdditionalDeduction" type="number" min="0" step="1" value="0"><p class="hint">Masukkan pengurang yang belum tercermin pada diskon penjual di bagian Produk, seperti voucher lain, ongkir, Koin Shopee, atau potongan lain sesuai rincian pesanan.</p></div>
+   <div class="field full"><label for="shopeeAffiliateVatPercent">PPN atas komisi Affiliate/AMS (%)</label><input id="shopeeAffiliateVatPercent" type="number" min="0" max="99.99" step="0.1" value="11"><p class="hint">Ketentuan AMS menyebut biaya komisi belum termasuk PPN. Nilai awal 11% hanya referensi; sesuaikan dengan invoice/bukti pungut.</p></div>
    <div class="field full">
     <div class="extra-check"><input id="shopeeShippingSavingsJoined" type="checkbox"><label for="shopeeShippingSavingsJoined">Pesanan ini memenuhi Program Hemat Biaya Kirim</label></div>
    </div>
@@ -248,7 +250,9 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
 <tr id="shopeeLiveXtraRow" hidden><td>Biaya Shopee Live XTRA</td><td id="vShopeeLiveXtra">Rp0</td></tr>
 <tr id="shopeeVideoXtraRow" hidden><td>Biaya Shopee Video XTRA</td><td id="vShopeeVideoXtra">Rp0</td></tr>
 <tr id="shopeeSpaylaterRow" hidden><td>Biaya SPayLater XTRA</td><td id="vShopeeSpaylater">Rp0</td></tr>
+<tr id="shopeeAffiliateBaseRow" hidden><td>Dasar nilai bersih Affiliate / AMS</td><td id="vShopeeAffiliateBase">Rp0</td></tr>
 <tr id="shopeeAffiliateRow" hidden><td>Komisi Affiliate / AMS</td><td id="vShopeeAffiliate">Rp0</td></tr>
+<tr id="shopeeAffiliateVatRow" hidden><td>PPN komisi Affiliate / AMS</td><td id="vShopeeAffiliateVat">Rp0</td></tr>
 <tr id="shopeeShippingSavingsRow" hidden><td>Program Hemat Biaya Kirim</td><td id="vShopeeShippingSavings">Rp0</td></tr>
 <tr id="shopeeManualRow" hidden><td>Biaya program lainnya</td><td id="vShopeeManual">Rp0</td></tr>
 <tr><td>Biaya proses / biaya tetap pesanan</td><td id="vOrderFee">Rp0</td></tr>
@@ -370,7 +374,7 @@ function renderInvalid(message){
   });
  ['genericRateRow','genericPercentFeeRow','shopeeAdminRow','shopeeMallRow','shopeeXtraRow',
   'shopeePreorderRow','shopeePromoXtraRow','shopeePromoXtraPlusRow','shopeeLiveXtraRow',
-  'shopeeVideoXtraRow','shopeeSpaylaterRow','shopeeAffiliateRow','shopeeShippingSavingsRow','shopeeManualRow'].forEach(id=>{if($(id))$(id).hidden=true;});
+  'shopeeVideoXtraRow','shopeeSpaylaterRow','shopeeAffiliateBaseRow','shopeeAffiliateRow','shopeeAffiliateVatRow','shopeeShippingSavingsRow','shopeeManualRow'].forEach(id=>{if($(id))$(id).hidden=true;});
  $('status').textContent=message;
  $('profitPercent').style.color='var(--red)';
  copyPriceButton.disabled=true;
@@ -421,6 +425,8 @@ function calculate(){
     spaylaterPercent:value('shopeeSpaylaterPercent'),
     affiliateEligible:$('shopeeAffiliateEligible').checked,
     affiliatePercent:value('shopeeAffiliatePercent'),
+    affiliateAdditionalDeductionPerOrder:value('shopeeAffiliateAdditionalDeduction'),
+    affiliateVatPercent:value('shopeeAffiliateVatPercent'),
     shippingSavingsJoined:$('shopeeShippingSavingsJoined').checked,
     shippingSavingsFeePerOrder:value('shopeeShippingSavingsFee'),
     manualFeePerUnit:value('shopeeManualFeePerUnit'),
@@ -439,7 +445,9 @@ function calculate(){
    $('shopeeLiveXtraRow').hidden=result.liveXtraFee<=0;
    $('shopeeVideoXtraRow').hidden=result.videoXtraFee<=0;
    $('shopeeSpaylaterRow').hidden=result.spaylaterFee<=0;
+   $('shopeeAffiliateBaseRow').hidden=!result.affiliateEligible;
    $('shopeeAffiliateRow').hidden=result.affiliateFee<=0;
+   $('shopeeAffiliateVatRow').hidden=result.affiliateVatFee<=0;
    $('shopeeShippingSavingsRow').hidden=result.shippingSavingsFee<=0;
    $('shopeeManualRow').hidden=result.manualProgramFee<=0;
    $('sellingPrice').textContent=money(result.sellingPrice);
@@ -453,7 +461,9 @@ function calculate(){
    $('vShopeeLiveXtra').textContent=money(result.liveXtraFee);
    $('vShopeeVideoXtra').textContent=money(result.videoXtraFee);
    $('vShopeeSpaylater').textContent=money(result.spaylaterFee);
+   $('vShopeeAffiliateBase').textContent=money(result.affiliateBaseValue);
    $('vShopeeAffiliate').textContent=money(result.affiliateFee);
+   $('vShopeeAffiliateVat').textContent=money(result.affiliateVatFee);
    $('vShopeeShippingSavings').textContent=money(result.shippingSavingsFee);
    $('vShopeeManual').textContent=money(result.manualProgramFee);
    $('vOrderFee').textContent=money(result.orderProcessingFee);
@@ -521,6 +531,7 @@ ids.forEach(id=>$(id).addEventListener('input',calculate));
  'shopeeXtraRateOverride','shopeeLiveXtraEligible','shopeeLiveXtraPercent','shopeeLiveXtraCap',
  'shopeeVideoXtraEligible','shopeeVideoXtraPercent','shopeeVideoXtraCap',
  'shopeeSpaylaterEligible','shopeeSpaylaterPercent','shopeeAffiliateEligible','shopeeAffiliatePercent',
+ 'shopeeAffiliateAdditionalDeduction','shopeeAffiliateVatPercent',
  'shopeeShippingSavingsJoined','shopeeShippingSavingsFee'].forEach(id=>{
  const input=$(id);
  if(input)input.addEventListener('input',()=>{
@@ -579,7 +590,9 @@ copySummaryButton.addEventListener('click',()=>{
    'Shopee Live XTRA: '+money(c.liveXtraFee),
    'Shopee Video XTRA: '+money(c.videoXtraFee),
    'SPayLater XTRA: '+money(c.spaylaterFee),
-   'Affiliate / AMS: '+money(c.affiliateFee),
+   'Dasar nilai bersih Affiliate / AMS: '+money(c.affiliateBaseValue),
+   'Komisi Affiliate / AMS: '+money(c.affiliateFee),
+   'PPN Affiliate / AMS: '+money(c.affiliateVatFee),
    'Hemat Biaya Kirim: '+money(c.shippingSavingsFee),
    'Biaya program lain: '+money(c.manualProgramFee),
    'Biaya proses pesanan: '+money(c.orderProcessingFee),
@@ -989,6 +1002,7 @@ function setupProfiles(){
   assign('shopeeVideoXtraCap',fees.videoXtraCap??20000);
   assign('shopeeSpaylaterPercent',fees.spaylaterPercent??0);
   assign('shopeeAffiliatePercent',fees.affiliatePercent??details.affiliateRate??0);
+  assign('shopeeAffiliateVatPercent',fees.affiliateVatPercent??11);
   assign('shopeeShippingSavingsFee',fees.shippingSavingsFee??'');
   feeIds.forEach(id=>$(id).dispatchEvent(new Event('input',{bubbles:true})));
   updateShopeeXtraRateInfo();
@@ -1079,6 +1093,7 @@ function setupProfiles(){
     videoXtraCap:Number($('shopeeVideoXtraCap').value)||20000,
     spaylaterPercent:Number($('shopeeSpaylaterPercent').value)||0,
     affiliatePercent:Number($('shopeeAffiliatePercent').value)||0,
+    affiliateVatPercent:$('shopeeAffiliateVatPercent').value===''?11:Number($('shopeeAffiliateVatPercent').value),
     shippingSavingsFee:$('shopeeShippingSavingsFee').value===''?null:Number($('shopeeShippingSavingsFee').value)
    }:undefined
   };
