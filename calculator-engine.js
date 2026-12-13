@@ -379,11 +379,21 @@
       ? baseTotal * preorderRate / 100
       : 0;
 
+    // Promo XTRA and Promo XTRA+ are optional programs with per-quantity caps.
+    const promoXtraFeePerUnit = input.promoXtraJoined
+      ? Math.min(basePerUnit * 4.5 / 100, 60000)
+      : 0;
+    const promoXtraFee = promoXtraFeePerUnit * quantity;
+    const promoXtraPlusFeePerUnit = input.promoXtraPlusJoined
+      ? Math.min(basePerUnit * 6.5 / 100, 80000)
+      : 0;
+    const promoXtraPlusFee = promoXtraPlusFeePerUnit * quantity;
+
     const orderProcessingFee = exemptions.orderProcessingExempt ? 0 : orderFeeValue;
     const manualProgramFee = manualPerUnit * quantity + manualPerOrder;
     const salesValue = baseTotal;
     const totalFee = adminFee + mallPaymentFee + xtraFee + preorderFee +
-      orderProcessingFee + manualProgramFee;
+      promoXtraFee + promoXtraPlusFee + orderProcessingFee + manualProgramFee;
     const netProceeds = salesValue - totalFee;
     const totalCost = hpp * quantity;
     const netProfit = netProceeds - totalCost;
@@ -409,6 +419,12 @@
       preorderEligible: Boolean(input.preorderEligible),
       preorderPercent: input.preorderEligible ? preorderRate : 0,
       preorderFee,
+      promoXtraJoined: Boolean(input.promoXtraJoined),
+      promoXtraFeePerUnit,
+      promoXtraFee,
+      promoXtraPlusJoined: Boolean(input.promoXtraPlusJoined),
+      promoXtraPlusFeePerUnit,
+      promoXtraPlusFee,
       orderProcessingFee,
       orderProcessingExempt: exemptions.orderProcessingExempt,
       manualProgramFee,
