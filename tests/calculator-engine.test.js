@@ -107,7 +107,7 @@ test("simulasi multi-produk menolak diskon di atas harga jual dan tarif 100%", (
 
 test("skrip inline halaman web memiliki sintaks JavaScript valid", () => {
   const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
+  const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
     .map(match => match[1])
     .filter(script => script.trim().length > 0);
   assert.ok(scripts.length > 0, "Halaman harus memiliki skrip inline");
