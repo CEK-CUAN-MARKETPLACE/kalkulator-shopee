@@ -82,6 +82,7 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
   <div class="profile-field full"><label for="profileSource">Catatan sumber tarif</label><input id="profileSource" type="text" placeholder="Contoh: Seller Centre / invoice / pengumuman resmi"></div>
  </div>
  <div class="platform-info" id="profilePlatformInfo" role="note">Pilih marketplace untuk melihat tipe penjual dan komponen biaya yang sesuai.</div>
+ <div class="platform-info" id="profileTaxInfo" role="note">Catatan pajak terpisah: PPh Pasal 22 marketplace mulai dipungut 1 Oktober 2026 sebesar 0,5% omzet (di luar PPN/PPnBM). Pengecualian tersedia bagi wajib pajak orang pribadi dengan omzet sampai Rp500 juta setahun yang telah menyampaikan surat pernyataan sesuai ketentuan. Jangan masukkan PPh 22 sebagai komisi/biaya admin.</div>
  <div class="profile-grid" id="profileExtraFields"></div>
  <div class="profile-actions">
   <button class="btn" id="saveProfile" type="button">Simpan profil</button>
@@ -515,15 +516,29 @@ function setupProfiles(){
   updateFeeModelNote(platform,statusSelect.value);
  }
  function updateFeeModelNote(platform,status){
-  const notes={
-   'Shopee':'Shopee: biaya administrasi kategori, biaya proses per transaksi, Pre-order, dan program opsional. Star/Star+ serta Non-Star bukan tarif tunggal; kategori dan pengecualian seller baru wajib diperiksa.',
-   'TikTok Shop':'TikTok Shop: Komisi Platform + Komisi Dinamis + pemrosesan order + logistik; Growth Xtra, Pre-order, dan Mall Service Fee jika berlaku. Tarif akan berubah 22 Desember 2026.',
-   'Tokopedia':'Tokopedia terintegrasi: struktur biaya inti sama dengan TikTok Shop. Logistik dapat mengikuti kanal dan rincian order. Pastikan akun sudah terintegrasi.',
-   'Lazada':'Lazada: komisi + biaya transaksi + pemrosesan/layanan program jika berlaku. Free Shipping Max adalah program terpisah; cek biaya lokal dari Seller Center.',
-   'Blibli':'Blibli: biaya mengikuti tipe merchant, kategori, dan perjanjian layanan. FBL bukan otomatis biaya komisi; masukkan biaya dari merchant center.',
-   'Custom':'Marketplace custom: semua komponen biaya dimasukkan manual dari sumber akun.'
+  const labels={
+   'Shopee':['Biaya administrasi kategori (%)','Gratis Ongkir XTRA (%)','Program promo tambahan (%)','Pre-order / affiliate / biaya lain (%)','Biaya proses pesanan per transaksi (Rp)'],
+   'TikTok Shop':['Komisi Platform (%)','Komisi Dinamis (%)','Growth Xtra / Pre-order / program (%)','Biaya persentase tambahan (%)','Biaya pemrosesan per pesanan terkirim (Rp)'],
+   'Tokopedia':['Komisi Platform (%)','Komisi Dinamis (%)','Growth Xtra / Pre-order / program (%)','Biaya persentase tambahan (%)','Biaya pemrosesan per pesanan terkirim (Rp)'],
+   'Lazada':['Komisi kategori (%)','Free Shipping Max (%)','Voucher campaign / program (%)','Biaya layanan tambahan (%)','Biaya proses per pesanan (Rp)'],
+   'Blibli':['Komisi / biaya layanan merchant (%)','Biaya layanan pengiriman / program (%)','Promo atau layanan tambahan (%)','Biaya lain sesuai perjanjian (%)','Biaya tetap per pesanan (Rp)'],
+   'Custom':['Biaya persentase A (%)','Biaya persentase B (%)','Biaya persentase C (%)','Biaya persentase D (%)','Biaya tetap per pesanan (Rp)']
   };
-  $('feeModelNote').textContent=notes[platform]||notes.Custom;
+  const note={
+   'Shopee':'Shopee: masukkan tarif administrasi sesuai status dan subkategori. Gratis Ongkir XTRA hanya bila ikut program. Pre-order dan komisi affiliate/AMS adalah komponen terpisah. Biaya proses Rp1.250 berlaku per transaksi selesai, dengan pengecualian tertentu bagi seller yang memenuhi syarat.',
+   'TikTok Shop':'TikTok Shop: Komisi Platform + Komisi Dinamis (3–8%, maksimum Rp60.000/item berdasarkan ketentuan periode berjalan) + biaya pemrosesan Rp1.250/pesanan terkirim + biaya logistik yang bergantung kanal/rute/berat. Mall memiliki Mall Service Fee 1,8% maksimum Rp50.000/produk. Growth Xtra dan Pre-order adalah komponen terpisah. Komisi Platform, Komisi Dinamis, dan pengurangan komisi diumumkan berubah mulai 22 Desember 2026.',
+   'Tokopedia':'Tokopedia: untuk akun yang sudah terintegrasi, struktur biaya inti sama dengan TikTok Shop. Mall Service Fee 1,8% maksimum Rp50.000/produk; biaya logistik bergantung rincian order. Jika belum terintegrasi atau masih memakai skema lama, pilih status Custom dan gunakan tarif Seller Center akunmu. Perubahan komisi dijadwalkan 22 Desember 2026.',
+   'Lazada':'Lazada: masukkan komisi kategori dan biaya transaksi sesuai tipe seller lokal. Free Shipping Max hanya bila ikut program. Biaya FBL/layanan lain jangan dicampur dengan komisi. Tabel LazMall yang terbuka untuk publik yang kami temukan berlabel CN, sehingga tidak dipakai sebagai tarif Lazada lokal Indonesia.',
+   'Blibli':'Blibli: masukkan komisi/biaya merchant dari Merchant Center atau perjanjian. Official Store adalah tipe toko; FBL, Click & Collect, dan Blibli Instore adalah layanan operasional yang terpisah.',
+   'Custom':'Marketplace custom: masukkan tiap komponen sesuai rincian transaksi dan ketentuan akun.'
+  };
+  const ids=['admin','shipping','promo','other','orderFee'];
+  const values=labels[platform]||labels.Custom;
+  ids.forEach((id,index)=>{
+   const label=document.querySelector('label[for="'+id+'"]');
+   if(label)label.textContent=values[index];
+  });
+  $('feeModelNote').textContent=(note[platform]||note.Custom)+' Catatan: kalkulator saat ini menyederhanakan semua persentase ke satu basis hitung. Jangan gabungkan komponen dengan dasar berbeda, batas maksimum, atau pengecualian sebelum cocokkan dengan rincian settlement. PPh 22 marketplace adalah pemungutan pajak terpisah, bukan komisi platform.';
  }
  function showAge(profile){
   if(!profile.checkedDate){state('Profil aktif: '+profile.name+'. Tanggal pemeriksaan tarif belum dicatat; cocokkan angka dengan sumber resmi.');return;}
