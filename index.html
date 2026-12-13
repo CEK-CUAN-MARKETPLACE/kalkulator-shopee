@@ -44,32 +44,107 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
 <div class="notice"><b style="color:#e8f2fb">Catatan simulasi.</b> Perhitungan mengikuti angka yang dimasukkan pengguna. Biaya proses di sini diperlakukan sebagai biaya untuk satu unit/satu pesanan pada simulasi. Untuk pesanan multi-produk, alokasi biaya per transaksi perlu dihitung terpisah agar tidak dibebankan penuh berulang kali ke setiap produk. Tarif marketplace dapat berbeda menurut kategori, status toko, program, dan tanggal berlaku. Selalu cocokkan hasil dengan rincian transaksi aktual.</div>
 <div class="footer"><strong style="color:#e8f2fb">CEK CUAN MARKETPLACE</strong><br>Kalkulator Potongan &amp; Profit Marketplace<br><span>Perhitungan dilakukan di perangkat ini.</span></div>
 </main>
+<script src="./calculator-engine.js"></script>
 <script>
-(()=>{'use strict';
-const $=id=>document.getElementById(id),ids=['capital','discount','target','rounding','admin','shipping','promo','other','orderFee'];
-const num=id=>{const n=Number($(id).value);return Number.isFinite(n)?Math.max(0,n):0};
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const ids=['capital','discount','target','rounding','admin','shipping','promo','other','orderFee'];
 const money=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
 const pct=n=>n.toLocaleString('id-ID',{maximumFractionDigits:2})+'%';
-let current={selling:0,hpp:0,discount:0,target:0,rates:0,fee:0,base:0,percentFee:0,net:0,profit:0,targetProfit:0};
+let current=null;
+const copyPriceButton=$('copyPrice'),copySummaryButton=$('copySummary');
+
+function renderInvalid(message){
+ current=null;
+ $('sellingPrice').textContent='Periksa input';
+ $('vBase').textContent='—';
+ $('vRate').textContent='—';
+ $('vPercentFee').textContent='—';
+ $('vOrderFee').textContent='—';
+ $('vNet').textContent='—';
+ $('vProfit').textContent='—';
+ $('vTarget').textContent='—';
+ $('profitPercent').textContent='—';
+ $('profitPercent').style.color='var(--red)';
+ $('status').textContent=message;
+ copyPriceButton.disabled=true;
+ copySummaryButton.disabled=true;
+}
 function calculate(){
- const hpp=num('capital'),discount=num('discount'),target=num('target')/100;
- const rates=['admin','shipping','promo','other'].reduce((s,id)=>s+num(id),0)/100;
- const fee=num('orderFee'),step=num('rounding')||1000;
- if(rates>=1){$('sellingPrice').textContent='Tarif tidak valid';$('status').textContent='Total persentase biaya harus kurang dari 100%.';return}
- const raw=(hpp*(1+target)+fee)/(1-rates)+discount;
- const selling=hpp>0?Math.ceil((raw-1e-9)/step)*step:0,base=Math.max(0,selling-discount);
- const percentFee=base*rates,net=base-percentFee-fee,profit=net-hpp,targetProfit=hpp*target;
- $('sellingPrice').textContent=money(selling);$('vBase').textContent=money(base);$('vRate').textContent=pct(rates*100);
- $('vPercentFee').textContent=money(percentFee);$('vOrderFee').textContent=money(fee);$('vNet').textContent=money(net);$('vProfit').textContent=money(profit);
- $('vTarget').textContent=money(targetProfit);$('profitPercent').textContent=hpp?pct(profit/hpp*100):'0%';
- $('profitPercent').style.color=profit+0.001>=targetProfit?'var(--green)':'var(--red)';
- $('status').textContent=hpp?(discount>=hpp&&discount>0?'Diskon sama dengan atau melebihi HPP. Pastikan input diskon benar.':profit+0.001>=targetProfit?'Target profit tercapai berdasarkan tarif yang dimasukkan.':'Target profit belum tercapai. Periksa input.'):'Masukkan modal produk untuk menghitung.';
- current={hpp,discount,target,rates,fee,selling,base,percentFee,net,profit,targetProfit};
+ const value=id=>$(id).value.trim()===''?0:Number($(id).value);
+ try{
+  const result=window.CekCuanCalculator.calculateSingleProduct({
+   hpp:value('capital'),
+   discount:value('discount'),
+   targetPercent:value('target'),
+   adminPercent:value('admin'),
+   shippingPercent:value('shipping'),
+   promoPercent:value('promo'),
+   otherPercent:value('other'),
+   orderFee:value('orderFee'),
+   roundingStep:value('rounding')
+  });
+  current=result;
+  $('sellingPrice').textContent=money(result.sellingPrice);
+  $('vBase').textContent=money(result.discountedPrice);
+  $('vRate').textContent=pct(result.totalRatePercent);
+  $('vPercentFee').textContent=money(result.percentageFee);
+  $('vOrderFee').textContent=money(result.orderFee);
+  $('vNet').textContent=money(result.netProceeds);
+  $('vProfit').textContent=money(result.netProfit);
+  $('vTarget').textContent=money(result.targetProfit);
+  $('profitPercent').textContent=pct(result.profitPercent);
+  $('profitPercent').style.color=result.targetAchieved?'var(--green)':'var(--red)';
+  const discountWarning=result.discount>result.hpp
+   ?' Diskon penjual lebih besar dari HPP; pastikan nilai diskon sudah benar.'
+   :'';
+  $('status').textContent=(result.targetAchieved
+   ?'Target profit tercapai berdasarkan tarif yang dimasukkan.'
+   :'Target profit belum tercapai. Periksa input.'
+  )+discountWarning;
+  copyPriceButton.disabled=false;
+  copySummaryButton.disabled=false;
+ }catch(error){
+  renderInvalid(error instanceof Error?error.message:'Input tidak valid.');
+ }
 }
 ids.forEach(id=>$(id).addEventListener('input',calculate));
-async function copy(text,button,label){try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(text);else{const el=document.createElement('textarea');el.value=text;document.body.appendChild(el);el.select();document.execCommand('copy');el.remove()}button.textContent='Tersalin!'}catch(e){button.textContent='Gagal menyalin'}setTimeout(()=>button.textContent=label,1400)}
-$('copyPrice').addEventListener('click',()=>copy(String(current.selling||0),$('copyPrice'),'Salin harga'));
-$('copySummary').addEventListener('click',()=>{const c=current;const t='CEK CUAN MARKETPLACE\nModal: '+money(c.hpp)+'\nDiskon penjual: '+money(c.discount)+'\nTarget profit: '+pct(c.target*100)+'\nHarga jual: '+money(c.selling)+'\nHarga setelah diskon: '+money(c.base)+'\nTotal biaya persentase: '+pct(c.rates*100)+'\nPotongan persentase: '+money(c.percentFee)+'\nBiaya proses: '+money(c.fee)+'\nUang bersih: '+money(c.net)+'\nProfit bersih: '+money(c.profit);copy(t,$('copySummary'),'Salin rincian')});
+async function copy(text,button,label){
+ try{
+  if(navigator.clipboard&&window.isSecureContext){
+   await navigator.clipboard.writeText(text);
+  }else{
+   const el=document.createElement('textarea');
+   el.value=text;document.body.appendChild(el);el.select();
+   const copied=document.execCommand('copy');el.remove();
+   if(!copied)throw new Error('Copy command failed');
+  }
+  button.textContent='Tersalin!';
+ }catch(error){button.textContent='Gagal menyalin';}
+ setTimeout(()=>button.textContent=label,1400);
+}
+copyPriceButton.addEventListener('click',()=>{
+ if(current)copy(money(current.sellingPrice),copyPriceButton,'Salin harga');
+});
+copySummaryButton.addEventListener('click',()=>{
+ if(!current)return;
+ const c=current;
+ const lines=[
+  'CEK CUAN MARKETPLACE',
+  'Modal: '+money(c.hpp),
+  'Diskon penjual: '+money(c.discount),
+  'Target profit: '+pct(c.targetPercent),
+  'Harga jual: '+money(c.sellingPrice),
+  'Harga setelah diskon: '+money(c.discountedPrice),
+  'Total biaya persentase: '+pct(c.totalRatePercent),
+  'Potongan persentase: '+money(c.percentageFee),
+  'Biaya proses pesanan: '+money(c.orderFee),
+  'Uang bersih: '+money(c.netProceeds),
+  'Profit bersih: '+money(c.netProfit)
+ ];
+ copy(lines.join('\n'),copySummaryButton,'Salin rincian');
+});
 calculate();
 })();
 </script></body></html>
