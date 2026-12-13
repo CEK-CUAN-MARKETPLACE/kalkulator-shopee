@@ -31,10 +31,10 @@ test("diskon penjual ditambahkan ke harga tampil dan mengurangi dasar potongan",
 test("HPP nol atau kosong ditolak agar tidak menghasilkan profit palsu", () => {
   assert.throws(() => calculateSingleProduct({
     hpp: 0, orderFee: 1250, roundingStep: 1000
-  }), /HPP harus lebih dari Rp0/);
+  }), /HPP per unit harus lebih dari Rp0/);
   assert.throws(() => calculateSingleProduct({
     hpp: "", orderFee: 1250, roundingStep: 1000
-  }), /HPP harus lebih dari Rp0/);
+  }), /HPP per unit harus lebih dari Rp0/);
 });
 
 test("total biaya persentase 100% atau lebih ditolak", () => {
