@@ -117,3 +117,44 @@ Publikasi sekunder yang merangkum pemberitahuan Seller Education menyebut:
 - Hemat Biaya Kirim tidak memiliki default Rp520; input wajib diisi jika program ditandai berlaku.
 
 **Batasan:** basis hitung sejumlah komponen masih menggunakan nilai produk setelah diskon sebagai estimasi. Jika settlement Shopee pada komponen tertentu menggunakan basis, refund, atau penyesuaian lain yang berbeda, settlement tetap menjadi rujukan akhir.
+
+
+## Rincian resmi Promo XTRA dan Promo XTRA+
+
+### Promo XTRA
+Syarat resmi Shopee yang diperiksa menyebut:
+- Tarif layanan 4,5% pada nilai original produk dikurangi diskon/voucher yang ditanggung penjual.
+- Maksimum Rp60.000 per kuantitas produk.
+- Tarif tersebut belum termasuk biaya administrasi toko.
+- Program untuk penjual terundang; keikutsertaan mulai berlaku setelah konfirmasi Shopee.
+- Biaya dikenakan pada transaksi berhasil ketika pembeli menerima produk dan penjual menerima pembayaran, tanpa pengembalian dana/barang.
+
+Sumber resmi: https://help.shopee.co.id/portal/4/article/71223-Syarat-dan-Ketentuan-Program-Cashback-Xtra
+
+### Promo XTRA+
+Syarat resmi Shopee yang terakhir diubah 10 Oktober 2026 menyebut:
+- Tarif layanan 6,5% pada harga original produk setelah diskon/voucher penjual.
+- Maksimum Rp80.000 per kuantitas produk.
+- Berlaku untuk Non-Star, Star/Star+, dan Mall; biaya administrasi dan Mall Payment Fee tetap terpisah.
+- Program hanya untuk penjual terundang yang memenuhi kriteria dan telah menerima konfirmasi Shopee.
+- Biaya layanan dibebankan ketika voucher program telah tersedia di toko dan pada setiap transaksi berhasil, meskipun pembeli tidak menggunakan voucher.
+
+Sumber resmi: https://help.shopee.co.id/portal/4/article/196507-Syarat-dan-Ketentuan-Program-Promo-XTRA
+
+### Affiliate Marketing Solution (AMS) — dasar komisi
+Ketentuan resmi AMS untuk penjual menyebut:
+- Biaya komisi dibayarkan untuk Pembelian Selesai yang berasal dari tautan affiliate.
+- Tarif komisi ditentukan penjual melalui pengaturan di platform.
+- Nilai Pembelian Selesai Bersih adalah total nilai pembelian selesai dikurangi potongan harga, biaya kirim, biaya voucher, dan potongan lain seperti Koin Shopee.
+- Biaya komisi = tarif komisi × Nilai Pembelian Selesai Bersih.
+- Biaya komisi yang dibayar penjual belum termasuk PPN; penjual membayar komisi beserta PPN kepada Shopee, lalu Shopee meneruskan komisi ke affiliate.
+
+Sumber resmi: https://help.shopee.co.id/portal/4/article/73983
+
+### Pengaturan Affiliate/AMS dalam aplikasi
+- Pengguna mengisi tarif komisi per pesanan yang teratribusi.
+- Pengguna mengisi pengurang tambahan untuk diskon/voucher/ongkir/koin yang belum tercermin pada diskon penjual di data produk.
+- Mesin menampilkan nilai pembelian bersih, komisi, dan PPN secara terpisah.
+- PPN default pada form adalah 11% sebagai nilai efektif referensi; pengguna dapat mengubahnya sesuai invoice/bukti pungut yang diterima. DJP menyatakan tarif PPN 12% dengan DPP nilai lain 11/12 untuk skema PMSE; cek bukti pungut akun untuk perlakuan yang dikenakan pada komisi AMS.
+
+Sumber PPN DJP: https://pajak.go.id/id/tentang-pajak/digital
