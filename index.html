@@ -119,6 +119,12 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
    <label for="shopeeAdminPercent">Biaya administrasi sesuai subkategori (%)</label>
    <input id="shopeeAdminPercent" type="number" min="0" max="99.99" step="0.01" value="0">
   </div>
+  <div class="field full">
+   <div class="extra-check">
+    <input id="shopeeAdminConfirmed" type="checkbox">
+    <label for="shopeeAdminConfirmed">Saya sudah memeriksa tarif administrasi yang tepat dari Seller Centre untuk subkategori produk ini. Nilai 0% hanya digunakan bila memang tarif akun saya 0% atau memenuhi pengecualian.</label>
+   </div>
+  </div>
   <div class="field full" id="mallPaymentField" hidden>
    <label for="shopeeMallPaymentPercent">Biaya Pembayaran Shopee Mall (%)</label>
    <input id="shopeeMallPaymentPercent" type="number" min="0" max="99.99" step="0.1" value="1.8">
@@ -134,13 +140,14 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
    <div class="field">
     <label for="shopeeXtraClass">Kelas kategori XTRA (cek Seller Centre)</label>
     <select id="shopeeXtraClass">
+     <option value="">Pilih kelas A–H</option>
      <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
      <option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
     </select>
    </div>
    <div class="field">
     <label for="shopeeProductSize">Ukuran produk untuk tarif XTRA</label>
-    <select id="shopeeProductSize"><option value="regular">Ukuran biasa</option><option value="special">Ukuran khusus</option></select>
+    <select id="shopeeProductSize"><option value="">Pilih ukuran produk</option><option value="regular">Ukuran biasa</option><option value="special">Ukuran khusus</option></select>
    </div>
    <div class="field full">
     <label for="shopeeXtraRateOverride">Tarif XTRA khusus akun (opsional, %)</label>
@@ -186,7 +193,7 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
    <div class="field full">
     <div class="extra-check"><input id="shopeeShippingSavingsJoined" type="checkbox"><label for="shopeeShippingSavingsJoined">Pesanan ini memenuhi Program Hemat Biaya Kirim</label></div>
    </div>
-   <div class="field full"><label for="shopeeShippingSavingsFee">Biaya Hemat Biaya Kirim per pesanan (Rp)</label><input id="shopeeShippingSavingsFee" type="number" min="0" step="1" value="520"><p class="hint">Tarif yang diumumkan mulai 1 Desember 2026 adalah Rp520 per pesanan yang memenuhi syarat; biaya dapat bervariasi antarpenjual. Cocokkan dengan Seller Centre.</p></div>
+   <div class="field full"><label for="shopeeShippingSavingsFee">Biaya Hemat Biaya Kirim per pesanan (Rp)</label><input id="shopeeShippingSavingsFee" type="number" min="0" step="1" value="" placeholder="Isi nominal dari Seller Centre"><p class="hint">Panduan publik menyebut Rp520 per pesanan sejak 1 Desember 2026, tetapi biaya dapat berbeda antarpenjual. Jangan gunakan angka default; isi sesuai rincian akun.</p></div>
   </div>
  </div>
  <div class="platform-info" style="margin-top:12px">
@@ -480,7 +487,7 @@ function calculate(){
  }
 }
 ids.forEach(id=>$(id).addEventListener('input',calculate));
-['shopeeAdminPercent','shopeeMallPaymentPercent','shopeeTransactionDate',
+['shopeeAdminPercent','shopeeAdminConfirmed','shopeeMallPaymentPercent','shopeeTransactionDate',
  'shopeeXtraJoined','shopeeXtraClass','shopeeProductSize','shopeePreorderEligible',
  'shopeePromoProgram','shopeePreorderPercent','shopeeManualFeePerUnit','shopeeManualFeePerOrder',
  'shopeeXtraRateOverride','shopeeLiveXtraEligible','shopeeLiveXtraPercent','shopeeLiveXtraCap',
@@ -862,8 +869,8 @@ function setupProfiles(){
   const details=profile.details||{};
   if($('shopeeXtraJoined'))$('shopeeXtraJoined').checked=Boolean(details.shopeeFreeShippingXtra);
   if($('shopeePromoProgram'))$('shopeePromoProgram').value=details.shopeePromoProgram||'none';
-  if($('shopeeXtraClass'))$('shopeeXtraClass').value=details.shopeeXtraClass||'A';
-  if($('shopeeProductSize'))$('shopeeProductSize').value=details.shopeeProductSize||'regular';
+  if($('shopeeXtraClass'))$('shopeeXtraClass').value=details.shopeeXtraClass??'';
+  if($('shopeeProductSize'))$('shopeeProductSize').value=details.shopeeProductSize??'';
   // Per-order fees are charged only when the store is enrolled and this order qualifies.
   const programAccess=[
    ['shopeeXtraJoined','shopeeFreeShippingXtra'],
@@ -884,6 +891,8 @@ function setupProfiles(){
   const fees=profile.shopeeFees||{};
   const assign=(id,value)=>{if($(id)&&value!==undefined&&value!==null)$(id).value=value;};
   assign('shopeeAdminPercent',fees.adminPercent??0);
+  assign('shopeeAdminConfirmed',fees.adminRateConfirmed??false);
+  if($('shopeeAdminConfirmed'))$('shopeeAdminConfirmed').checked=Boolean(fees.adminRateConfirmed);
   assign('shopeeMallPaymentPercent',fees.mallPaymentPercent??1.8);
   assign('orderFee',fees.orderFee??1250);
   assign('shopeeXtraRateOverride',fees.xtraRateOverride??'');
@@ -896,7 +905,7 @@ function setupProfiles(){
   assign('shopeeVideoXtraCap',fees.videoXtraCap??20000);
   assign('shopeeSpaylaterPercent',fees.spaylaterPercent??0);
   assign('shopeeAffiliatePercent',fees.affiliatePercent??details.affiliateRate??0);
-  assign('shopeeShippingSavingsFee',fees.shippingSavingsFee??520);
+  assign('shopeeShippingSavingsFee',fees.shippingSavingsFee??'');
   feeIds.forEach(id=>$(id).dispatchEvent(new Event('input',{bubbles:true})));
   updateShopeeXtraRateInfo();
   calculate();
@@ -962,6 +971,7 @@ function setupProfiles(){
    fees:Object.fromEntries(feeIds.map(id=>[id,Number($(id).value)||0])),
    shopeeFees:platform==='Shopee'?{
     adminPercent:$('shopeeAdminPercent').value===''?0:Number($('shopeeAdminPercent').value),
+    adminRateConfirmed:$('shopeeAdminConfirmed').checked,
     mallPaymentPercent:$('shopeeMallPaymentPercent').value===''?1.8:Number($('shopeeMallPaymentPercent').value),
     orderFee:$('orderFee').value===''?0:Number($('orderFee').value),
     xtraRateOverride:$('shopeeXtraRateOverride').value.trim(),
@@ -974,7 +984,7 @@ function setupProfiles(){
     videoXtraCap:Number($('shopeeVideoXtraCap').value)||20000,
     spaylaterPercent:Number($('shopeeSpaylaterPercent').value)||0,
     affiliatePercent:Number($('shopeeAffiliatePercent').value)||0,
-    shippingSavingsFee:$('shopeeShippingSavingsFee').value===''?520:Number($('shopeeShippingSavingsFee').value)
+    shippingSavingsFee:$('shopeeShippingSavingsFee').value===''?null:Number($('shopeeShippingSavingsFee').value)
    }:undefined
   };
   if(existing)profiles=profiles.map(item=>item.id===existing.id?profile:item);else profiles.push(profile);
