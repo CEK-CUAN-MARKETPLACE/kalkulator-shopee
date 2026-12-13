@@ -121,6 +121,11 @@ test("referensi aset PWA pada root proyek tersedia", () => {
   }
 });
 
+test("service worker dapat diparse tanpa kesalahan sintaks", () => {
+  const serviceWorker = fs.readFileSync(path.join(__dirname, "../sw.js"), "utf8");
+  new vm.Script(serviceWorker);
+});
+
 test("biaya proses hanya sekali untuk satu pesanan dengan beberapa unit produk sama", () => {
   const result = calculateSingleProduct({
     hpp: 40000, quantity: 2, discount: 0, targetPercent: 50,
