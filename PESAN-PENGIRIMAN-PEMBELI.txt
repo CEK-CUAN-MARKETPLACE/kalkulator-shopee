@@ -4,7 +4,7 @@ Akses Kalkulator:
 https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/
 
 Panduan Pengguna Lengkap:
-https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/panduan.html
+Buka file 05-PANDUAN-PENGGUNA-LENGKAP.html di dalam ZIP yang kamu unduh.
 
 MULAI PAKAI:
 1. Buka aplikasi melalui browser HP atau komputer.
