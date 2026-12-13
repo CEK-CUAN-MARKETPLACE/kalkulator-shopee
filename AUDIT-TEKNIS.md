@@ -157,3 +157,26 @@ Sumber resmi:
 - https://www.netlify.com/pricing/
 - https://docs.netlify.com/manage/security/secure-access-to-sites/project-visibility/
 - https://www.netlify.com/blog/new-netlify-projects-are-now-private-by-default/
+
+
+## Riset marketplace dan profil toko — 14 Desember 2026
+
+Dokumen lengkap: `RISET-PROFIL-DAN-BIAYA-MARKETPLACE.md`.
+
+Form profil kini memakai tipe penjual berbeda per marketplace:
+- Shopee: Non-Star, Star, Star+, Shopee Mall; ada tanggal upload produk pertama, hitungan pesanan, serta pilihan program.
+- TikTok Shop: Marketplace (Non-Mall) atau Mall; ada GMV Max, Growth Xtra, Pre-order, pembebasan 50 pesanan pertama, dan catatan logistik.
+- Tokopedia: Marketplace (Non-Mall) atau Mall; ada status integrasi Seller Center, program, dan catatan logistik.
+- Lazada: Marketplace Seller (Non-LazMall) atau LazMall; dibedakan seller lokal/cross-border, Free Shipping Max, FBL, dan tanggal toko aktif.
+- Blibli: Merchant/Seller atau Official Store; metode fulfillment, Click & Collect, Instore, dan relasi merek dicatat terpisah dari status.
+- Custom: status dan catatan biaya manual.
+
+Label biaya pada bagian kalkulator ikut berubah menurut marketplace. Catatan PPh Pasal 22 dipisah dari komisi/biaya platform.
+
+### Batasan yang harus diperhatikan
+Perubahan ini memperbaiki data profil dan panduan UI; belum berarti mesin hitung sudah menerapkan semua struktur biaya marketplace. Tarif kategori lengkap belum dipasang otomatis. Mesin hitung masih menyederhanakan semua input persentase ke satu basis. Mall Service Fee Tokopedia/TikTok memiliki basis dan batas maksimum berbeda; komisi dinamis, biaya logistik, Gratis Ongkir XTRA/Free Shipping Max, Growth Xtra, dan program lain membutuhkan perhitungan komponen terpisah sebelum hasil boleh disebut profit bersih akurat.
+
+Tarif Komisi Platform, Komisi Dinamis dan pengurangan komisi Tokopedia/TikTok Shop diumumkan berubah mulai 22 Desember 2026. Tarif baru perlu diverifikasi setelah efektif; jangan mengandalkan preset lama untuk periode sesudah tanggal tersebut.
+
+### Pajak
+DJP menyatakan pemungutan PPh Pasal 22 marketplace dimulai 1 Oktober 2026 oleh Shopee, Blibli, Tokopedia, dan Lazada. Tarif 0,5% omzet di luar PPN/PPnBM. Wajib Pajak orang pribadi beromzet <=Rp500 juta setahun tidak dipungut bila surat pernyataan disampaikan sesuai ketentuan. PPh 22 ditampilkan sebagai catatan pajak terpisah, bukan biaya administrasi marketplace.
