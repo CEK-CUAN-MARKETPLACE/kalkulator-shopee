@@ -1,0 +1,8 @@
+{
+  "$schema": "https://schema.cloudflare.com/wrangler.json",
+  "name": "cek-cuan-marketplace",
+  "compatibility_date": "2026-12-14",
+  "assets": {
+    "directory": "./dist"
+  }
+}
