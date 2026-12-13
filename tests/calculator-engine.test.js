@@ -603,3 +603,34 @@ test("form Promo XTRA memuat tarif dan batas editable serta menyimpannya ke prof
   assert.ok(html.includes("promoXtraPlusPercent:$('shopeePromoXtraPlusPercent')"));
   assert.ok(html.includes("function syncShopeePromoSettings()"));
 });
+
+test("Promo XTRA dan XTRA+ memakai tarif dan batas khusus akun bila di-override", () => {
+  const base = {
+    hpp: 10000, quantity: 2, discount: 0, sellerStatus: "Star",
+    transactionDate: "2026-12-14", adminPercent: 0,
+    adminRateConfirmed: true, orderFee: 1250
+  };
+  const xtra = calculateShopeeAtPrice({
+    ...base, promoXtraJoined: true, promoXtraPercent: 7,
+    promoXtraCapPerUnit: 1000
+  }, 20000);
+  const xtraPlus = calculateShopeeAtPrice({
+    ...base, promoXtraPlusJoined: true, promoXtraPlusPercent: 8,
+    promoXtraPlusCapPerUnit: 1500
+  }, 20000);
+  assert.equal(xtra.promoXtraPercent, 7);
+  assert.equal(xtra.promoXtraCapPerUnit, 1000);
+  assert.equal(xtra.promoXtraFee, 2000);
+  assert.equal(xtraPlus.promoXtraPlusPercent, 8);
+  assert.equal(xtraPlus.promoXtraPlusCapPerUnit, 1500);
+  assert.equal(xtraPlus.promoXtraPlusFee, 3000);
+});
+
+test("tarif override Gratis Ongkir XTRA ditandai berbeda dari tarif kelas standar", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  assert.ok(html.includes("Tarif override akun "));
+  assert.ok(html.includes("shopeePromoXtraPercent"));
+  assert.ok(html.includes("shopeePromoXtraPlusPercent"));
+  assert.ok(html.includes("promoXtraCap"));
+  assert.ok(html.includes("promoXtraPlusCap"));
+});
