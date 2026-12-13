@@ -180,3 +180,39 @@ Tarif Komisi Platform, Komisi Dinamis dan pengurangan komisi Tokopedia/TikTok Sh
 
 ### Pajak
 DJP menyatakan pemungutan PPh Pasal 22 marketplace dimulai 1 Oktober 2026 oleh Shopee, Blibli, Tokopedia, dan Lazada. Tarif 0,5% omzet di luar PPN/PPnBM. Wajib Pajak orang pribadi beromzet <=Rp500 juta setahun tidak dipungut bila surat pernyataan disampaikan sesuai ketentuan. PPh 22 ditampilkan sebagai catatan pajak terpisah, bukan biaya administrasi marketplace.
+
+
+## Mesin biaya Shopee — implementasi dan QA tahap pertama
+
+Per 14 Desember 2026, kalkulator Shopee satu produk telah dipisahkan dari mesin biaya marketplace generik. Mesin pencari harga jual memakai pencarian biner untuk mencari harga minimum yang memenuhi target profit setelah komponen yang diaktifkan.
+
+### Komponen Shopee yang sudah dimodelkan
+
+1. **Biaya administrasi** — persentase input berdasarkan status dan subkategori; dihitung pada nilai produk setelah potongan/voucher penjual. Pengguna wajib mencentang konfirmasi bahwa tarif telah diperiksa di Seller Centre. Status `Custom` ditolak agar tidak otomatis dianggap Non-Star.
+2. **Pengecualian Non-Star** — memeriksa tanggal upload produk pertama, jumlah pesanan selesai sebelum pesanan yang dihitung, serta batas enam bulan. Pengecualian biaya proses 50 pesanan pertama dimodelkan terpisah dari pengecualian administrasi.
+3. **Biaya proses pesanan** — default Rp1.250 sekali per transaksi selesai, bukan sekali per SKU atau per kuantitas. Pengecualian 50 pesanan pertama untuk Non-Star yang memenuhi syarat dimodelkan.
+4. **Biaya Pembayaran Shopee Mall** — default 1,8%, maksimum Rp50.000 per kuantitas produk.
+5. **Gratis Ongkir XTRA** — kelas A–H, ukuran biasa/khusus, pergantian tanggal tarif Non-Mall/Mall, batas maksimum per kuantitas; pengguna dapat memasukkan override tarif akun.
+6. **Pre-order** — 3% hanya jika pengguna menandai produk sebagai kategori Pre-order yang memenuhi syarat.
+7. **Promo XTRA atau Promo XTRA+** — pilihan saling eksklusif; nilai awal tarif/batas dapat diedit sesuai Seller Centre.
+8. **Shopee Live XTRA dan Shopee Video XTRA** — dihitung hanya ketika pesanan memenuhi syarat dan pengguna memasukkan tarif/batas per unit dari akun.
+9. **SPayLater XTRA** — dihitung hanya untuk pesanan yang memenuhi syarat; tarif berdasarkan tenor harus dimasukkan.
+10. **Affiliate/AMS** — komisi dihitung hanya bila pesanan teratribusi dan pengguna memasukkan tarif.
+11. **Program Hemat Biaya Kirim** — biaya flat per pesanan, bukan per unit. Default Rp520 hanya nilai referensi yang dapat diedit; syarat resmi menyatakan biaya dapat bervariasi antarpenjual.
+12. **Biaya manual tambahan** — dapat dimasukkan per unit dan per pesanan untuk komponen yang belum mempunyai aturan terstruktur.
+
+Semua komponen biaya yang dihitung ditampilkan sebagai baris terpisah pada ringkasan, salinan hasil, serta dipakai dalam pencarian harga jual target-profit.
+
+### Batas verifikasi tarif yang wajib disampaikan
+
+- Tabel resmi administrasi per subkategori tidak dapat dibaca dari akses publik Seller Education Hub pada saat pemeriksaan. Nilainya tetap harus dimasukkan dan dikonfirmasi oleh pemilik toko.
+- Mapping persentase kelas A–H Gratis Ongkir XTRA yang dipakai sebagai nilai awal belum diverifikasi dari tabel kategori resmi yang dapat dibaca. Override tarif disediakan; periksa kelas dan angka aktual di Seller Centre.
+- Nilai awal Promo XTRA 4,5% / batas Rp60.000, Promo XTRA+ 6,5% / batas Rp80.000, serta batas Live/Video XTRA Rp20.000 berasal dari bahan referensi sekunder/aturan program yang dapat berubah. Nilai tersebut dapat diedit dan tidak boleh dipromosikan sebagai tarif universal.
+- Tarif Live/Video, SPayLater, Affiliate/AMS, dan Hemat Biaya Kirim disyaratkan untuk diisi dari ketentuan akun atau rincian transaksi. Program tidak dikenakan hanya karena toko tergabung; untuk program berbasis atribusi, pengguna harus memilih pesanan yang benar-benar memenuhi syarat.
+- Beberapa komponen persentase saat ini disimulasikan pada basis harga setelah diskon penjual. Untuk komponen yang mempunyai basis, refund, atau aturan khusus berbeda, angka harus dicocokkan dengan settlement. Kalkulator tetap alat estimasi, bukan pengganti rincian penghasilan resmi.
+
+### Status QA
+
+Build statis berhasil dan **48 tes otomatis lulus** pada commit `c3b7d83ee046de20eba20ae07b45fd1c83892b58`. Cakupan termasuk rumus, alokasi biaya per pesanan, pengecualian Non-Star, Mall fee cap, XTRA caps/tanggal, program opsional, konfirmasi admin, status Custom, sintaks halaman dan service worker, serta urutan bagian.
+
+Pengujian otomatis belum menggantikan QA browser/perangkat nyata, khususnya perilaku instalasi PWA/offline dan penggunaan profil tersimpan di Netlify.
