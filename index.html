@@ -309,7 +309,8 @@ function updateShopeeXtraRateInfo(){
    sellerStatus:$('profileStatus').value,
    transactionDate:$('shopeeTransactionDate').value,
    xtraClass:$('shopeeXtraClass').value,
-   productSize:$('shopeeProductSize').value
+   productSize:$('shopeeProductSize').value,
+   rateOverride:$('shopeeXtraRateOverride').value.trim()
   });
   info.textContent='Tarif kelas '+rule.category+': '+pct(rule.ratePercent)+'; batas '+money(rule.capPerUnit)+' per unit ('+
    (rule.size==='special'?'ukuran khusus':'ukuran biasa')+'). Tarif '+(rule.effective?'baru':'lama')+
@@ -334,11 +335,13 @@ function renderInvalid(message){
  current=null;
  $('sellingPrice').textContent='Periksa input';
  ['vBase','vRate','vPercentFee','vOrderFee','vNet','vProfit','vTarget','profitPercent',
-  'vShopeeAdmin','vShopeeMall','vShopeeXtra','vShopeePreorder','vShopeePromoXtra','vShopeePromoXtraPlus','vShopeeManual'].forEach(id=>{
+  'vShopeeAdmin','vShopeeMall','vShopeeXtra','vShopeePreorder','vShopeePromoXtra','vShopeePromoXtraPlus',
+  'vShopeeLiveXtra','vShopeeVideoXtra','vShopeeSpaylater','vShopeeAffiliate','vShopeeShippingSavings','vShopeeManual'].forEach(id=>{
    if($(id))$(id).textContent='—';
   });
  ['genericRateRow','genericPercentFeeRow','shopeeAdminRow','shopeeMallRow','shopeeXtraRow',
-  'shopeePreorderRow','shopeePromoXtraRow','shopeePromoXtraPlusRow','shopeeManualRow'].forEach(id=>{if($(id))$(id).hidden=true;});
+  'shopeePreorderRow','shopeePromoXtraRow','shopeePromoXtraPlusRow','shopeeLiveXtraRow',
+  'shopeeVideoXtraRow','shopeeSpaylaterRow','shopeeAffiliateRow','shopeeShippingSavingsRow','shopeeManualRow'].forEach(id=>{if($(id))$(id).hidden=true;});
  $('status').textContent=message;
  $('profitPercent').style.color='var(--red)';
  copyPriceButton.disabled=true;
@@ -369,10 +372,23 @@ function calculate(){
     xtraJoined:$('shopeeXtraJoined').checked,
     xtraClass:$('shopeeXtraClass').value,
     productSize:$('shopeeProductSize').value,
+    rateOverride:$('shopeeXtraRateOverride').value.trim(),
     preorderEligible:$('shopeePreorderEligible').checked,
     promoXtraJoined:$('shopeePromoProgram').value==='xtra',
     promoXtraPlusJoined:$('shopeePromoProgram').value==='xtraPlus',
     preorderPercent:value('shopeePreorderPercent'),
+    liveXtraEligible:$('shopeeLiveXtraEligible').checked,
+    liveXtraPercent:value('shopeeLiveXtraPercent'),
+    liveXtraCapPerUnit:value('shopeeLiveXtraCap'),
+    videoXtraEligible:$('shopeeVideoXtraEligible').checked,
+    videoXtraPercent:value('shopeeVideoXtraPercent'),
+    videoXtraCapPerUnit:value('shopeeVideoXtraCap'),
+    spaylaterEligible:$('shopeeSpaylaterEligible').checked,
+    spaylaterPercent:value('shopeeSpaylaterPercent'),
+    affiliateEligible:$('shopeeAffiliateEligible').checked,
+    affiliatePercent:value('shopeeAffiliatePercent'),
+    shippingSavingsJoined:$('shopeeShippingSavingsJoined').checked,
+    shippingSavingsFeePerOrder:value('shopeeShippingSavingsFee'),
     manualFeePerUnit:value('shopeeManualFeePerUnit'),
     manualFeePerOrder:value('shopeeManualFeePerOrder')
    });
@@ -386,6 +402,11 @@ function calculate(){
    $('shopeePreorderRow').hidden=result.preorderFee<=0;
    $('shopeePromoXtraRow').hidden=result.promoXtraFee<=0;
    $('shopeePromoXtraPlusRow').hidden=result.promoXtraPlusFee<=0;
+   $('shopeeLiveXtraRow').hidden=result.liveXtraFee<=0;
+   $('shopeeVideoXtraRow').hidden=result.videoXtraFee<=0;
+   $('shopeeSpaylaterRow').hidden=result.spaylaterFee<=0;
+   $('shopeeAffiliateRow').hidden=result.affiliateFee<=0;
+   $('shopeeShippingSavingsRow').hidden=result.shippingSavingsFee<=0;
    $('shopeeManualRow').hidden=result.manualProgramFee<=0;
    $('sellingPrice').textContent=money(result.sellingPrice);
    $('vBase').textContent=money(result.salesValue);
@@ -395,6 +416,11 @@ function calculate(){
    $('vShopeePreorder').textContent=money(result.preorderFee);
    $('vShopeePromoXtra').textContent=money(result.promoXtraFee);
    $('vShopeePromoXtraPlus').textContent=money(result.promoXtraPlusFee);
+   $('vShopeeLiveXtra').textContent=money(result.liveXtraFee);
+   $('vShopeeVideoXtra').textContent=money(result.videoXtraFee);
+   $('vShopeeSpaylater').textContent=money(result.spaylaterFee);
+   $('vShopeeAffiliate').textContent=money(result.affiliateFee);
+   $('vShopeeShippingSavings').textContent=money(result.shippingSavingsFee);
    $('vShopeeManual').textContent=money(result.manualProgramFee);
    $('vOrderFee').textContent=money(result.orderProcessingFee);
    $('vNet').textContent=money(result.netProceeds);
@@ -405,7 +431,7 @@ function calculate(){
    const notes=[];
    if(result.adminExempt)notes.push('Biaya administrasi Non-Star diperkirakan bebas berdasarkan tanggal upload, jumlah pesanan, dan masa 6 bulan yang diisi.');
    if(result.orderProcessingExempt)notes.push('Biaya proses Rp1.250 diperkirakan bebas karena masih dalam 50 pesanan pertama yang memenuhi syarat.');
-   if(result.xtraRule)notes.push('XTRA '+result.xtraRule.category+' '+pct(result.xtraRule.ratePercent)+' dengan batas '+money(result.xtraRule.capPerUnit)+' per unit.');
+   if(result.xtraRule)notes.push('XTRA '+result.xtraRule.category+' '+pct(result.xtraRule.ratePercent)+' dengan batas '+money(result.xtraRule.capPerUnit)+' per unit'+(result.xtraRule.rateOverrideApplied?' (tarif override manual)':'')+'.');
    $('status').textContent=(result.targetAchieved
     ?'Target profit tercapai berdasarkan komponen Shopee yang diisi.'
     :'Target profit belum tercapai. Periksa input.'
@@ -454,7 +480,11 @@ function calculate(){
 ids.forEach(id=>$(id).addEventListener('input',calculate));
 ['shopeeAdminPercent','shopeeMallPaymentPercent','shopeeTransactionDate',
  'shopeeXtraJoined','shopeeXtraClass','shopeeProductSize','shopeePreorderEligible',
- 'shopeePromoProgram','shopeePreorderPercent','shopeeManualFeePerUnit','shopeeManualFeePerOrder'].forEach(id=>{
+ 'shopeePromoProgram','shopeePreorderPercent','shopeeManualFeePerUnit','shopeeManualFeePerOrder',
+ 'shopeeXtraRateOverride','shopeeLiveXtraEligible','shopeeLiveXtraPercent','shopeeLiveXtraCap',
+ 'shopeeVideoXtraEligible','shopeeVideoXtraPercent','shopeeVideoXtraCap',
+ 'shopeeSpaylaterEligible','shopeeSpaylaterPercent','shopeeAffiliateEligible','shopeeAffiliatePercent',
+ 'shopeeShippingSavingsJoined','shopeeShippingSavingsFee'].forEach(id=>{
  const input=$(id);
  if(input)input.addEventListener('input',()=>{updateShopeeXtraRateInfo();calculate();});
  if(input&&input.type==='checkbox')input.addEventListener('change',()=>{updateShopeeXtraRateInfo();calculate();});
@@ -496,6 +526,11 @@ copySummaryButton.addEventListener('click',()=>{
    'Pre-order: '+money(c.preorderFee),
    'Promo XTRA: '+money(c.promoXtraFee),
    'Promo XTRA+: '+money(c.promoXtraPlusFee),
+   'Shopee Live XTRA: '+money(c.liveXtraFee),
+   'Shopee Video XTRA: '+money(c.videoXtraFee),
+   'SPayLater XTRA: '+money(c.spaylaterFee),
+   'Affiliate / AMS: '+money(c.affiliateFee),
+   'Hemat Biaya Kirim: '+money(c.shippingSavingsFee),
    'Biaya program lain: '+money(c.manualProgramFee),
    'Biaya proses pesanan: '+money(c.orderProcessingFee),
    'Total biaya: '+money(c.totalFee),
