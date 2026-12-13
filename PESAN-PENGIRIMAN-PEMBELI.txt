@@ -1,0 +1,24 @@
+TERIMA KASIH SUDAH MEMBELI CEK CUAN MARKETPLACE! 🙌
+
+Akses Kalkulator:
+https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/
+
+Panduan Pengguna Lengkap:
+https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/panduan.html
+
+MULAI PAKAI:
+1. Buka aplikasi melalui browser HP atau komputer.
+2. Buat profil toko dan pilih marketplace.
+3. Masukkan HPP, diskon, jumlah produk, dan target profit.
+4. Masukkan tarif yang berlaku pada akun seller kamu.
+5. Lihat estimasi harga jual, uang bersih, dan profit.
+6. Cocokkan dengan rincian transaksi aktual.
+
+PENTING:
+- Tarif marketplace perlu diperiksa dan dimasukkan sendiri.
+- Form biaya khusus paling lengkap saat ini tersedia untuk Shopee.
+- Marketplace lain menggunakan simulasi tarif umum/manual.
+- Profil toko tersimpan di browser/perangkat, tidak otomatis tersinkron.
+- Versi saat ini memakai tautan publik dan belum memiliki login/kode aktivasi.
+
+Terima kasih dan semoga jualanmu makin terukur dan cuan! 💙
