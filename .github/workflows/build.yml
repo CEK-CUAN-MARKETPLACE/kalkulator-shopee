@@ -1,5 +1,5 @@
 
-name: Build Kalkulator Shopee APK
+name: Build CEK CUAN MARKETPLACE APK
 
 on:
   workflow_dispatch:
@@ -14,6 +14,22 @@ jobs:
 
       - name: Extract project ZIP
         run: unzip -o KalkulatorShopeeAndroid-Project.zip -d .
+
+      - name: Set Android app display name
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          manifest = Path("KalkulatorShopeeAndroid/app/src/main/AndroidManifest.xml")
+          content = manifest.read_text(encoding="utf-8")
+          old_label = 'android:label="Kalkulator Shopee"'
+          new_label = 'android:label="CEK CUAN MARKETPLACE"'
+          if old_label in content:
+              content = content.replace(old_label, new_label)
+          elif new_label not in content:
+              raise SystemExit("Android app label not found; refusing to build with an unknown name")
+          manifest.write_text(content, encoding="utf-8")
+          print("Android launcher name set to CEK CUAN MARKETPLACE")
+          PY
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -40,5 +56,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Kalkulator-Shopee-APK
+          name: CEK-CUAN-MARKETPLACE-APK
           path: KalkulatorShopeeAndroid/app/build/outputs/apk/debug/app-debug.apk
