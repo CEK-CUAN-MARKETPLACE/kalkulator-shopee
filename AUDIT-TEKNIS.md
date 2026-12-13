@@ -94,7 +94,7 @@ Setiap SKU perlu menampilkan harga, diskon, kuantitas, potongan persentase, alok
 
 ## Status validasi otomatis
 
-Per 14 Desember 2026, workflow GitHub Actions `Calculator tests` pada commit `3040d6f3e9a4b7cefd02baadcc780044a8100d93` selesai dengan status **success**. Job `test` berhasil menjalankan `npm test`. 14 tes lulus, termasuk contoh alokasi biaya proses Rp1.250 untuk tiga SKU, simulasi profit multi-produk, biaya proses sekali untuk beberapa unit produk yang sama, pemeriksaan sintaks skrip halaman, dan pemeriksaan kelengkapan aset PWA.
+Per 14 Desember 2026, workflow GitHub Actions `Calculator tests` pada commit `3040d6f3e9a4b7cefd02baadcc780044a8100d93` selesai dengan status **success**. Job `test` berhasil menjalankan `npm test`. 15 tes lulus, termasuk contoh alokasi biaya proses Rp1.250 untuk tiga SKU, simulasi profit multi-produk, biaya proses sekali untuk beberapa unit produk yang sama, pemeriksaan sintaks skrip halaman, dan pemeriksaan kelengkapan aset PWA.
 
 Validasi ini menguji mesin hitung dan fungsi alokasi biaya. Tampilan browser, instalasi PWA pada perangkat nyata, mode offline, kompatibilitas iOS, serta alur deployment Netlify tetap harus diuji sebelum rilis.
 
@@ -120,3 +120,10 @@ Mode multi-produk saat ini menghitung profit dari harga jual yang dimasukkan pen
 ### Profil toko — cakupan saat ini
 
 Profil toko menggunakan `localStorage` pada browser/perangkat pengguna. Field yang disimpan meliputi nama profil, marketplace, status toko, kategori, tanggal tarif berlaku, tanggal pemeriksaan, catatan sumber, serta input persentase dan biaya proses. Aplikasi memberi pengingat jika tanggal pemeriksaan lebih dari 30 hari atau belum dicatat. Ini bukan sinkronisasi cloud dan bukan verifikasi otomatis terhadap sumber resmi.
+
+
+## Build Netlify
+
+Konfigurasi Netlify menggunakan perintah `npm run build && npm test` dan menerbitkan folder `dist`. Script build menyalin hanya file aplikasi web dan aset PWA ke folder tersebut; dokumen audit dan tes tidak ikut dipublikasikan. Pengujian GitHub Actions juga menjalankan build sebelum tes.
+
+Akun Netlify belum diotorisasi/ditautkan melalui percakapan ini. Karena itu site dan subdomain belum dibuat, dan deployment belum boleh dianggap live.
