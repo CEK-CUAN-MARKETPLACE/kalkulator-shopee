@@ -120,3 +120,17 @@ test("referensi aset PWA pada root proyek tersedia", () => {
     assert.equal(fs.existsSync(path.join(root, asset)), true, asset + " harus tersedia");
   }
 });
+
+test("biaya proses hanya sekali untuk satu pesanan dengan beberapa unit produk sama", () => {
+  const result = calculateSingleProduct({
+    hpp: 40000, quantity: 2, discount: 0, targetPercent: 50,
+    adminPercent: 24.5, orderFee: 1250, roundingStep: 1000
+  });
+  assert.equal(result.sellingPrice, 81000);
+  assert.equal(result.salesValue, 162000);
+  assert.equal(result.percentageFee, 39690);
+  assert.equal(result.netProceeds, 121060);
+  assert.equal(result.totalCost, 80000);
+  assert.equal(result.netProfit, 41060);
+  assert.equal(result.targetProfit, 40000);
+});
