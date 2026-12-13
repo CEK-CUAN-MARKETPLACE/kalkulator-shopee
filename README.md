@@ -4,7 +4,7 @@ Kalkulator potongan marketplace, harga jual, dan profit seller.
 
 ## Branch pengembangan
 
-Gunakan branch `ce-cuan-marketplace-redesign` untuk deployment awal. Branch `main` masih menyimpan versi lama dan tidak perlu diubah sampai versi baru lolos QA dan disetujui.
+Urutan antarmuka aplikasi: 01 Pengaturan Toko → 02 Data Produk → 03 Biaya Marketplace → 04 Hasil Perhitungan → 05 Simulasi Pesanan.\n\nGunakan branch `ce-cuan-marketplace-redesign` untuk deployment awal. Branch `main` masih menyimpan versi lama dan tidak perlu diubah sampai versi baru lolos QA dan disetujui.
 
 ## Deploy gratis ke Netlify
 
@@ -53,3 +53,10 @@ GitHub Actions menjalankan build dan tes otomatis ketika ada perubahan di branch
 - Batas maksimum biaya per kategori/produk dan seluruh aturan program khusus belum dimodelkan.
 - PWA, mode offline, serta tampilan di browser dan perangkat nyata masih perlu diuji.
 - Deployment dan ketersediaan alamat Netlify belum dikonfirmasi sampai project dihubungkan melalui akun pemilik.
+
+
+## Catatan paket gratis dan publikasi
+
+Netlify Free adalah US$0/selamanya dan mendukung proyek publik, dengan batas 300 credits/bulan. Jika batas tercapai, site dijeda hingga siklus berikutnya; paket Free memiliki hard limit dan tidak menimbulkan tagihan melewati batas. Subdomain bawaan `.netlify.app` dapat digunakan tanpa membeli domain. Jangan memilih Upgrade, paket berbayar, atau domain custom berbayar jika ingin tetap Rp0.
+
+Referensi: https://www.netlify.com/pricing/ dan https://docs.netlify.com/manage/security/secure-access-to-sites/project-visibility/
