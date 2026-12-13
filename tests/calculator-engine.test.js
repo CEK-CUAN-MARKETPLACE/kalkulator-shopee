@@ -322,3 +322,33 @@ test("biaya Pre-order dan biaya program manual ditampilkan sebagai komponen terp
   assert.equal(result.manualProgramFee, 1750);
   assert.equal(result.orderProcessingFee, 1250);
 });
+
+test("Promo XTRA dan XTRA+ punya tarif serta batas maksimum per kuantitas", () => {
+  const base = {
+    hpp: 100000, quantity: 2, discount: 0, targetPercent: 0,
+    sellerStatus: "Star", transactionDate: "2026-12-14",
+    firstProductUploadDate: "", completedOrders: "",
+    adminPercent: 0, orderFee: 1250, xtraJoined: false,
+    preorderEligible: false, manualFeePerUnit: 0, manualFeePerOrder: 0
+  };
+  const promo = calculateShopeeAtPrice({
+    ...base, promoXtraJoined: true, promoXtraPlusJoined: false
+  }, 2000000);
+  const promoPlus = calculateShopeeAtPrice({
+    ...base, promoXtraJoined: false, promoXtraPlusJoined: true
+  }, 2000000);
+  assert.equal(promo.promoXtraFeePerUnit, 60000);
+  assert.equal(promo.promoXtraFee, 120000);
+  assert.equal(promoPlus.promoXtraPlusFeePerUnit, 80000);
+  assert.equal(promoPlus.promoXtraPlusFee, 160000);
+});
+
+test("profil Shopee menyimpan pilihan program Promo XTRA dan antarmuka menampilkan baris biayanya", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  assert.ok(html.includes("shopeePromoProgram"));
+  assert.ok(html.includes("Promo XTRA — 4,5%"));
+  assert.ok(html.includes("Promo XTRA+ — 6,5%"));
+  assert.ok(html.includes('id="shopeePromoXtraRow"'));
+  assert.ok(html.includes('id="shopeePromoXtraPlusRow"'));
+  assert.ok(html.includes("profile.details&&profile.details.shopeePromoProgram"));
+});
