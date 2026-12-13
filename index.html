@@ -35,6 +35,16 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
 .btn:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:480px){.sku-fields{grid-template-columns:1fr}.sku-field.full{grid-column:auto}.summary-grid{grid-template-columns:1fr 1fr}}
 
+
+.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.profile-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.profile-field.full{grid-column:1/-1}
+.profile-field label{font-size:12px;color:var(--muted)}
+.profile-field input,.profile-field select{padding:10px}
+.profile-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.profile-state{background:#091827;border:1px solid var(--line);padding:11px;border-radius:10px;margin-top:12px;font-size:12px;color:var(--muted)}
+@media(max-width:480px){.profile-grid{grid-template-columns:1fr}.profile-field.full{grid-column:auto}}
+
 </style>
 </head>
 <body><main>
@@ -61,6 +71,29 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
 <div class="result"><small>HARGA JUAL YANG DISARANKAN</small><div class="price" id="sellingPrice">Rp0</div><div class="buttons"><button class="btn" id="copyPrice" type="button">Salin harga</button><button class="btn alt" id="copySummary" type="button">Salin rincian</button></div></div>
 <table aria-live="polite"><tbody><tr><td>Harga setelah diskon penjual</td><td id="vBase">Rp0</td></tr><tr><td>Total potongan persentase</td><td id="vRate">0%</td></tr><tr><td>Potongan persentase</td><td id="vPercentFee">Rp0</td></tr><tr><td>Biaya proses pesanan</td><td id="vOrderFee">Rp0</td></tr><tr><td>Uang bersih diterima</td><td id="vNet">Rp0</td></tr><tr class="total"><td>Profit bersih</td><td id="vProfit">Rp0</td></tr></tbody></table>
 <div class="profit"><div><div style="font-size:12px;color:var(--muted)">Target profit</div><b id="vTarget">Rp0</b></div><strong id="profitPercent">0%</strong></div><p class="hint" id="status" role="status">Masukkan modal produk untuk menghitung.</p>
+</section>
+
+
+<section class="card" id="profileCard">
+ <div class="section-tag">05 — Pengaturan toko</div>
+ <h2>Profil tarif toko</h2>
+ <p class="hint">Simpan beberapa konfigurasi biaya agar tidak perlu mengisi tarif berulang kali. Profil disimpan di browser/perangkat ini saja.</p>
+ <div class="profile-grid">
+  <div class="profile-field full"><label for="profileSelect">Pilih profil tersimpan</label><select id="profileSelect"><option value="">Belum ada profil</option></select></div>
+  <div class="profile-field"><label for="profileName">Nama profil</label><input id="profileName" type="text" placeholder="Contoh: Shopee Toko A"></div>
+  <div class="profile-field"><label for="profilePlatform">Marketplace</label><select id="profilePlatform"><option value="Shopee">Shopee</option><option value="TikTok Shop">TikTok Shop</option><option value="Tokopedia">Tokopedia</option><option value="Lazada">Lazada</option><option value="Blibli">Blibli</option><option value="Custom">Lainnya / Custom</option></select></div>
+  <div class="profile-field"><label for="profileStatus">Status toko</label><select id="profileStatus"><option value="Non-Star">Non-Star</option><option value="Star / Star+">Star / Star+</option><option value="Mall">Mall</option><option value="Lainnya">Lainnya / Custom</option></select></div>
+  <div class="profile-field"><label for="profileCategory">Kategori / subkategori</label><input id="profileCategory" type="text" placeholder="Contoh: Sepatu non-olahraga"></div>
+  <div class="profile-field"><label for="profileEffectiveDate">Tarif berlaku sejak</label><input id="profileEffectiveDate" type="date"></div>
+  <div class="profile-field"><label for="profileCheckedDate">Terakhir dicek</label><input id="profileCheckedDate" type="date"></div>
+  <div class="profile-field full"><label for="profileSource">Catatan sumber tarif</label><input id="profileSource" type="text" placeholder="Contoh: Seller Centre / invoice / pengumuman resmi"></div>
+ </div>
+ <div class="profile-actions">
+  <button class="btn" id="saveProfile" type="button">Simpan profil</button>
+  <button class="btn alt" id="deleteProfile" type="button">Hapus profil</button>
+ </div>
+ <div class="profile-state" id="profileState" role="status">Profil belum dipilih. Pilih atau buat profil baru.</div>
+ <p class="hint">Peringatan tarif lama adalah pengingat berdasarkan tanggal pemeriksaan yang kamu masukkan, bukan pembaruan tarif otomatis. Cocokkan kembali dengan ketentuan resmi marketplace.</p>
 </section>
 
 <section class="card" id="multiOrderCard">
@@ -302,4 +335,91 @@ function setupMultiOrder(){
 }
 
 setupMultiOrder();
+
+function setupProfiles(){
+ const $=id=>document.getElementById(id);
+ const key='cekCuanMarketplaceProfilesV1';
+ let profiles=[];
+ try{
+  const saved=localStorage.getItem(key);
+  profiles=saved?JSON.parse(saved):[];
+  if(!Array.isArray(profiles))profiles=[];
+ }catch(error){profiles=[];$('profileState').textContent='Data profil tidak dapat dibaca dari penyimpanan browser.';}
+ const feeIds=['admin','shipping','promo','other','orderFee'];
+ function state(message){$('profileState').textContent=message;}
+ function persist(){
+  try{localStorage.setItem(key,JSON.stringify(profiles));return true;}
+  catch(error){state('Profil gagal disimpan. Penyimpanan browser mungkin penuh atau dinonaktifkan.');return false;}
+ }
+ function refreshOptions(selectedId){
+  const select=$('profileSelect');select.replaceChildren();
+  const empty=document.createElement('option');empty.value='';empty.textContent=profiles.length?'Pilih profil toko':'Belum ada profil tersimpan';select.append(empty);
+  profiles.forEach(profile=>{
+   const option=document.createElement('option');option.value=profile.id;option.textContent=profile.name+' — '+profile.platform;select.append(option);
+  });
+  select.value=selectedId||'';
+ }
+ function showAge(profile){
+  if(!profile.checkedDate){state('Profil aktif: '+profile.name+'. Belum ada tanggal pemeriksaan tarif; verifikasi tarif sebelum digunakan.');return;}
+  const checked=new Date(profile.checkedDate+'T00:00:00');
+  if(Number.isNaN(checked.getTime())){state('Tanggal pemeriksaan tidak valid. Periksa kembali tanggal profil.');return;}
+  const days=Math.floor((Date.now()-checked.getTime())/86400000);
+  if(days>30)state('Peringatan: tarif terakhir dicek '+days+' hari lalu. Periksa ulang tarif pada sumber resmi sebelum menghitung.');
+  else if(days<0)state('Tanggal pemeriksaan berada di masa depan. Periksa kembali tanggal profil.');
+  else state('Profil aktif: '+profile.name+'. Terakhir dicek '+profile.checkedDate+'. Pastikan tarif masih berlaku.');
+ }
+ function loadProfile(profile){
+  $('profileName').value=profile.name||'';
+  $('profilePlatform').value=profile.platform||'Shopee';
+  $('profileStatus').value=profile.status||'Non-Star';
+  $('profileCategory').value=profile.category||'';
+  $('profileEffectiveDate').value=profile.effectiveDate||'';
+  $('profileCheckedDate').value=profile.checkedDate||'';
+  $('profileSource').value=profile.source||'';
+  feeIds.forEach(id=>{$(id).value=profile.fees&&profile.fees[id]!==undefined?profile.fees[id]:0;});
+  feeIds.forEach(id=>$(id).dispatchEvent(new Event('input',{bubbles:true})));
+  showAge(profile);
+ }
+ $('profileSelect').addEventListener('change',()=>{
+  const profile=profiles.find(item=>item.id===$('profileSelect').value);
+  if(profile)loadProfile(profile);
+  else state('Profil belum dipilih.');
+ });
+ $('saveProfile').addEventListener('click',()=>{
+  const name=$('profileName').value.trim();
+  if(!name){state('Isi nama profil terlebih dahulu.');$('profileName').focus();return;}
+  const selectedId=$('profileSelect').value;
+  const existing=profiles.find(item=>item.id===selectedId)||profiles.find(item=>item.name.toLowerCase()===name.toLowerCase()&&item.platform===$('profilePlatform').value);
+  const profile={
+   id:existing?existing.id:String(Date.now())+'-'+Math.random().toString(36).slice(2,8),
+   name,
+   platform:$('profilePlatform').value,
+   status:$('profileStatus').value,
+   category:$('profileCategory').value.trim(),
+   effectiveDate:$('profileEffectiveDate').value,
+   checkedDate:$('profileCheckedDate').value,
+   source:$('profileSource').value.trim(),
+   fees:Object.fromEntries(feeIds.map(id=>[id,Number($(id).value)||0]))
+  };
+  if(existing)profiles=profiles.map(item=>item.id===existing.id?profile:item);
+  else profiles.push(profile);
+  if(!persist())return;
+  refreshOptions(profile.id);showAge(profile);
+ });
+ $('deleteProfile').addEventListener('click',()=>{
+  const id=$('profileSelect').value;
+  if(!id){state('Pilih profil yang akan dihapus.');return;}
+  const profile=profiles.find(item=>item.id===id);
+  if(!profile)return;
+  if(!window.confirm('Hapus profil "'+profile.name+'"?'))return;
+  profiles=profiles.filter(item=>item.id!==id);
+  if(!persist())return;
+  refreshOptions('');
+  $('profileName').value='';
+  state('Profil berhasil dihapus dari perangkat ini.');
+ });
+ refreshOptions('');
+}
+
+setupProfiles();
 </script></body></html>
