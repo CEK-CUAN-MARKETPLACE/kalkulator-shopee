@@ -245,7 +245,7 @@ Bagian 03 kini memakai panel Shopee khusus dan tidak menjumlah seluruh komponen 
 - Program Hemat Biaya Kirim dapat berbeda antarpenjual. Walau panduan sekunder menyebut Rp520 per pesanan sejak 1 Desember 2026, aplikasi tidak mengisi angka itu otomatis; pengguna memasukkan biaya sesuai rincian akun.
 - Seluruh persentase selain yang dihitung secara khusus masih memakai basis estimasi harga setelah diskon penjual. Bila settlement memakai basis lain, refund, atau batas tambahan, cocokkan hasil dengan rincian penghasilan.
 
-**QA terakhir:** commit `29d81782cd92e83eb051e1602d7bc38e7da10b9a` menjalankan build statis dan 55 tes otomatis dengan hasil lulus. Tes otomatis tidak menggantikan QA browser/HP dan pemeriksaan transaksi riil.
+**QA terakhir:** commit `9a3fa3678b067562ea6c18ac545dd7f5482b39af` menjalankan build statis dan 55 tes otomatis dengan hasil lulus. Tes otomatis tidak menggantikan QA browser/HP dan pemeriksaan transaksi riil.
 
 
 ### Affiliate/AMS — tambahan validasi sumber resmi
@@ -256,3 +256,6 @@ Syarat resmi AMS menyatakan dasar komisi adalah Nilai Pembelian Selesai Bersih (
 Sumber AMS resmi untuk dasar nilai bersih dan PPN:
 - Syarat Affiliate Marketing Solution — Penjual yang Berpartisipasi, bagian 4.1–4.2: https://help.shopee.co.id/portal/4/article/73983
 - DJP, PPN PMSE: tarif nominal 12% pada dasar pengenaan pajak 11/12: https://pajak.go.id/id/tentang-pajak/digital
+
+
+QA build terbaru: **55 tes otomatis lulus**, termasuk AMS net-purchase base, pengurang tambahan, dan PPN komisi.
