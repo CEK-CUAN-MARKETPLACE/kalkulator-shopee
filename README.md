@@ -71,4 +71,4 @@ Mesin Shopee sudah memisahkan biaya administrasi, pengecualian Non-Star, proses 
 
 **Penting:** nilai tabel kategori/subkategori lengkap tidak diisi otomatis. Tarif administrasi harus dikonfirmasi manual; program yang bersifat per pesanan hanya dihitung jika pengguna menandai pesanan yang benar-benar memenuhi syarat. Nilai Promo XTRA/XTRA+, Live/Video, dan Hemat Biaya Kirim bisa berbeda menurut akun atau ketentuan aktif dan perlu diverifikasi.
 
-Latest recorded QA: 48 automated tests passed. This does not replace browser/device QA or checking actual order settlement.
+Latest recorded QA: 50 automated tests passed. This does not replace browser/device QA or checking actual order settlement.
