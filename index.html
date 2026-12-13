@@ -142,6 +142,11 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
     <label for="shopeeProductSize">Ukuran produk untuk tarif XTRA</label>
     <select id="shopeeProductSize"><option value="regular">Ukuran biasa</option><option value="special">Ukuran khusus</option></select>
    </div>
+   <div class="field full">
+    <label for="shopeeXtraRateOverride">Tarif XTRA khusus akun (opsional, %)</label>
+    <input id="shopeeXtraRateOverride" type="number" min="0" max="99.99" step="0.01" placeholder="Kosongkan untuk tarif kelas A–H">
+    <p class="hint">Gunakan bila Seller Centre menampilkan tarif khusus, misalnya penyesuaian program iklan. Nilai ini menggantikan tarif kelas otomatis.</p>
+   </div>
   </div>
   <p class="hint" id="shopeeXtraRateInfo">Pilih kelas sesuai rincian program di Seller Centre. Tarif akan mengikuti tanggal transaksi dan status toko.</p>
  </div>
@@ -155,6 +160,34 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
    </select>
   </div>
   <p class="hint">Program promo bersifat berdasarkan undangan/konfirmasi Shopee. Pilih satu program sesuai status keikutsertaan toko.</p>
+ </div>
+ <div class="platform-info" style="margin-top:12px">
+  <strong>Biaya berdasarkan sumber pesanan / layanan</strong>
+  <p class="hint">Centang hanya jika pesanan ini benar-benar memenuhi syarat program. Tarif dan batas dapat berbeda menurut notifikasi akun; gunakan angka dari Seller Centre.</p>
+  <div class="fields">
+   <div class="field full">
+    <div class="extra-check"><input id="shopeeLiveXtraEligible" type="checkbox"><label for="shopeeLiveXtraEligible">Pesanan berasal dari Shopee Live XTRA</label></div>
+   </div>
+   <div class="field"><label for="shopeeLiveXtraPercent">Tarif Live XTRA (%)</label><input id="shopeeLiveXtraPercent" type="number" min="0" max="99.99" step="0.1" value="0"></div>
+   <div class="field"><label for="shopeeLiveXtraCap">Batas Live XTRA per unit (Rp)</label><input id="shopeeLiveXtraCap" type="number" min="0" step="1" value="20000"></div>
+   <div class="field full">
+    <div class="extra-check"><input id="shopeeVideoXtraEligible" type="checkbox"><label for="shopeeVideoXtraEligible">Pesanan berasal dari Shopee Video XTRA</label></div>
+   </div>
+   <div class="field"><label for="shopeeVideoXtraPercent">Tarif Video XTRA (%)</label><input id="shopeeVideoXtraPercent" type="number" min="0" max="99.99" step="0.1" value="0"></div>
+   <div class="field"><label for="shopeeVideoXtraCap">Batas Video XTRA per unit (Rp)</label><input id="shopeeVideoXtraCap" type="number" min="0" step="1" value="20000"></div>
+   <div class="field full">
+    <div class="extra-check"><input id="shopeeSpaylaterEligible" type="checkbox"><label for="shopeeSpaylaterEligible">Pesanan ini dibayar dengan SPayLater XTRA 0%</label></div>
+   </div>
+   <div class="field full"><label for="shopeeSpaylaterPercent">Tarif SPayLater sesuai tenor akun (%)</label><input id="shopeeSpaylaterPercent" type="number" min="0" max="99.99" step="0.1" value="0"><p class="hint">Isi berdasarkan tenor dan ketentuan yang terlihat di Seller Centre. Tidak diasumsikan otomatis.</p></div>
+   <div class="field full">
+    <div class="extra-check"><input id="shopeeAffiliateEligible" type="checkbox"><label for="shopeeAffiliateEligible">Pesanan ini berasal dari Affiliate / AMS</label></div>
+   </div>
+   <div class="field full"><label for="shopeeAffiliatePercent">Komisi affiliate / AMS untuk pesanan ini (%)</label><input id="shopeeAffiliatePercent" type="number" min="0" max="99.99" step="0.1" value="0"><p class="hint">Diaktifkan hanya untuk pesanan yang teratribusi affiliate. Isi tarif sesuai pengaturan komisi produk/toko.</p></div>
+   <div class="field full">
+    <div class="extra-check"><input id="shopeeShippingSavingsJoined" type="checkbox"><label for="shopeeShippingSavingsJoined">Pesanan ini memenuhi Program Hemat Biaya Kirim</label></div>
+   </div>
+   <div class="field full"><label for="shopeeShippingSavingsFee">Biaya Hemat Biaya Kirim per pesanan (Rp)</label><input id="shopeeShippingSavingsFee" type="number" min="0" step="1" value="520"><p class="hint">Tarif yang diumumkan mulai 1 Desember 2026 adalah Rp520 per pesanan yang memenuhi syarat; biaya dapat bervariasi antarpenjual. Cocokkan dengan Seller Centre.</p></div>
+  </div>
  </div>
  <div class="platform-info" style="margin-top:12px">
   <div class="extra-check">
@@ -191,6 +224,11 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
 <tr id="shopeePreorderRow" hidden><td>Biaya layanan Pre-order</td><td id="vShopeePreorder">Rp0</td></tr>
 <tr id="shopeePromoXtraRow" hidden><td>Biaya Promo XTRA</td><td id="vShopeePromoXtra">Rp0</td></tr>
 <tr id="shopeePromoXtraPlusRow" hidden><td>Biaya Promo XTRA+</td><td id="vShopeePromoXtraPlus">Rp0</td></tr>
+<tr id="shopeeLiveXtraRow" hidden><td>Biaya Shopee Live XTRA</td><td id="vShopeeLiveXtra">Rp0</td></tr>
+<tr id="shopeeVideoXtraRow" hidden><td>Biaya Shopee Video XTRA</td><td id="vShopeeVideoXtra">Rp0</td></tr>
+<tr id="shopeeSpaylaterRow" hidden><td>Biaya SPayLater XTRA</td><td id="vShopeeSpaylater">Rp0</td></tr>
+<tr id="shopeeAffiliateRow" hidden><td>Komisi Affiliate / AMS</td><td id="vShopeeAffiliate">Rp0</td></tr>
+<tr id="shopeeShippingSavingsRow" hidden><td>Program Hemat Biaya Kirim</td><td id="vShopeeShippingSavings">Rp0</td></tr>
 <tr id="shopeeManualRow" hidden><td>Biaya program lainnya</td><td id="vShopeeManual">Rp0</td></tr>
 <tr><td>Biaya proses / biaya tetap pesanan</td><td id="vOrderFee">Rp0</td></tr>
 <tr><td>Uang bersih diterima</td><td id="vNet">Rp0</td></tr>
