@@ -193,3 +193,13 @@ test("panduan biaya menyebut perubahan tarif TikTok Shop dan Tokopedia 22 Desemb
   assert.ok(html.includes("Mall Service Fee 1,8%"));
   assert.ok(html.includes("Rp60.000/item"));
 });
+
+test("label biaya dan catatan pajak berubah/terpisah sesuai marketplace", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  assert.ok(html.includes("Komisi Dinamis (%)"));
+  assert.ok(html.includes("Gratis Ongkir XTRA (%)"));
+  assert.ok(html.includes("Free Shipping Max (%)"));
+  assert.ok(html.includes("Komisi / biaya layanan merchant (%)"));
+  assert.ok(html.includes('id="profileTaxInfo"'));
+  assert.ok(html.includes("PPh 22 marketplace adalah pemungutan pajak terpisah"));
+});
