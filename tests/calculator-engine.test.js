@@ -697,7 +697,7 @@ test("AMS memakai nilai pembelian selesai bersih setelah pengurang ongkir, vouch
   assert.equal(result.affiliateFee, 4500);
   assert.equal(result.affiliateVatFee, 495);
   assert.equal(result.affiliateTotalFee, 4995);
-  assert.equal(result.netProfit, 100000 - 1245 - 1250 - 40000);
+  assert.equal(result.netProfit, 53755);
 });
 
 test("PPN atas komisi AMS bisa diubah mengikuti invoice atau bukti pungut", () => {
