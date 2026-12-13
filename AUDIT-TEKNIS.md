@@ -197,7 +197,7 @@ Per 14 Desember 2026, kalkulator Shopee satu produk telah dipisahkan dari mesin 
 7. **Promo XTRA atau Promo XTRA+** — pilihan saling eksklusif; tarif dan batas per unit dapat diedit dan disimpan dalam profil sesuai Seller Centre.
 8. **Shopee Live XTRA dan Shopee Video XTRA** — dihitung hanya ketika pesanan memenuhi syarat dan pengguna memasukkan tarif/batas per unit dari akun.
 9. **SPayLater XTRA** — dihitung hanya untuk pesanan yang memenuhi syarat; tarif berdasarkan tenor harus dimasukkan.
-10. **Affiliate/AMS** — komisi dihitung hanya bila pesanan teratribusi dan pengguna memasukkan tarif.
+10. **Affiliate/AMS** — komisi dihitung hanya bila pesanan teratribusi; dasar nilai pembelian bersih dikurangi voucher/ongkir/koin dan pengurang tambahan, lalu PPN komisi ditampilkan terpisah.
 11. **Program Hemat Biaya Kirim** — biaya flat per pesanan, bukan per unit. Default Rp520 hanya nilai referensi yang dapat diedit; syarat resmi menyatakan biaya dapat bervariasi antarpenjual.
 12. **Biaya manual tambahan** — dapat dimasukkan per unit dan per pesanan untuk komponen yang belum mempunyai aturan terstruktur.
 
@@ -213,7 +213,7 @@ Semua komponen biaya yang dihitung ditampilkan sebagai baris terpisah pada ringk
 
 ### Status QA
 
-Build statis berhasil dan **50 tes otomatis lulus** pada branch `ce-cuan-marketplace-redesign` (commit teruji terbaru `cc958b89ae9c0ad71b09651947161ef3579673c2`). Cakupan termasuk rumus, alokasi biaya per pesanan, pengecualian Non-Star, Mall fee cap, XTRA caps/tanggal, program opsional, konfirmasi admin, status Custom, sintaks halaman dan service worker, serta urutan bagian.
+Build statis berhasil dan **53 tes otomatis lulus** pada branch `ce-cuan-marketplace-redesign` (commit teruji terbaru `cc958b89ae9c0ad71b09651947161ef3579673c2`). Cakupan termasuk rumus, alokasi biaya per pesanan, pengecualian Non-Star, Mall fee cap, XTRA caps/tanggal, program opsional, konfirmasi admin, status Custom, sintaks halaman dan service worker, serta urutan bagian.
 
 Pengujian otomatis belum menggantikan QA browser/perangkat nyata, khususnya perilaku instalasi PWA/offline dan penggunaan profil tersimpan di Netlify.
 
@@ -246,3 +246,8 @@ Bagian 03 kini memakai panel Shopee khusus dan tidak menjumlah seluruh komponen 
 - Seluruh persentase selain yang dihitung secara khusus masih memakai basis estimasi harga setelah diskon penjual. Bila settlement memakai basis lain, refund, atau batas tambahan, cocokkan hasil dengan rincian penghasilan.
 
 **QA terakhir:** commit `cc958b89ae9c0ad71b09651947161ef3579673c2` menjalankan build statis dan 50 tes otomatis dengan hasil lulus. Tes otomatis tidak menggantikan QA browser/HP dan pemeriksaan transaksi riil.
+
+
+### Affiliate/AMS — tambahan validasi sumber resmi
+
+Syarat resmi AMS menyatakan dasar komisi adalah Nilai Pembelian Selesai Bersih (total pembelian selesai dikurangi potongan harga, biaya kirim, voucher, dan potongan lain seperti Koin Shopee). Biaya komisi belum termasuk PPN. Form dan mesin sekarang memiliki input pengurang tambahan per pesanan, tarif PPN yang dapat diedit, serta baris hasil terpisah untuk nilai bersih, komisi, dan PPN. Nilai PPN awal 11% adalah referensi efektif yang dapat diubah sesuai invoice/bukti pungut.
