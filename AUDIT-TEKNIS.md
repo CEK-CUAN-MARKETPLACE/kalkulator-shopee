@@ -94,7 +94,7 @@ Setiap SKU perlu menampilkan harga, diskon, kuantitas, potongan persentase, alok
 
 ## Status validasi otomatis
 
-Per 14 Desember 2026, workflow GitHub Actions `Calculator tests` pada commit `3040d6f3e9a4b7cefd02baadcc780044a8100d93` selesai dengan status **success**. Job `test` berhasil menjalankan `npm test`. 16 tes lulus, termasuk contoh alokasi biaya proses Rp1.250 untuk tiga SKU, simulasi profit multi-produk, biaya proses sekali untuk beberapa unit produk yang sama, pemeriksaan sintaks skrip halaman, dan pemeriksaan kelengkapan aset PWA.
+Per 14 Desember 2026, workflow GitHub Actions `Calculator tests` pada commit `3040d6f3e9a4b7cefd02baadcc780044a8100d93` selesai dengan status **success**. Job `test` berhasil menjalankan `npm test`. 17 tes lulus, termasuk contoh alokasi biaya proses Rp1.250 untuk tiga SKU, simulasi profit multi-produk, biaya proses sekali untuk beberapa unit produk yang sama, pemeriksaan sintaks skrip halaman, dan pemeriksaan kelengkapan aset PWA.
 
 Validasi ini menguji mesin hitung dan fungsi alokasi biaya. Tampilan browser, instalasi PWA pada perangkat nyata, mode offline, kompatibilitas iOS, serta alur deployment Netlify tetap harus diuji sebelum rilis.
 
@@ -127,3 +127,33 @@ Profil toko menggunakan `localStorage` pada browser/perangkat pengguna. Field ya
 Konfigurasi Netlify menggunakan perintah `npm run build && npm test` dan menerbitkan folder `dist`. Script build menyalin hanya file aplikasi web dan aset PWA ke folder tersebut; dokumen audit dan tes tidak ikut dipublikasikan. Pengujian GitHub Actions juga menjalankan build sebelum tes. Tes terbaru mencakup pemeriksaan sintaks service worker.
 
 Akun Netlify belum diotorisasi/ditautkan melalui percakapan ini. Karena itu site dan subdomain belum dibuat, dan deployment belum boleh dianggap live.
+
+
+## Revisi alur tampilan — 14 Desember 2026
+
+Susunan antarmuka telah diubah berdasarkan alur penggunaan seller:
+1. `01 — Pengaturan toko`
+2. `02 — Data produk`
+3. `03 — Biaya marketplace`
+4. `04 — Hasil perhitungan`
+5. `05 — Simulasi pesanan`
+
+Panel pengaturan toko dipindahkan ke bagian paling atas sebelum data produk. Urutan dan nomor bagian kini diverifikasi oleh tes otomatis.
+
+## Riset biaya publikasi Netlify — 14 Desember 2026
+
+Netlify Free saat ini tercantum sebagai **US$0/selamanya**, dengan batas pemakaian **300 credits per bulan**. Publikasi ke akses publik tersedia pada paket Free; membuat proyek menjadi public sendiri bukan fitur yang mengharuskan upgrade. Subdomain bawaan `.netlify.app` dapat digunakan tanpa membeli domain sendiri.
+
+Batas penting:
+- Production deploy menggunakan 15 credits.
+- Bandwidth web menggunakan 20 credits per GB.
+- Request web menggunakan 2 credits per 10.000 request.
+- Bila batas bulanan tercapai, situs dijeda sampai siklus berikutnya.
+- Paket Free memiliki hard limit dan tidak dapat melampaui limit sehingga menimbulkan tagihan tambahan.
+
+Hindari menekan Upgrade, memilih paket berbayar, membeli domain khusus, atau mengaktifkan layanan berbayar/auto recharge. Fitur publikasi standar dan subdomain Netlify tetap berada dalam jalur gratis selama akun tetap pada Free dan penggunaan tidak melebihi batas.
+
+Sumber resmi:
+- https://www.netlify.com/pricing/
+- https://docs.netlify.com/manage/security/secure-access-to-sites/project-visibility/
+- https://www.netlify.com/blog/new-netlify-projects-are-now-private-by-default/
