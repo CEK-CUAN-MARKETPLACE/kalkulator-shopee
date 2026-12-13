@@ -94,6 +94,19 @@ Setiap SKU perlu menampilkan harga, diskon, kuantitas, potongan persentase, alok
 
 ## Status validasi otomatis
 
-Per 14 Desember 2026, workflow GitHub Actions `Calculator tests` pada commit `c123ee27040a57c4b2ac5f2f881539fbc0c614fc` selesai dengan status **success**. Job `test` berhasil menjalankan `npm test`. Delapan tes lulus, termasuk contoh alokasi biaya proses Rp1.250 untuk tiga SKU.
+Per 14 Desember 2026, workflow GitHub Actions `Calculator tests` pada commit `c123ee27040a57c4b2ac5f2f881539fbc0c614fc` selesai dengan status **success**. Job `test` berhasil menjalankan `npm test`. 13 tes lulus, termasuk contoh alokasi biaya proses Rp1.250 untuk tiga SKU, simulasi profit multi-produk, pemeriksaan sintaks skrip halaman, dan pemeriksaan kelengkapan aset PWA.
 
 Validasi ini menguji mesin hitung dan fungsi alokasi biaya. Tampilan browser, instalasi PWA pada perangkat nyata, mode offline, kompatibilitas iOS, serta alur deployment Netlify tetap harus diuji sebelum rilis.
+
+
+## Perkembangan setelah audit awal
+
+- Mesin hitung satu produk telah dipisahkan dari antarmuka dan menolak HPP kosong/nol, nilai negatif, pembulatan nol, serta total tarif persentase 100% atau lebih.
+- Tombol salin dinonaktifkan saat input tidak valid, sehingga tidak lagi menyalin hasil perhitungan lama.
+- Mode simulasi pesanan multi-produk telah ditambahkan ke antarmuka. Pengguna dapat memasukkan beberapa SKU, HPP, harga jual, diskon, kuantitas, dan total biaya persentase per SKU.
+- Biaya proses tingkat pesanan dialokasikan proporsional terhadap nilai setelah diskon dengan metode sisa terbesar; jumlah alokasi rupiah dijaga tepat sama dengan biaya proses pesanan.
+- Manifest, ikon SVG, dan service worker telah ditambahkan untuk fondasi PWA.
+
+### Batasan implementasi saat ini
+
+Mode multi-produk saat ini menghitung profit dari harga jual yang dimasukkan pengguna; mode tersebut belum mencari harga jual optimal secara otomatis untuk semua SKU dalam satu checkout. Tarif persentase per SKU masih merupakan input manual dan menggunakan basis nilai setelah diskon yang disederhanakan. Profil toko tersimpan, data tarif resmi otomatis, batas maksimum biaya, serta deployment ke Netlify belum dibuat atau diuji.
