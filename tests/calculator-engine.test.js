@@ -718,3 +718,17 @@ test("PPN atas komisi AMS bisa diubah mengikuti invoice atau bukti pungut", () =
   assert.equal(result.affiliateVatFee, 240);
   assert.equal(result.affiliateTotalFee, 2240);
 });
+
+test("panel Biaya marketplace yang tersembunyi benar-benar tidak tampil karena CSS [hidden]", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  assert.match(html, /\[hidden\]\s*\{\s*display:\s*none\s*!important\s*\}/);
+  assert.match(html, /genericFeeFields'\)\.hidden=isShopee/);
+  assert.match(html, /shopeeFeeFields'\)\.hidden=!isShopee/);
+});
+
+test("judul bagian 03 berubah menjadi Biaya Shopee saat profil Shopee dipilih", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  assert.ok(html.includes('id="feeCardHeading"'));
+  assert.ok(html.includes("isShopee?'Biaya Shopee':'Biaya marketplace'"));
+  assert.ok(html.includes("if(!isShopee){"));
+});
