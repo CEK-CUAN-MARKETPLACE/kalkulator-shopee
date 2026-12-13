@@ -88,6 +88,14 @@ Komponen ini tidak boleh dianggap berlaku pada semua pesanan:
 - **Affiliate / AMS:** hanya diterapkan jika transaksi benar-benar teratribusi dan tarif komisi cocok dengan pengaturan produk/toko. Bukan biaya administrasi universal.
 - **Program Hemat Biaya Kirim:** sumber sekunder menyebut contoh Rp520/pesanan sejak 1 Desember 2026, tetapi ketentuan menyatakan biaya dapat berbeda antarpenjual. Aplikasi membiarkan kolom kosong dan meminta nominal yang tampak di rincian akun.
 
+**Affiliate / AMS — ketentuan resmi untuk seller yang berpartisipasi:**
+- Komisi hanya berlaku bagi Pembelian Selesai yang berasal dari tautan Affiliate yang sah/tervalidasi.
+- Nilai Pembelian Selesai Bersih = total nilai Pembelian Selesai dikurangi potongan harga, biaya kirim, voucher dan potongan lain seperti Koin Shopee.
+- Biaya Komisi dihitung sebagai Tarif Komisi × Nilai Pembelian Selesai Bersih.
+- Biaya Komisi dari penjual belum termasuk PPN; penjual membayar komisi beserta PPN kepada Shopee terlebih dahulu.
+- CEK CUAN menyediakan pengurang tambahan dasar AMS per pesanan dan memisahkan komisi dengan PPN. Tarif PPN awal 11% dapat diedit sesuai invoice/bukti pungut. DJP menyebut tarif nominal PPN PMSE 12% dengan DPP 11/12; perlakuan invoice aktual tetap menjadi acuan.
+- Rujukan resmi: https://help.shopee.co.id/portal/4/article/73983 (bagian 4.1–4.2) dan https://pajak.go.id/id/tentang-pajak/digital.
+
 Rujukan sekunder untuk konteks, bukan pengganti ketentuan akun:
 - https://risetika.com/rincian-biaya-admin-shopee/
 - https://labajelas.id/biaya-admin-shopee-terbaru-2026/
