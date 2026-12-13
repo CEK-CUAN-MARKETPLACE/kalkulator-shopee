@@ -22,35 +22,85 @@ Status bukan sinonim dari program promosi. Contoh: Gratis Ongkir XTRA, Growth Xt
 ## 1. Shopee
 
 ### Tipe/status toko
-- **Non-Star**: penjual yang bukan Star, Star+, atau Shopee Mall.
+- **Non-Star**.
 - **Star**.
 - **Star+**.
-- **Shopee Mall**: ketentuan biaya administrasi Mall diatur terpisah dari Star/Star+ dan Non-Star.
+- **Shopee Mall**.
 
-Star dan Star+ berada pada ketentuan biaya administrasi yang sama dalam syarat layanan yang berhasil dibaca; tetap dipisahkan pada profil karena status toko yang ditampilkan penjual berbeda.
+Star dan Star+ menggunakan daftar persentase administrasi yang sama pada syarat layanan yang diperiksa; keduanya tetap dipisahkan sebagai pilihan status toko.
 
-### Pengecualian Non-Star yang perlu dicatat
-Syarat layanan Shopee menyatakan:
-- Jika produk pertama di-upload **sebelum 1 Agustus 2026**, biaya administrasi Non-Star 0% selama jumlah pesanan terselesaikan masih <=50 atau masa sejak upload pertama masih <=6 bulan, mana yang lebih dulu tercapai. Setelah melewati >50 pesanan atau >6 bulan, tarif kategori berlaku.
-- Jika produk pertama di-upload **pada/setelah 1 Agustus 2026**, semua pesanan menggunakan tarif kategori sejak awal menurut tabel yang berlaku.
-- Biaya proses pesanan Rp1.250 per transaksi selesai. Terdapat pembebasan biaya untuk 50 pesanan pertama seumur hidup bagi Non-Star yang upload produk pertama sebelum 1 Agustus 2026, kecuali disepakati lain.
+### Administrasi
+Rumus yang tertulis pada syarat layanan Shopee untuk Non-Star, Star, dan Star+ adalah:
 
-Aplikasi karena itu menyediakan tanggal upload pertama dan jumlah pesanan selesai, bukan hanya dropdown Non-Star.
+`(Harga original produk − potongan/voucher yang ditanggung penjual) × tarif administrasi kategori`.
 
-### Komponen biaya dan program
-- Administrasi per kategori/subkategori; persentase Star/Star+ dan Non-Star yang tercantum dalam syarat layanan adalah 10%, 9,5%, 9%, 8,25%, 6,75%, 6,5%, 5,25%, 4,25%, atau 2,5% menurut kategori. Tabel per kategori tetap harus diambil dari Seller Centre.
-- Shopee Mall memiliki biaya administrasi Mall dan biaya pembayaran di samping biaya proses pesanan; jangan memakai tarif Star/Star+ untuk Mall.
-- Biaya proses pesanan Rp1.250 per transaksi selesai, bukan per SKU.
-- Pre-order: biaya 3% per kuantitas produk pre-order untuk beberapa kategori yang memenuhi ketentuan.
-- Gratis Ongkir XTRA bersifat program opsional/berbasis keikutsertaan dan menggunakan tarif kategori terpisah. Maksimum biaya yang tercantum: Rp60.000 per kuantitas untuk ukuran biasa dan Rp80.000 untuk ukuran khusus; efektif 1 Desember 2026 untuk Non-Mall dan 1 Januari 2027 untuk Mall.
-- Promo XTRA, Shopee Live XTRA, Shopee Video XTRA, SPayLater XTRA, affiliate/AMS dan program promosi lain harus dicatat terpisah berdasarkan program yang diaktifkan dan rincian transaksi. Komisi affiliate bukan tarif administrasi umum seluruh order.
+Daftar tarif Non-Star/Star/Star+ yang tercantum pada syarat resmi adalah 10%, 9,5%, 9%, 8,25%, 6,75%, 6,5%, 5,25%, 4,25%, dan 2,5% bergantung subkategori. Shopee Mall memiliki tabel terpisah. Tabel Seller Education Hub kategori/subkategori (artikel 15965) tidak dapat dibaca penuh melalui peramban riset; oleh karena itu aplikasi tidak memilih tarif otomatis dari kategori besar. Pengguna memasukkan tarif yang tampil untuk subkategori tepat di Seller Centre.
 
-Sumber resmi:
-- Syarat Layanan Shopee, bagian biaya penjual: https://help.shopee.co.id/portal/4/article/71187-Syarat-Layanan-Shopee
-- Program Gratis Ongkir XTRA: https://help.shopee.co.id/portal/4/article/71196
-- Syarat Layanan Shopee Mall: https://help.shopee.co.id/portal/4/article/71190
+**Pengecualian Non-Star:** syarat layanan memuat 0% untuk seller yang upload produk pertama sebelum 1 Agustus 2026 dan masih berada dalam masa/pesanan awal (ambang 50 pesanan atau 6 bulan, mana yang tercapai lebih dahulu). Pada aplikasi, pengecualian hanya dipakai jika tanggal upload dan jumlah pesanan terisi serta kedua ambang belum terlampaui. Ini merupakan penerapan operasional dari ketentuan “mana yang lebih dulu”; bila data akun berbeda, gunakan tarif aktual pada rincian pesanan.
+
+### Biaya Pembayaran Shopee Mall
+- Tarif pada syarat layanan Mall: **1,8%**.
+- Basis: harga original produk dikurangi diskon/voucher Mall yang ditanggung penjual.
+- Batas maksimum: **Rp50.000 per kuantitas produk**.
+- Tidak berlaku untuk Non-Star, Star, atau Star+.
+- Biaya ini terpisah dari administrasi Mall, biaya proses, dan program opsional.
+
+### Biaya proses pesanan
+- **Rp1.250 per transaksi selesai**, bukan per SKU/unit.
+- Pengecualian: 50 pesanan pertama seumur hidup untuk Non-Star yang upload produk pertama sebelum 1 Agustus 2026, kecuali disepakati lain.
+- Aplikasi mengurangi biaya ini menjadi Rp0 hanya bila status Non-Star, tanggal upload sebelum cut-off, dan jumlah pesanan sebelumnya masih di bawah 50. Isian jumlah pesanan harus menunjukkan pesanan selesai sebelum transaksi yang sedang disimulasikan.
+
+### Gratis Ongkir XTRA — program opsional
+Rumus resmi: (harga original produk − potongan/voucher yang ditanggung peserta) × tarif kategori. Ini biaya tambahan di luar administrasi.
+
+**Perubahan periode:**
+- Non-Mall (Non-Star, Star, Star+): tarif dan batas baru efektif **1 Desember 2026**.
+- Shopee Mall: tarif dan batas baru efektif **1 Januari 2027**.
+- Tarif lama untuk produk ukuran biasa menurut kelas A–H: 1%, 2%, 3,5%, 5,5%, 6%, 6,5%, 7,5%, 8%.
+- Tarif lama untuk ukuran khusus A–H: 2,5%, 3,5%, 5%, 7%, 7,5%, 8%, 9%, 9,5%.
+- Tarif baru ukuran biasa A–H: **1,5%, 5%, 6,5%, 8,5%, 9%, 9,5%, 10,5%, 11%**.
+- Tarif baru ukuran khusus A–H: **3,5%, 7%, 8,5%, 10,5%, 11%, 11,5%, 12,5%, 13%**.
+- Batas lama: Rp40.000 (biasa) / Rp60.000 (khusus) per kuantitas.
+- Batas baru: **Rp60.000 (biasa) / Rp80.000 (khusus) per kuantitas**.
+
+Kelas kategori tetap harus dipilih dari informasi subkategori Seller Centre; aplikasi tidak menebak kelas dari kategori besar. Ukuran biasa/khusus juga dipilih manual berdasarkan ketentuan berat/dimensi/volume akun.
+
+Catatan akses sumber: halaman bantuan resmi 71196-1 mengonfirmasi tanggal efektif dan batas baru, tetapi tabel tarif persentase A–H yang ditautkan melalui Seller Education Hub tidak terbaca langsung oleh browser riset. Angka kelas A–H di aplikasi merupakan referensi yang dicocokkan dari beberapa publikasi industri yang merujuk pembaruan Seller Education Hub 16 November 2026; konfirmasi kelas dan persentase di Seller Centre tetap wajib.
+
+### Promo XTRA dan Promo XTRA+
+Kedua program merupakan biaya tambahan di luar biaya administrasi dan hanya untuk seller yang diundang/terkonfirmasi ikut.
+
+- **Promo XTRA:** 4,5% dari harga original produk dikurangi diskon/voucher yang ditanggung penjual; maksimum Rp60.000 per kuantitas produk.
+- **Promo XTRA+:** 6,5% dari basis harga yang sama; maksimum Rp80.000 per kuantitas produk.
+- Program XTRA dan XTRA+ dipilih sebagai satu opsi dalam aplikasi agar tidak terhitung ganda tanpa sengaja.
+
+### Pre-order dan biaya program lain
+- Syarat layanan menyebut biaya Pre-order **3% per kuantitas** untuk produk Pre-order dalam kategori tertentu.
+- Daftar kategori serta basis rinci Pre-order berada di artikel Seller Education Hub 26517, yang tidak terbaca penuh pada riset publik.
+- Untuk simulasi saat ini, aplikasi memperkirakan 3% dari nilai produk setelah diskon. Ini ditandai sebagai estimasi; cocokkan dengan rincian penghasilan sebelum digunakan untuk keputusan harga.
+- Shopee Live/Video XTRA, SPayLater XTRA, affiliate/AMS, Hemat Biaya Kirim, dan biaya lain dimasukkan sebagai nominal manual per unit/per pesanan berdasarkan laporan akun. Biaya Hemat Biaya Kirim secara resmi dapat bervariasi antarpenjual, sehingga tidak diberi angka default tetap.
+
+### Implementasi mesin hitung Shopee
+1. Administrasi: persentase manual dari subkategori, memakai harga jual setelah diskon/voucher penjual.
+2. Biaya Pembayaran Mall: 1,8%, capped Rp50.000/unit, hanya Mall.
+3. Gratis Ongkir XTRA: kelas A–H dan ukuran biasa/khusus; tarif serta cap berubah menurut tanggal transaksi dan status Mall/Non-Mall.
+4. Promo XTRA atau XTRA+: dipilih satu; tarif dan cap diterapkan per kuantitas.
+5. Pre-order: 3% estimasi pada nilai setelah diskon, hanya jika pengguna menandai kategori memenuhi syarat.
+6. Biaya proses: sekali per transaksi, dengan pengecualian 50 pesanan pertama Non-Star yang memenuhi syarat.
+7. Biaya program lain: input aktual per unit dan/atau per pesanan.
+
+PPh Pasal 22 marketplace ditampilkan sebagai catatan pajak terpisah dan tidak dijumlahkan ke biaya platform.
+
+### Sumber resmi Shopee
+- Syarat Layanan Shopee, bagian 19 Biaya bagi Penjual: https://help.shopee.co.id/portal/4/article/71187-Syarat-Layanan-Shopee
+- Persyaratan Layanan Shopee Mall, bagian 5.3–5.7: https://help.shopee.co.id/portal/4/article/71190
+- Syarat Program Gratis Ongkir XTRA, termasuk periode perubahan batas: https://help.shopee.co.id/portal/4/article/71196-1
+- Syarat Program Promo XTRA (4,5%, cap Rp60.000): https://help.shopee.co.id/portal/4/article/71223-Syarat%20dan%20Ketentuan%20Program%20Promo%20Xtra
+- Syarat Program Promo XTRA+ (6,5%, cap Rp80.000): https://help.shopee.co.id/portal/4/article/196507
 - Tabel kategori administrasi: https://seller.shopee.co.id/edu/article/15965
-- Program Gratis Ongkir XTRA: https://seller.shopee.co.id/edu/article/7216
+- Program Pre-order: https://seller.shopee.co.id/edu/article/26517
+- Gratis Ongkir XTRA dan tabel kelas: https://seller.shopee.co.id/edu/article/7216
+- Program Hemat Biaya Kirim: https://help.shopee.co.id/portal/4/article/149586-Syarat-dan-Ketentuan-Layanan%3A-Program-Hemat-Biaya-Kirim
 
 ---
 
