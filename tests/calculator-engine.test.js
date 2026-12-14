@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
-const { calculateSingleProduct, allocateOrderFee, calculateMultiProductOrder, calculateShopeeSingleProduct, calculateShopeeAtPrice, getShopeeXtraRule } = require("../calculator-engine.js");
+const { calculateSingleProduct, allocateOrderFee, calculateMultiProductOrder, calculateShopeeSingleProduct, calculateShopeeAtPrice, getShopeeXtraRule, validateMarketplaceFeeSchedule } = require("../calculator-engine.js");
 
 test("kalkulasi dasar mencapai target setelah pembulatan", () => {
   const result = calculateSingleProduct({
@@ -724,4 +724,89 @@ test("Cloudflare Worker config matches CEK CUAN project name and serves dist ass
   assert.equal(config.assets.directory, "./dist");
   assert.equal(config.compatibility_date, "2026-12-14");
   assert.equal(fs.existsSync(path.join(root, "scripts/build.js")), true);
+});
+
+test("TikTok Shop/Tokopedia tetap memakai input tarif berjalan untuk transaksi sampai 21 Desember 2026", () => {
+  const result = validateMarketplaceFeeSchedule({
+    platform: "TikTok Shop",
+    transactionDate: "2026-12-21",
+    newScheduleConfirmed: false
+  });
+  assert.equal(result.required, false);
+  assert.equal(result.effectiveFrom, "2026-12-22");
+});
+
+test("TikTok Shop/Tokopedia menolak tarif lama untuk transaksi mulai 22 Desember 2026", () => {
+  assert.throws(() => validateMarketplaceFeeSchedule({
+    platform: "Tokopedia",
+    transactionDate: "2026-12-22",
+    newScheduleConfirmed: false,
+    rateEffectiveDate: "2026-05-18",
+    rateCheckedDate: "2026-12-14",
+    rateSource: "Seller Center"
+  }), /tarif baru Komisi Platform/);
+});
+
+test("tarif pasca 22 Desember wajib punya tanggal berlaku, tanggal periksa, dan sumber", () => {
+  const base = {
+    platform: "TikTok Shop",
+    transactionDate: "2026-12-22",
+    newScheduleConfirmed: true,
+    rateEffectiveDate: "2026-05-18",
+    rateCheckedDate: "2026-12-22",
+    rateSource: "Seller Center"
+  };
+  assert.throws(() => validateMarketplaceFeeSchedule(base), /tanggal berlaku tarif baru/);
+  assert.throws(() => validateMarketplaceFeeSchedule({
+    ...base, rateEffectiveDate: "2026-12-22", rateCheckedDate: "2026-12-14"
+  }), /Tanggal pemeriksaan tarif baru/);
+  assert.throws(() => validateMarketplaceFeeSchedule({
+    ...base, rateEffectiveDate: "2026-12-22", rateCheckedDate: "2026-12-22", rateSource: ""
+  }), /sumber tarif baru/);
+});
+
+test("tarif pasca 22 Desember diterima hanya setelah konfirmasi dan tanggal sumber sesuai", () => {
+  const result = validateMarketplaceFeeSchedule({
+    platform: "Tokopedia",
+    transactionDate: "2026-12-23",
+    newScheduleConfirmed: true,
+    rateEffectiveDate: "2026-12-22",
+    rateCheckedDate: "2026-12-22",
+    rateSource: "Seller Center > Biaya Penjual"
+  });
+  assert.equal(result.required, true);
+  assert.equal(result.effectiveFrom, "2026-12-22");
+  assert.equal(result.effectiveDate, "2026-12-22");
+  assert.equal(result.checkedDate, "2026-12-22");
+});
+
+test("tanggal pemeriksaan tarif tidak boleh melewati tanggal transaksi yang dihitung", () => {
+  assert.throws(() => validateMarketplaceFeeSchedule({
+    platform: "TikTok Shop",
+    transactionDate: "2026-12-22",
+    newScheduleConfirmed: true,
+    rateEffectiveDate: "2026-12-22",
+    rateCheckedDate: "2026-12-23",
+    rateSource: "Seller Center"
+  }), /tidak boleh melewati tanggal transaksi/);
+});
+
+test("pagar jadwal 22 Desember hanya diterapkan ke TikTok Shop dan Tokopedia", () => {
+  const result = validateMarketplaceFeeSchedule({
+    platform: "Shopee",
+    transactionDate: "2026-12-22",
+    newScheduleConfirmed: false
+  });
+  assert.equal(result.required, false);
+});
+
+test("antarmuka mewajibkan tanggal transaksi dan konfirmasi tarif baru pasca 22 Desember", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  assert.ok(html.includes('id="marketplaceTransactionDate"'));
+  assert.ok(html.includes("tiktokNewScheduleConfirmed"));
+  assert.ok(html.includes("tokopediaNewScheduleConfirmed"));
+  assert.ok(html.includes("validateMarketplaceFeeSchedule"));
+  assert.ok(html.includes("rateEffectiveDate:$('profileEffectiveDate').value"));
+  assert.ok(html.includes("rateCheckedDate:$('profileCheckedDate').value"));
+  assert.ok(html.includes("rateSource:$('profileSource').value"));
 });
