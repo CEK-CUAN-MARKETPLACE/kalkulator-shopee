@@ -398,7 +398,7 @@ function selectedFees(){
  if(market==="Shopee"){
   var exempt=s==="Non-Star"&&toggleValue("nonStarExempt");
   addFee(fees,"Administrasi",exempt?0:base,null,"item");
-  if(!exempt)fixed+=1250;
+  if(!exempt){fixed+=1250;fixedLines.push({name:"Biaya proses pesanan Shopee",amount:1250});}
   if(s==="Shopee Mall")addFee(fees,"Biaya Pembayaran Mall",1.8,50000,"item");
   if(toggleValue("optGox")){
    var goxRate,sp=$("goxSize")?$("goxSize").value:"standard";
@@ -416,7 +416,7 @@ function selectedFees(){
    if($("preorderCategoryConfirmed")&&$("preorderCategoryConfirmed").checked)addFee(fees,"Layanan Pre-order",3,null,"item");
    else{missing=true;notes.push("Biaya Pre-order belum dihitung: konfirmasi kelayakan kategori terlebih dahulu karena ada kategori yang dikecualikan.");}
   }
-  if(toggleValue("optShipSavings"))fixed+=520;
+  if(toggleValue("optShipSavings")){fixed+=520;fixedLines.push({name:"Program Hemat Biaya Kirim",amount:520});}
   if(toggleValue("optAffiliate")){
    var ar=$("affiliateRate")?Number($("affiliateRate").value):NaN;
    if(!Number.isFinite(ar)){missing=true;notes.push("Isi komisi AMS yang diatur toko agar biaya affiliate dapat dihitung.");}
@@ -431,7 +431,7 @@ function selectedFees(){
    missing=true;notes.push("Cluster komisi dinamis untuk subkategori ini belum dipetakan.");
   }else addFee(fees,"Komisi dinamis resmi",r.dynamic_commission_pct,60000,"item");
   if(toggleValue("ttFirst50"))notes.push("Rebate biaya proses 50 pesanan pertama dipilih; rebate diberikan akhir bulan.");
-  else fixed+=1250;
+  else{fixed+=1250;fixedLines.push({name:"Biaya pemrosesan pesanan",amount:1250});}
   if(s==="Mall")addFee(fees,"Biaya layanan Mall",1.8,50000,"item");
   if(toggleValue("optPreorder"))addFee(fees,"Biaya Pre-order",3,null,"item");
   if(toggleValue("optGrowthXtra")){
@@ -482,13 +482,13 @@ function selectedFees(){
      else shipFee=shipData.fees_rp[wi];
     }
     if(shipFee===null||shipFee===undefined){missing=true;notes.push("Rute/layanan/berat ini belum memiliki rate card estimate.");}
-    else{fixed+=shipFee;notes.push("Biaya logistik menggunakan rate-card referensi (estimasi), settlement aktual dapat berbeda.");}
+    else{fixed+=shipFee;fixedLines.push({name:"Biaya logistik "+shipService,amount:shipFee});notes.push("Biaya logistik menggunakan rate-card referensi (estimasi), settlement aktual dapat berbeda.");}
    }else{missing=true;notes.push("Rute logistik tidak ditemukan pada rate card.");}
   }
   notes.push("Platform Commission Savings GMV Max/Growth Xtra belum diterapkan otomatis; rate final bergantung pada kondisi akun dan aktivitas toko.");
  }else if(market==="Lazada"){
   missing=true;
-  fixed=toggleValue("lazadaOver90")?1250:0;
+  fixed=toggleValue("lazadaOver90")?1250:0;if(fixed)fixedLines.push({name:"Biaya proses pesanan Lazada",amount:1250});
   if(toggleValue("optGox"))notes.push("Free Shipping Max dipilih: tarif persis kategori pasca pembaruan 7 Desember belum tersedia.");
   notes.push("Komisi per 43 kategori berupa rentang; tarif tepat subkategori dan LazMall belum diperoleh.");
  }else{
@@ -552,6 +552,7 @@ function feeAmounts(price){
   lines.push({name:f.name,rate:f.rate,amount:amount*qty});
  });
  if(selection.itemFixed>0){perItem+=selection.itemFixed;lines.push({name:"FBB (nominal per item)",rate:null,amount:selection.itemFixed*qty});}
+ (selection.fixedLines||[]).forEach(function(line){lines.push({name:line.name,rate:null,amount:line.amount});});
  var total=perItem*qty+selection.fixed;
  var net=Math.max(0,price-n("discount"))*qty-total;
  return {selection:selection,lines:lines,perItem:perItem,total:total,fixed:selection.fixed,net:net,totalPercent:totalPercent};
