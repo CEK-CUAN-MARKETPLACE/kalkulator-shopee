@@ -393,7 +393,7 @@ function collectFees(){
   if(fixedVal>0)fixed+=fixedVal;
  });
  if(adjustment>0){
-  const i=lines.findIndex(x=>x.name==="platform"||x.name==="admin");
+  const i=lines.findIndex(x=>x.name==="Tarif kategori" && (market==="TikTok Shop"||market==="Tokopedia"));
   if(i>=0)lines[i].rate=Math.max(0,lines[i].rate-adjustment);
  }
  return {lines,fixed,qty};
@@ -460,7 +460,12 @@ function clearResults(){
 }
 $("market").addEventListener("change",render);
 $("seller").addEventListener("change",render);
-$("channel").addEventListener("change",render);
+$("channel").addEventListener("change",()=>{
+ if($("market").value==="Blibli"){
+  $("requiredNote").textContent=$("channel").value==="Instore"?"Channel Instore aktif. Tarif harus mengikuti baris Instore di portal kontrak Blibli.":"Channel Online aktif. Tarif harus mengikuti baris Online untuk tipe seller yang dipilih.";
+  clearResults();
+ }
+});
 $("optionalFees").addEventListener("change",e=>{
  const toggle=e.target.closest("[data-opt]");
  if(!toggle)return;
@@ -475,7 +480,8 @@ $("reset").addEventListener("click",()=>{
  $("baseRate").value="";$("categoryName").value="";
  document.querySelectorAll("[data-opt]").forEach(x=>x.checked=false);
  document.querySelectorAll(".optional-fields").forEach(x=>x.hidden=true);
- render();
+ document.querySelectorAll("[data-fee-input]").forEach(x=>x.value="");
+ render(false);
 });
 render();
 </script>
