@@ -284,10 +284,11 @@ function renderFees(){
    makeToggle("optPromoPlus","Promo XTRA+","6,5%; maksimum Rp80.000 per kuantitas.")+
    makeToggle("optLive","Shopee Live XTRA","3%, atau 2% saat ikut Promo XTRA/XTRA+; maksimum Rp20.000.")+
    makeToggle("optVideo","Shopee Video XTRA","3%, atau 2% saat ikut Promo XTRA/XTRA+; maksimum Rp20.000.")+
-   makeToggle("optPreorder","Produk Pre-order","3% per kuantitas untuk kategori yang dikenai biaya.")+
+   makeToggle("optPreorder","Produk Pre-order","3% per kuantitas; hanya untuk kategori yang dikenai biaya.")+
    makeToggle("optShipSavings","Hemat Biaya Kirim","Rp520 per pesanan; hanya jika ikut program.")+
    makeToggle("optAffiliate","Komisi Affiliate / AMS","Komisi diatur penjual. Tarif akun sendiri diperlukan.");
   optHtml+='<div class="subfields" id="goxFields" hidden><div class="field"><label for="goxSize">Ukuran produk</label><select id="goxSize"><option value="standard">Ukuran biasa</option><option value="special">Ukuran khusus</option></select></div></div>';
+  optHtml+='<div class="subfields" id="preorderFields" hidden><label class="toggle"><input type="checkbox" id="preorderCategoryConfirmed"><span><b>Saya sudah memastikan kategori produk dikenai biaya Pre-order</b><small>Daftar pengecualian kategori belum seluruhnya direkonsiliasi. Tanpa konfirmasi ini, biaya Pre-order tidak dihitung.</small></span></label></div>';
   optHtml+='<div class="subfields" id="affiliateFields" hidden><div class="field"><label for="affiliateRate">Komisi AMS yang diatur toko (%)</label><input id="affiliateRate" type="number" min="0" max="100" step="0.1" placeholder="Masukkan sesuai Seller Centre"><div class="hint">Hanya satu tarif khusus akun yang perlu dimasukkan. Tidak ada angka default dari marketplace.</div></div></div>';
  }else if(market==="TikTok Shop"||market==="Tokopedia"){
   var base=s==="Mall"?r.commission_mall_pct:r.commission_marketplace_pct;
@@ -342,12 +343,12 @@ function hookOptionals(){
  var ids=["optGox","optPromo","optPromoPlus","optLive","optVideo","optPreorder","optShipSavings","optAffiliate","optVoucher","optShipping","optFbb","optPayment"];
  ids.forEach(function(id){
   if($(id))$(id).addEventListener("change",function(){
-   var map={optGox:"goxFields",optAffiliate:"affiliateFields",optFbb:"fbbFields",optPayment:"paymentFields"};
+   var map={optGox:"goxFields",optPreorder:"preorderFields",optAffiliate:"affiliateFields",optFbb:"fbbFields",optPayment:"paymentFields"};
    if(map[id]&&$(map[id]))$(map[id]).hidden=!$(id).checked;
    applyEligibility();calculate();
   });
  });
- ["affiliateRate","goxSize","fbbSize","paymentType"].forEach(function(id){if($(id))$(id).addEventListener("input",calculate);});
+ ["affiliateRate","goxSize","fbbSize","paymentType","preorderCategoryConfirmed","lazadaOver90"].forEach(function(id){if($(id))$(id).addEventListener("input",calculate);});
  if($("nonStarExempt"))$("nonStarExempt").addEventListener("change",function(){applyEligibility();calculate();});
 }
 function applyEligibility(){
@@ -384,7 +385,10 @@ function selectedFees(){
   if(toggleValue("optPromoPlus"))addFee(fees,"Promo XTRA+",6.5,80000,"item");
   if(toggleValue("optLive"))addFee(fees,"Shopee Live XTRA",(toggleValue("optPromo")||toggleValue("optPromoPlus"))?2:3,20000,"item");
   if(toggleValue("optVideo"))addFee(fees,"Shopee Video XTRA",(toggleValue("optPromo")||toggleValue("optPromoPlus"))?2:3,20000,"item");
-  if(toggleValue("optPreorder"))addFee(fees,"Layanan Pre-order",3,null,"item");
+  if(toggleValue("optPreorder")){
+   if($("preorderCategoryConfirmed")&&$("preorderCategoryConfirmed").checked)addFee(fees,"Layanan Pre-order",3,null,"item");
+   else{missing=true;notes.push("Biaya Pre-order belum dihitung: konfirmasi kelayakan kategori terlebih dahulu karena ada kategori yang dikecualikan.");}
+  }
   if(toggleValue("optShipSavings"))fixed+=520;
   if(toggleValue("optAffiliate")){
    var ar=$("affiliateRate")?Number($("affiliateRate").value):NaN;
@@ -507,7 +511,7 @@ function calculate(){
  rows+="<tr><td><b>Uang bersih diterima</b></td><td><b>"+currency(out.fees.net)+"</b></td></tr>";
  $("resultRows").innerHTML=rows;
  $("calcNote").className="note";
- $("calcNote").textContent="Harga jual dihitung per unit; potongan dan profit dihitung untuk "+Math.max(1,Math.floor(n("qty")||1))+" unit dalam satu pesanan. Diskon seller sudah dipisahkan dari komisi platform. "+(fs.notes.join(" "));
+ $("calcNote").textContent="Harga jual dihitung per unit; potongan dan profit dihitung untuk "+Math.max(1,Math.floor(n("qty")||1))+" unit dalam satu pesanan. Diskon seller sudah dipisahkan dari komisi platform. PPh 22 tidak ditambahkan sebagai biaya marketplace. "+(fs.notes.join(" "));
 }
 function clearOutput(){
  $("price").textContent="—";$("profit").textContent="—";$("rate").textContent="—";$("fixed").textContent="—";$("calcStatus").textContent="Belum dihitung";$("calcStatus").className="badge";
@@ -517,7 +521,7 @@ function clearOutput(){
 function renderCoverage(){
  var c=db.metadata.coverage;
  $("dbSummary").innerHTML='<div class="db-chip"><b>'+c.shopee_public_category_rows+'</b><small>baris Shopee publik</small></div><div class="db-chip"><b>'+c.tiktok_tokopedia_public_category_rows+'</b><small>baris TikTok/Tokopedia publik · target resmi 1.105</small></div><div class="db-chip"><b>'+c.lazada_public_category_bands+'</b><small>rentang kategori Lazada</small></div><div class="db-chip"><b>'+c.blibli_categories+'</b><small>kategori induk Blibli</small></div>';
- $("dbNote").textContent="Dataset riset masih belum lengkap: Shopee perlu rekonsiliasi 334 baris terhadap tabel resmi; TikTok/Tokopedia masih kurang 447 baris dari lampiran 1.105; Lazada belum ada tarif subkategori pasca pembaruan Desember; Blibli memiliki kategori Online yang perlu subkategori. Kategori yang tidak pasti tidak akan menghasilkan harga jual.";
+ $("dbNote").textContent="Dataset riset belum lengkap: katalog Shopee menyebut 356 pilihan, sedangkan tabel tarif yang berhasil diimpor 334 baris; TikTok/Tokopedia masih kurang 447 baris dari lampiran resmi 1.105; Lazada belum ada tarif subkategori pasca pembaruan Desember; Blibli memiliki kategori Online yang memerlukan subkategori. Kategori yang tidak pasti tidak akan menghasilkan harga jual.";
  $("dbSources").innerHTML='Sumber: <a href="'+db.metadata.sources.shopee.official_admin+'" target="_blank">Shopee</a> · <a href="'+db.metadata.sources.tiktok_tokopedia.official_commission+'" target="_blank">TikTok Shop/Tokopedia</a> · <a href="'+db.metadata.sources.lazada.official_fee_summary+'" target="_blank">Lazada</a> · <a href="'+db.metadata.sources.blibli.official_contract+'" target="_blank">Blibli</a>';
 }
 function renderCategoryCount(){$("categoryCount").textContent=categoryCount().toLocaleString("id-ID")+" entri data";}
