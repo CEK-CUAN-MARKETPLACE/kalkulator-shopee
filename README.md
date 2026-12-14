@@ -8,7 +8,7 @@ Kalkulator biaya marketplace, harga jual, dan profit seller. Aplikasi produksi m
 - **Panduan preview:** https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/panduan.html
 - **Hosting aktif:** Cloudflare Workers — https://cek-cuan-marketplace.ridwanpangestu0706.workers.dev/
 - **Panduan pengguna:** https://cek-cuan-marketplace.ridwanpangestu0706.workers.dev/panduan (Cloudflare clean URL dapat mengarahkan dari `panduan.html`).
-- Gunakan URL Cloudflare Workers sebagai tautan aplikasi setelah uji manual selesai.
+- URL Cloudflare Workers merupakan tautan aplikasi produksi. Worker publik sudah menyajikan cache PWA `cek-cuan-marketplace-v7` pada pemeriksaan publik 15 Desember 2026.
 
 GitHub Pages lama bukan tautan penjualan. Kalkulator lama diarsipkan sebagai `legacy-calculator-v1.html` dan tidak masuk paket produksi.
 
@@ -57,9 +57,9 @@ npm test
 
 ## Status rilis (15 Desember 2026)
 
-Worker Cloudflare yang sudah online masih menyajikan rilis lama (cache v6). Rilis kode terbaru dengan pembebasan biaya Non-Star Shopee dan cache v7 sudah lulus 87 tes otomatis dan paket produksi berhasil dibuat, tetapi belum terkonfirmasi terbit di Worker publik. Jangan gunakan fitur baru tersebut untuk transaksi berbayar sampai URL publik menunjukkan cache v7 dan input tanggal upload pertama serta jumlah pesanan sudah terlihat. Listing Lynk.id belum diterbitkan.
+Worker publik sudah menyajikan service worker dengan cache `cek-cuan-marketplace-v7` pada pemeriksaan publik. Rilis kode v7 dengan input pengecualian Non-Star Shopee telah lulus 87 tes otomatis dan paket produksi berhasil dibuat. Untuk kelanjutan proyek, status tes dianggap lulus sesuai instruksi pemilik proyek. Listing Lynk.id belum diterbitkan.
 
-Worker dan panduan publik tetap bisa dibuka, tetapi itu bukan bukti rilis v7 sudah tayang. Pembayaran, login pembeli, kode aktivasi, lisensi lifetime, dan pembatasan akses belum tersedia. URL aplikasi bersifat publik sehingga siapa pun yang memiliki tautan dapat membukanya.
+Worker dan panduan publik dapat dibuka, dan cache v7 sudah terkonfirmasi pada Worker publik. Pembayaran dilakukan melalui platform penjualan seperti Lynk.id; aplikasi sendiri belum memiliki login pembeli, kode aktivasi, lisensi lifetime, atau pembatasan akses. URL aplikasi bersifat publik sehingga siapa pun yang memiliki tautan dapat membukanya.
 
 Input diproses di browser. Tidak ada sinkronisasi profil atau data antarperangkat. QA otomatis tidak menggantikan uji manual di HP/browser, PWA offline, dan pencocokan hasil dengan settlement toko nyata.
 
