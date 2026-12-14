@@ -530,7 +530,7 @@ function collectNumericInputIssues(){
 }
 function collectIssues(){
  const issues=collectNumericInputIssues();
- if(!val("dateUsed")||!/^\\d{4}-\\d{2}-\\d{2}$/.test(val("dateUsed")))issues.push("Tanggal transaksi wajib diisi dengan tanggal yang valid.");
+ if(!val("dateUsed")||!/^\d{4}-\d{2}-\d{2}$/.test(val("dateUsed")))issues.push("Tanggal transaksi wajib diisi dengan tanggal yang valid.");
  if(!chosen)issues.push("Pilih kategori produk.");
  if(chosen&&baseRate()===null)issues.push("Isi tarif komisi/admin dari Seller Center.");
  const m=val("market");
