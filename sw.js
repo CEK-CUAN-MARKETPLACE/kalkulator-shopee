@@ -3,10 +3,10 @@ const APP_SHELL = [
   "./",
   "./index.html",
   "./preview-v2.html",
-  "./panduan.html",
   "./manifest.webmanifest",
   "./assets/icon.svg",
   "./marketplace-fees-2026-11-25.json",
+  "./data/fee-database-status-2026-12-14.json",
   "./data/shopee-supplemental-categories-secondary-2026-12-14.json",
   "./data/tiktok-tokopedia-platform-commission-official-2026-05-18.json",
   "./data/tiktok-tokopedia-dynamic-commission-2026-09-16.json"
