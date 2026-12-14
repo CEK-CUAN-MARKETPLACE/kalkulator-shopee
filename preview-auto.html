@@ -122,7 +122,11 @@ function update(){
   Blibli:"Komisi dibedakan menurut kategori, tipe seller, dan channel Online/Instore."
  })[m];
  $("rules").innerHTML=m==="Shopee"?
-  '<div class="grid"><label class="check"><input id="exAdmin" type="checkbox">Non-Star: memenuhi ketentuan pembebasan biaya administrasi (upload pertama sebelum 1 Agustus 2026; batas 50 pesanan / 6 bulan).</label><label class="check"><input id="exProcess" type="checkbox">Non-Star: masih memenuhi pembebasan biaya proses 50 pesanan pertama.</label><div class="note full" style="grid-column:1/-1">Shopee Mall: tambahan biaya pembayaran 1,8%, maksimum Rp50.000 per kuantitas. Kolom ini tidak berlaku untuk Non-Star / Star / Star+.</div></div>':
+  (s.value==="Non-Star"
+   ?'<div class="grid"><label class="check"><input id="exAdmin" type="checkbox">Saya memenuhi pembebasan biaya administrasi Non-Star (produk pertama diunggah sebelum 1 Agustus 2026; batas 50 pesanan atau 6 bulan).</label><label class="check"><input id="exProcess" type="checkbox">Saya masih memenuhi pembebasan biaya proses 50 pesanan pertama Non-Star.</label></div><div class="note">Konfirmasi hanya jika benar-benar memenuhi syarat akun. Biaya Mall tidak berlaku untuk Non-Star.</div>'
+   :s.value==="Shopee Mall"
+    ?'<div class="note">Shopee Mall dipilih. Biaya Pembayaran Mall 1,8% (maks. Rp50.000 per kuantitas) akan dihitung otomatis. Tarif administrasi menggunakan kolom Mall.</div>'
+    :'<div class="note">Status '+s.value+' dipilih. Tarif administrasi Non-Mall diisi otomatis sesuai subkategori. Tidak ada biaya khusus Shopee Mall atau pengecualian Non-Star di form ini.</div>'):
   m==="TikTok Shop"||m==="Tokopedia"?
   '<div class="note warn">Mall: biaya layanan 1,8% (maksimum Rp50.000 per produk) dan biaya pemrosesan Rp1.250 per pesanan terkirim. Komisi per kategori dan komisi dinamis menunggu impor lampiran 1.105 subkategori.</div>':
   m==="Lazada"?
