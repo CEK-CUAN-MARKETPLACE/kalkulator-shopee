@@ -80,7 +80,8 @@ Input dihitung di browser. Tidak ada sinkronisasi profil antarperangkat. Hasil m
 - **Jangan gunakan GitHub Pages sebagai tautan penjualan komersial.** URL GitHub Pages yang ada hanya preview teknis sementara.
 - **Hosting aktif:** Cloudflare Workers Free pada subdomain `workers.dev`. Tidak perlu domain berbayar. Penggunaan mengikuti batas akun Cloudflare Free.
 - **Status rilis:** Worker publik sudah merespons service worker dengan cache `cek-cuan-marketplace-v7` pada pemeriksaan publik 15 Desember 2026. Ini memastikan versi cache publik sudah v7; bukan bukti bahwa setiap alur transaksi dan settlement telah diverifikasi secara independen.
-- **Paket Lynk.id:** pilih Basic/Free (Rp0/bulan), bukan Pro. Pricing resmi saat diperiksa 15 Desember 2026 mencantumkan biaya transaksi Basic 5% dan biaya penarikan Rp5.000. Periksa ulang harga dan ketentuan sebelum listing diterbitkan: https://check-status.lynk.id/pricing
+- **Paket Lynk.id:** gunakan Basic/Free (Rp0/bulan), bukan Pro berbayar. Halaman harga resmi saat diperiksa 15 Desember 2026 mencantumkan biaya transaksi Basic 5% dan biaya penarikan Rp5.000 per permintaan; ketentuan resmi juga mencantumkan minimum penarikan Rp100.000. Periksa kembali di dashboard sebelum listing: https://www.lynk.id/pricing dan https://www.lynk.id/terms/.
+- **Simulasi hasil setelah fee transaksi 5% (belum dikurangi biaya penarikan):** harga promo Rp29.000 → sekitar Rp27.550; harga normal Rp49.000 → sekitar Rp46.550. Biaya penarikan Rp5.000 berlaku per permintaan pencairan, bukan per order.
 - **Harga:** isi harga jual dan harga promo yang diputuskan sebelum menerbitkan. Jangan biarkan placeholder tampil.
 - **Preview:** uji halaman produk dan kedua tautan dari mode incognito sebelum dibagikan.
 
