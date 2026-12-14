@@ -272,3 +272,17 @@ Perbaikan:
 - Catatan Shopee di bagian 03 tidak lagi menyatakan seluruh komponen dihitung dengan satu basis yang sama.
 
 Validasi CI pada commit `7252374c210013678ccb5b28abd32e469d0a0fc6`: `npm run build` berhasil, `npm test` berhasil, **67 tes lulus, 0 gagal**. Pengujian visual lintas browser/HP, PWA/offline, dan rekonsiliasi settlement transaksi riil tetap diperlukan sebelum rilis produksi.
+
+## QA publikasi V2 — 14 Desember 2026
+
+Pemeriksaan publik dilakukan dengan cache-buster agar halaman lama yang tersimpan tidak tertukar dengan versi aktif:
+- Halaman utama `/`, `index.html`, dan alias `preview-v2.html` mengembalikan susunan CEK CUAN MARKETPLACE V2 yang sama.
+- Lima file database (database utama, metadata status, tambahan kategori Shopee manual-only, tarif Platform TikTok/Tokopedia, dan Komisi Dinamis) berhasil diambil dari alamat publik.
+- `manifest.webmanifest` tersedia di alamat publik. Ikon SVG tersedia dalam source dan termasuk daftar file wajib build.
+- GitHub Actions run `49222400781` pada commit `384fbb7a736fef2917c6e80242cdabfb7b884306` menyelesaikan `npm run build` dan `npm test` dengan sukses. **74 tes lulus, 0 gagal**.
+
+Cakupan tes terbaru memeriksa pemuatan database kategori, status sumber sekunder Shopee, 112 label tambahan yang hanya untuk pencarian/manual, 1.105 baris tarif Platform resmi, 30 kelompok Komisi Dinamis, penguncian tarif lama TikTok Shop/Tokopedia mulai 22 Desember 2026, pemisahan komponen biaya, serta aset PWA/build.
+
+QA ini belum merupakan persetujuan rilis penuh. Interaksi browser nyata (memilih marketplace/kategori, menghitung harga, menguji pergantian tanggal, dan tampilan HP) serta uji instalasi/offline di perangkat nyata belum selesai. Pemeriksaan settlement transaksi riil tetap perlu dilakukan menggunakan contoh order seller.
+
+Status keamanan penjualan juga belum berubah: repository masih publik, halaman GitHub Pages dapat dibuka tanpa aktivasi, dan belum ada Worker/API + database lisensi server-side. Jangan menjanjikan kode aktivasi, akses privat, atau lisensi lifetime yang terlindungi sampai lapisan tersebut diterapkan dan diuji.
