@@ -323,6 +323,7 @@ function updateMarket(){
  renderMarketNote();
  renderPrograms();
  drawCoverage();
+ if(m==="TikTok Shop"||m==="Tokopedia")loadTikTokData();
 }
 function renderMarketNote(){
  const m=val("market"),d=val("dateUsed");
@@ -766,48 +767,54 @@ function readAllProductEvents(){
  $("dateUsed").addEventListener("change",function(){renderMarketNote();if(chosen)renderSelected();updateDynamicPreview();calculate();});
  document.addEventListener("click",function(e){if(!e.target.closest(".searchbox"))$("categoryResults").classList.remove("show");});
 }
-async function boot(){
+let tikTokDataLoading=false,tikTokDataReady=false;
+async function loadTikTokData(){
+ if(tikTokDataReady||tikTokDataLoading||!DB)return;
+ tikTokDataLoading=true;
+ $("coverage").textContent="Memuat database resmi TikTok Shop/Tokopedia…";
  try{
-  const response=await fetch("./marketplace-fees-2026-11-25.json",{cache:"no-store"});
-  if(!response.ok)throw new Error("HTTP "+response.status);
-  DB=await response.json();
+  const platformResponse=await fetch("./data/tiktok-tokopedia-platform-commission-official-2026-05-18.json");
+  if(!platformResponse.ok)throw new Error("HTTP "+platformResponse.status);
+  const platformData=await platformResponse.json();
+  DB.tiktokTokopedia=platformData.rows||[];
+  DB.metadata.officialPlatformCommission={source:platformData.metadata.sourceArticle,verifiedOn:platformData.metadata.verifiedOn,categoryRows:DB.tiktokTokopedia.length,effectiveFrom:platformData.metadata.platformCommissionEffectiveFrom,validThrough:platformData.metadata.platformCommissionScheduleValidThrough,nextAnnouncedChange:platformData.metadata.announcedNextChangeDate,scenarioColumnsStatus:platformData.metadata.scenarioColumnSchema.status};
+  DB.metadata.counts=DB.metadata.counts||{};
+  DB.metadata.counts.tiktokTokopedia=DB.tiktokTokopedia.length;
   try{
-   const extraShopeeResponse=await fetch("./data/shopee-supplemental-categories-secondary-2026-12-14.json",{cache:"no-store"});
-   if(!extraShopeeResponse.ok)throw new Error("HTTP "+extraShopeeResponse.status);
-   const extraShopeeData=await extraShopeeResponse.json();
-   DB.shopeeSupplemental=extraShopeeData.rows||[];
-   DB.metadata.shopeeSupplemental={rows:DB.shopeeSupplemental.length,status:"secondary_reference_manual_only",source:extraShopeeData.metadata.sourceUrl};
-  }catch(extraShopeeErr){
-   DB.shopeeSupplemental=[];
-   console.warn("Shopee supplemental search-only category list unavailable.",extraShopeeErr);
-  }
-  try{
-   const platformResponse=await fetch("./data/tiktok-tokopedia-platform-commission-official-2026-05-18.json",{cache:"no-store"});
-   if(!platformResponse.ok)throw new Error("HTTP "+platformResponse.status);
-   const platformData=await platformResponse.json();
-   DB.tiktokTokopedia=platformData.rows||[];
-   DB.metadata.officialPlatformCommission={source:platformData.metadata.sourceArticle,verifiedOn:platformData.metadata.verifiedOn,categoryRows:DB.tiktokTokopedia.length,effectiveFrom:platformData.metadata.platformCommissionEffectiveFrom,validThrough:platformData.metadata.platformCommissionScheduleValidThrough,nextAnnouncedChange:platformData.metadata.announcedNextChangeDate,scenarioColumnsStatus:platformData.metadata.scenarioColumnSchema.status};
-   DB.metadata.counts=DB.metadata.counts||{};
-   DB.metadata.counts.tiktokTokopedia=DB.tiktokTokopedia.length;
-  }catch(platformErr){
-   console.warn("Official 1,105-row platform commission schedule unavailable; falling back to legacy category reference.",platformErr);
-  }
-  try{
-   const officialResponse=await fetch("./data/tiktok-tokopedia-dynamic-commission-2026-09-16.json",{cache:"no-store"});
+   const officialResponse=await fetch("./data/tiktok-tokopedia-dynamic-commission-2026-09-16.json");
    if(!officialResponse.ok)throw new Error("HTTP "+officialResponse.status);
    const officialData=await officialResponse.json();
    DB.tiktokProgramL1=officialData.rates.map(function(r){
     return {categoryL1:r.category_l1_local,dynamicCommissionPercent:r.dynamic_commission_percent,dynamicCommissionCap:r.cap_idr_per_item,dynamicCommissionSource:officialData.metadata.source_url,dynamicCommissionVerifiedOn:officialData.metadata.verified_on,growthXtraRegularPercent:null,growthXtraSourceStatus:"manual Seller Centre confirmation required"};
    });
    DB.metadata.officialDynamicCommission={source:officialData.metadata.source_url,verifiedOn:officialData.metadata.verified_on,categoryL1Rows:officialData.rates.length};
-  }catch(officialErr){
-   console.warn("Official dynamic commission dataset unavailable; unresolved category rows require manual rate entry.",officialErr);
+  }catch(officialErr){console.warn("Dynamic commission data unavailable; manual rate entry remains available.",officialErr);}
+  tikTokDataReady=true;
+  drawCoverage();
+  if(val("market")==="TikTok Shop"||val("market")==="Tokopedia"){
+   if(val("categorySearch").trim())drawCategories();
+   updateDynamicPreview();
+   calculate();
   }
-  $("coverage").innerHTML="";
+ }catch(err){
+  console.warn("Official TikTok/Tokopedia data could not be loaded; fallback/manual input remains available.",err);
+  $("coverage").textContent="Database resmi TikTok Shop/Tokopedia belum berhasil dimuat. Coba lagi dengan koneksi stabil; tarif manual tetap dapat digunakan.";
+ }finally{tikTokDataLoading=false;}
+}
+async function boot(){
+ try{
+  const response=await fetch("./marketplace-fees-2026-11-25.json");
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  DB=await response.json();
   $("dateUsed").value=localDateValue();
   activeMarketKey=val("market");
   readAllProductEvents();updateMarket();drawCoverage();
   $("categoryNote").textContent="Pilih kategori untuk mengambil tarif dari database.";
+  // Optional Shopee search labels load after the calculator is already usable.
+  fetch("./data/shopee-supplemental-categories-secondary-2026-12-14.json")
+   .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+   .then(function(extra){DB.shopeeSupplemental=extra.rows||[];DB.metadata.shopeeSupplemental={rows:DB.shopeeSupplemental.length,status:"secondary_reference_manual_only",source:extra.metadata.sourceUrl};drawCoverage();if(val("market")==="Shopee"&&val("categorySearch").trim())drawCategories();})
+   .catch(function(err){DB.shopeeSupplemental=[];console.warn("Optional Shopee supplemental category list unavailable.",err);drawCoverage();});
  }catch(err){
   $("coverage").textContent="Database gagal dimuat: "+err.message+". Pastikan file marketplace-fees-2026-11-25.json tersedia pada folder yang sama.";
   $("categoryNote").className="note bad";$("categoryNote").textContent="Database belum siap, perhitungan tidak diaktifkan.";
