@@ -20,8 +20,8 @@ GitHub Pages lama bukan tautan penjualan. Kalkulator lama diarsipkan sebagai `le
 4. Untuk Shopee Non-Star, masukkan tanggal upload produk pertama dan jumlah pesanan selesai sebelum transaksi bila perlu menghitung pengecualian 50 pesanan pertama.
 5. Aktifkan program dan biaya tambahan yang benar-benar berlaku. Admin 0% hanya diterapkan setelah dikonfirmasi di Seller Centre; tarif XTRA dapat di-override.
 6. Masukkan HPP, diskon penjual, kuantitas satu SKU, target profit, dan pembulatan.
-6. Hitung harga jual rekomendasi, rincian biaya, uang bersih masuk, dan profit operasional.
-7. Aplikasi menghitung satu SKU per simulasi. Kuantitas adalah jumlah unit dari SKU yang sama dalam satu pesanan.
+7. Hitung harga jual rekomendasi, rincian biaya, uang bersih masuk, dan profit operasional.
+8. Aplikasi menghitung satu SKU per simulasi. Kuantitas adalah jumlah unit dari SKU yang sama dalam satu pesanan.
 
 Aplikasi tidak memiliki daftar profil toko tersimpan atau sinkronisasi akun. Input diproses di browser.
 
@@ -55,9 +55,11 @@ npm test
 - **Blibli:** tarif kategori/channel hanya referensi bila tersedia dan tetap harus dicocokkan dengan kontrak akun.
 - Logistik, affiliate, program, pajak, batas maksimum, basis biaya, dan pengecualian dapat berbeda menurut akun/order. Kalkulator adalah alat estimasi, bukan pengganti settlement resmi.
 
-## Status untuk dijual
+## Status rilis (15 Desember 2026)
 
-Aplikasi dan panduannya sudah terbit di Cloudflare Workers dan lulus tes otomatis. Listing Lynk.id belum diterbitkan. Pembayaran, login pembeli, kode aktivasi, lisensi lifetime, dan pembatasan akses belum tersedia. URL aplikasi yang ada bersifat publik sehingga siapa pun yang memiliki tautan dapat membuka aplikasi. Jangan menjualnya sebagai akses privat/eksklusif per pembeli atau mengklaim proteksi anti-sharing.
+Worker Cloudflare yang sudah online masih menyajikan rilis lama (cache v6). Rilis kode terbaru dengan pembebasan biaya Non-Star Shopee dan cache v7 sudah lulus 87 tes otomatis dan paket produksi berhasil dibuat, tetapi belum terkonfirmasi terbit di Worker publik. Jangan gunakan fitur baru tersebut untuk transaksi berbayar sampai URL publik menunjukkan cache v7 dan input tanggal upload pertama serta jumlah pesanan sudah terlihat. Listing Lynk.id belum diterbitkan.
+
+Worker dan panduan publik tetap bisa dibuka, tetapi itu bukan bukti rilis v7 sudah tayang. Pembayaran, login pembeli, kode aktivasi, lisensi lifetime, dan pembatasan akses belum tersedia. URL aplikasi bersifat publik sehingga siapa pun yang memiliki tautan dapat membukanya.
 
 Input diproses di browser. Tidak ada sinkronisasi profil atau data antarperangkat. QA otomatis tidak menggantikan uji manual di HP/browser, PWA offline, dan pencocokan hasil dengan settlement toko nyata.
 
