@@ -1,58 +1,63 @@
-# CEK CUAN MARKETPLACE
+# CEK CUAN MARKETPLACE V2
 
-Kalkulator biaya marketplace, harga jual, dan profit seller. **Aplikasi utama menggunakan desain dan alur Preview V2 yang sudah direview.**
+Kalkulator biaya marketplace, harga jual, dan profit seller. Aplikasi produksi memakai desain dan alur **Preview V2 yang sudah direview**.
 
 ## Aplikasi online
 
-- Halaman utama: https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/
-- Alias URL lama Preview V2: https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/preview-v2.html
+- **Aplikasi utama:** https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/
+- **Panduan V2:** https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/panduan.html
+- **Alias URL lama Preview V2:** https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/preview-v2.html
 
-Kedua URL menampilkan aplikasi V2 yang sama. Halaman kalkulator lama disimpan sebagai arsip pengembangan dan tidak dimasukkan ke paket produksi.
+Aplikasi utama dan alias V2 menampilkan halaman yang sama. Kalkulator lama diarsipkan sebagai `legacy-calculator-v1.html` dan tidak masuk paket produksi.
 
-## Apa yang tersedia di aplikasi V2
+## Fungsi V2
 
-- Pilih marketplace dan status toko.
-- Cari kategori/subkategori melalui database.
-- Isi tarif otomatis jika referensi tersedia dan masih berlaku; kategori/tarif yang belum terverifikasi wajib diisi manual dari Seller Center.
-- Pengaturan program, affiliate, logistik, dan pajak terpisah.
-- Kalkulasi harga jual untuk mencapai target profit.
-- Rincian uang masuk, biaya seller, potongan pajak, dan profit.
-- PWA dengan ikon, manifest, serta cache database untuk penggunaan offline setelah aset berhasil tersimpan.
+1. Pilih marketplace, status penjual, tanggal transaksi, serta channel Blibli bila diperlukan.
+2. Cari kategori/subkategori produk di database.
+3. Pakai tarif referensi bila tersedia dan masih sesuai periode. Isi manual dari Seller Centre/Seller Center bila kategori, akun, atau tanggal transaksi memerlukan tarif lain.
+4. Aktifkan program dan biaya tambahan yang benar-benar berlaku.
+5. Masukkan HPP, diskon penjual, kuantitas satu SKU, target profit, dan pembulatan.
+6. Hitung harga jual rekomendasi, rincian biaya, uang bersih masuk, dan profit operasional.
+
+Aplikasi menghitung **satu SKU per simulasi**. Kuantitas adalah jumlah unit SKU yang sama dalam satu pesanan; belum ada simulasi gabungan beberapa SKU.
 
 ## Isi paket produksi
 
-Build menyalin halaman V2, panduan, manifest, service worker, ikon, dan empat file database yang dipakai aplikasi:
-1. `marketplace-fees-2026-11-25.json`
-2. `data/shopee-supplemental-categories-secondary-2026-12-14.json`
-3. `data/tiktok-tokopedia-platform-commission-official-2026-05-18.json`
-4. `data/tiktok-tokopedia-dynamic-commission-2026-09-16.json`
+`npm run build` membuat `dist/` dengan halaman aplikasi V2, alias V2, panduan pengguna, manifest, service worker, ikon, dan lima file data yang digunakan aplikasi:
+1. `marketplace-fees-2026-11-25.json` — database utama.
+2. `data/fee-database-status-2026-12-14.json` — status/metadata cakupan database.
+3. `data/shopee-supplemental-categories-secondary-2026-12-14.json` — label pencarian tambahan Shopee, manual-only.
+4. `data/tiktok-tokopedia-platform-commission-official-2026-05-18.json` — 1.105 tarif dasar resmi untuk periode 18 Mei–21 Desember 2026.
+5. `data/tiktok-tokopedia-dynamic-commission-2026-09-16.json` — 30 kelompok Komisi Dinamis.
 
-Jalankan dengan Node.js 22 atau lebih baru:
+Node.js 22 atau lebih baru:
 
 ```bash
 npm run build
 npm test
 ```
 
-Hasil publikasi ada di folder `dist/`. Tes memeriksa halaman V2, kesamaan halaman utama dengan alias V2, keberadaan seluruh database, serta konfigurasi cache PWA.
+Build memeriksa file wajib dan validitas JSON sebelum menyalin aset. Service worker menyimpan aplikasi, panduan, dan file database ke cache setelah instalasi berhasil.
 
-## Status tarif dan batas akurasi
+## Status data dan batas akurasi
 
-- Shopee: tarif dasar pada 312 baris database adalah referensi sekunder, bukan tabel resmi. Tambahan 112 label hanya untuk pencarian dan tidak mengisi tarif otomatis. Cocokkan angka dengan Seller Centre.
-- TikTok Shop/Tokopedia: 1.105 baris tarif dasar berasal dari PDF Seller University untuk periode 18 Mei–21 Desember 2026. Tarif baru yang diumumkan mulai 22 Desember 2026 perlu diperiksa dan dimasukkan dari Seller Center. Komisi Dinamis tersedia pada dataset 30 kelompok yang diperiksa 16 September 2026; perubahan periode baru tetap harus diverifikasi.
-- Lazada: tarif kategori wajib dimasukkan manual dari Seller Center karena data tarif yang dapat diverifikasi belum lengkap untuk periode berjalan.
-- Blibli: tarif kategori/channel yang tersedia masih perlu dicocokkan dengan kontrak akun. Biaya tambahan dapat berbeda antar seller.
-- Logistik, program opsional, affiliate, biaya akun, dan potongan pajak harus sesuai status serta settlement masing-masing toko. Kalkulator adalah alat estimasi, bukan pengganti laporan settlement marketplace.
+- **Shopee:** 312 baris tarif kategori merupakan kompilasi sumber sekunder, bukan tabel resmi Shopee. Tambahan 112 label hanya untuk pencarian dan tidak mengisi tarif otomatis. Cocokkan tarif kategori, program, dan status ke Seller Centre.
+- **TikTok Shop/Tokopedia:** 1.105 tarif dasar dari PDF publik Seller University berlaku 18 Mei–21 Desember 2026. Perubahan diumumkan mulai 22 Desember 2026; isi tarif baru dari Seller Center. Komisi Dinamis 30 kelompok diperiksa 16 September 2026; pastikan masih berlaku.
+- **Lazada:** daftar kategori membantu pencarian, tetapi tarif komisi berjalan perlu dimasukkan manual.
+- **Blibli:** tarif kategori/channel hanya referensi bila tersedia dan tetap harus dicocokkan dengan kontrak akun.
+- Logistik, affiliate, program, pajak, batas maksimum, basis biaya, dan pengecualian dapat berbeda menurut akun/order. Kalkulator adalah alat estimasi, bukan pengganti settlement resmi.
 
-## Status produk untuk dijual
+## Status untuk dijual
 
-Aplikasi V2 sudah menjadi halaman utama publik dan database ikut dalam paket build. Namun, **mekanisme pembayaran, lisensi lifetime, aktivasi kode pembeli, dan pembatasan akses belum dibuat**. Saat ini URL bersifat publik dan siapa pun yang memiliki link dapat membukanya. Jangan menjualnya sebagai produk berlisensi/akses eksklusif sebelum sistem distribusi dan lisensi ditentukan.
+Aplikasi V2 dan panduannya sudah online. **Pembayaran, login pembeli, kode aktivasi, lisensi lifetime, dan pembatasan akses belum tersedia.** URL bersifat publik sehingga siapa pun yang memiliki tautan dapat membuka aplikasi. Jangan menjualnya sebagai akses privat/eksklusif per pembeli sebelum sistem lisensi disiapkan.
 
-Pengujian build dan tes otomatis tidak menggantikan QA manual pada HP/browser, pengujian PWA offline, serta pencocokan hasil terhadap beberapa settlement toko nyata.
+Input diproses di browser. Tidak ada sinkronisasi profil atau data antarperangkat. QA otomatis tidak menggantikan uji manual di HP/browser, PWA offline, dan pencocokan hasil dengan settlement toko nyata.
 
-## Referensi pengembangan
+## Dokumen
 
+- [Panduan pengguna V2](./panduan.html)
+- [Paket penjualan Lynk.id](./PAKET-PENJUALAN-LYNKID.md)
+- [Pesan pengiriman pembeli](./PESAN-PENGIRIMAN-PEMBELI.txt)
 - [Riset profil dan biaya marketplace](./RISET-PROFIL-DAN-BIAYA-MARKETPLACE.md)
 - [Referensi tarif Shopee](./REFERENSI-TARIF-SHOPEE.md)
 - [Audit teknis](./AUDIT-TEKNIS.md)
-- [Panduan pengguna](./panduan.html)
