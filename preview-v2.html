@@ -184,7 +184,7 @@ const pct=function(n){return Number(n||0).toLocaleString("id-ID",{maximumFractio
 const num=function(id){const x=parseFloat($(id)?.value);return Number.isFinite(x)?x:0};
 const val=function(id){return $(id)?.value??""};
 const checked=function(id){return !!$(id)?.checked};
-let DB=null,chosen=null,programStateByMarket={};
+let DB=null,chosen=null,programStateByMarket={},activeMarketKey="Shopee";
 const statuses={
  "Shopee":["Non-Star","Star","Star+","Shopee Mall"],
  "TikTok Shop":["Marketplace","Mall"],
@@ -193,8 +193,8 @@ const statuses={
  "Blibli":["Regular","Flagship Store"]
 };
 function normalize(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();}
-function saveProgramState(){
- const m=val("market"),wrap=$("programs"),state={};
+function saveProgramState(targetMarket){
+ const m=targetMarket||val("market"),wrap=$("programs"),state={};
  if(!wrap)return;
  wrap.querySelectorAll("input,select").forEach(function(e){if(e.id)state[e.id]=e.type==="checkbox"?e.checked:e.value;});
  programStateByMarket[m]=state;
@@ -379,14 +379,34 @@ function getDynamicRow(){
  const target=normalize(category);
  const aliases={
   "phones electronics":"telepon elektronik",
-  "automotive electronics":"otomotif sepeda motor",
-  "beauty personal care":"kecantikan perawatan pribadi",
-  "food beverages":"makanan minuman",
-  "baby maternity":"bayi ibu hamil",
-  "books magazines audio":"buku majalah audio",
-  "fashion":"pakaian pria pakaian dalam",
   "muslim fashion":"busana muslim",
-  "home living":"peralatan rumah tangga"
+  "beauty personal care":"kecantikan perawatan pribadi",
+  "jewelry accessories derivatives":"aksesoris perhiasan turunannya",
+  "shoes":"sepatu",
+  "luggage bags":"koper tas",
+  "menswear underwear":"pakaian pria pakaian dalam",
+  "health":"kesehatan",
+  "home supplies":"perlengkapan rumah tangga",
+  "food beverages":"makanan minuman",
+  "kitchenware":"peralatan dapur",
+  "kids fashion":"busana anak anak",
+  "womenswear underwear":"pakaian wanita pakaian dalam",
+  "automotive motorcycle":"otomotif sepeda motor",
+  "baby maternity":"bayi ibu hamil",
+  "sports outdoor":"olahraga aktivitas luar ruangan",
+  "textiles soft furnishings":"tekstil perabot rumah tangga",
+  "computers office equipment":"komputer peralatan kantor",
+  "fashion accessories":"aksesoris fesyen",
+  "household appliances":"peralatan rumah tangga",
+  "home improvement":"perbaikan rumah",
+  "tools hardware":"perkakas perangkat keras",
+  "books magazines audio":"buku majalah audio",
+  "toys hobbies":"mainan hobi",
+  "pet supplies":"perlengkapan hewan peliharaan",
+  "furniture":"furnitur",
+  "virtual products":"produk virtual",
+  "collectibles":"barang koleksi",
+  "bookings vouchers":"pemesanan voucher"
  };
  const alias=aliases[target];
  return DB.tiktokProgramL1.find(function(r){return normalize(r.categoryL1)===target||(alias&&normalize(r.categoryL1)===alias);})||null;
@@ -430,17 +450,19 @@ function clearCategory(){
  $("categorySource").textContent="";$("manualBaseRate").value="";
 }
 function selectCategory(r){
- chosen=r;$("categorySearch").value=categoryTitle(r);$("categoryResults").classList.remove("show");
+ chosen=r;$("manualBaseRate").value="";
+ $("categorySearch").value=categoryTitle(r);$("categoryResults").classList.remove("show");
  renderSelected();updateDynamicPreview();refreshProgramVisibility();calculate();
 }
 function renderSelected(){
  if(!chosen)return;
  const rate=automaticRate(chosen),requires=needsManualBaseRate(chosen),m=val("market");
+ const manual=val("manualBaseRate").trim();
  $("selectedCard").classList.add("show");
  $("selectedTitle").textContent=categoryTitle(chosen);
  $("selectedPath").textContent=categoryPath(chosen);
- $("selectedStatus").textContent=requires?"Tarif otomatis belum dapat dipakai; perlu angka pasti dari Seller Center.":"Tarif kategori ditemukan pada snapshot 25 Nov 2026.";
- $("selectedRate").textContent=requires?"Input manual":pct(rate);
+ $("selectedStatus").textContent=manual!==""?"Tarif manual dari Seller Center: "+pct(Number(manual)):(requires?"Tarif otomatis belum dapat dipakai; perlu angka pasti dari Seller Center.":"Tarif kategori ditemukan pada snapshot 25 Nov 2026.");
+ $("selectedRate").textContent=manual!==""?pct(Number(manual)):(requires?"Input manual":pct(rate));
  $("selectedRate").style.color=requires?"#ffd27b":"#70e7b2";
  $("manualBaseHelp").textContent=requires?"WAJIB: isi tarif komisi/admin yang berlaku pada tanggal transaksi dari Seller Center. Preview tidak akan menghitung dengan angka kosong.":"Opsional: isi hanya jika tarif toko Anda berbeda dari tarif referensi.";
  $("categoryNote").className=requires?"note warn":"note good";
@@ -461,14 +483,15 @@ function shopeeExempt(){
 function shopeeXtra(){
  if(!chosen||!DB)return {rate:null,cap:null};
  const mall=val("seller")==="Shopee Mall",date=val("dateUsed"),size=val("shopeeXtraSize")||"regular";
- const nextMall=date>="2027-01-01";
+ const isNewRetail=date>="2026-12-01";
+ const isNewMall=date>="2027-01-01";
  const key=size==="special"?"xtraSpecialPercent":"xtraRegularPercent";
  const oldKey=size==="special"?"xtraMallUntil2026_12_31SpecialPercent":"xtraMallUntil2026_12_31RegularPercent";
- let rate=chosen[key];
- if(mall&&!nextMall)rate=chosen[oldKey];
- let cap;
- if(mall&&!nextMall)cap=size==="special"?60000:40000;
- else cap=size==="special"?80000:60000;
+ let rate;
+ if(mall)rate=isNewMall?chosen[key]:chosen[oldKey];
+ else rate=isNewRetail?chosen[key]:chosen[oldKey];
+ const newSchedule=mall?isNewMall:isNewRetail;
+ const cap=newSchedule?(size==="special"?80000:60000):(size==="special"?60000:40000);
  return {rate:rate,cap:cap};
 }
 function getAffiliate(){
@@ -494,8 +517,20 @@ function collectIssues(){
   if(dateRateExpired()&&val("dynamicCap").trim()==="")issues.push("Isi batas maksimum Komisi Dinamis pasca-perubahan.");
   if(checked("growthOn")&&val("growthRateManual").trim()===""&&getDynamicRow()?.growthXtraRegularPercent==null)issues.push("Isi tarif Growth Xtra untuk kategori ini.");
  }
- if(checked("affiliateOn")&&val("affiliateRate").trim()==="")issues.push("Isi komisi affiliate sesuai produk/kampanye.");
- if(checked("lazadaFreeShip")&&val("lazadaFreeShipRate").trim()==="")issues.push("Isi tarif Free Shipping Max Lazada.");
+ if(checked("affiliateOn")){
+  const a=rateNumber(val("affiliateRate")),v=val("affiliateVat").trim()===""?0:rateNumber(val("affiliateVat"));
+  if(a===null)issues.push("Komisi affiliate harus angka 0 sampai di bawah 100%.");
+  if(v===null)issues.push("PPN atas komisi affiliate harus angka 0 sampai di bawah 100%.");
+ }
+ if(val("manualBaseRate").trim()!==""&&rateNumber(val("manualBaseRate"))===null)issues.push("Tarif komisi/admin harus di bawah 100%.");
+ if(checked("lazadaFreeShip")){
+  if(val("lazadaFreeShipRate").trim()==="")issues.push("Isi tarif Free Shipping Max Lazada.");
+  else if(rateNumber(val("lazadaFreeShipRate"))===null)issues.push("Tarif Free Shipping Max harus di bawah 100%.");
+ }
+ if(m==="Lazada"&&val("lazadaTransaction").trim()!==""&&rateNumber(val("lazadaTransaction"))===null)issues.push("Biaya transaksi Lazada harus di bawah 100%.");
+ if(checked("growthOn")&&val("growthRateManual").trim()!==""&&rateNumber(val("growthRateManual"))===null)issues.push("Tarif Growth Xtra harus di bawah 100%.");
+ if((m==="TikTok Shop"||m==="Tokopedia")&&val("dynamicRateManual").trim()!==""&&rateNumber(val("dynamicRateManual"))===null)issues.push("Komisi Dinamis harus di bawah 100%.");
+ if((m==="TikTok Shop"||m==="Tokopedia")&&val("commissionSaving").trim()!==""&&rateNumber(val("commissionSaving"))===null)issues.push("Pengurang komisi harus di bawah 100%.");
  if(checked("shopeeXtraOn")&&shopeeXtra().rate==null)issues.push("Tarif XTRA kategori ini tidak ditemukan; jangan dihitung sebelum tarif diisi.");
  if(num("hpp")<=0)issues.push("HPP harus lebih besar dari Rp0.");
  if(num("qty")<1||!Number.isInteger(num("qty")))issues.push("Jumlah produk harus bilangan bulat minimal 1.");
@@ -556,6 +591,7 @@ function feeBreakdown(price){
   add("Komisi affiliate seller",commission,pct(aff.rate));
   add("PPN atas komisi affiliate",vat,pct(aff.vatRate)+" dari nilai komisi");
  }
+ if(num("logisticsCost")>0)add("Biaya logistik/pengiriman seller",num("logisticsCost"),"Nominal per pesanan sesuai rincian settlement");
  if(num("otherFixedCost")>0)add("Biaya lain per pesanan",num("otherFixedCost"),"Input seller");
  const feeTotal=rows.reduce(function(a,b){return a+b.amount;},0);
  const taxOn=checked("pph22On"),pph22=taxOn?sales*.005:0;
@@ -600,9 +636,10 @@ function readAllProductEvents(){
   calculate();
  });
  $("categorySearch").addEventListener("input",drawCategories);
- $("market").addEventListener("change",function(){saveProgramState();updateMarket();});
- $("seller").addEventListener("change",function(){saveProgramState();renderMarketNote();renderPrograms();if(chosen)renderSelected();calculate();});
- $("channel").addEventListener("change",function(){if(chosen)renderSelected();calculate();});
+ $("manualBaseRate").addEventListener("input",function(){if(chosen)renderSelected();calculate();});
+ $("market").addEventListener("change",function(){saveProgramState(activeMarketKey);activeMarketKey=val("market");updateMarket();});
+ $("seller").addEventListener("change",function(){saveProgramState();$("manualBaseRate").value="";renderMarketNote();renderPrograms();if(chosen)renderSelected();calculate();});
+ $("channel").addEventListener("change",function(){$("manualBaseRate").value="";if(chosen)renderSelected();calculate();});
  $("dateUsed").addEventListener("change",function(){renderMarketNote();if(chosen)renderSelected();updateDynamicPreview();calculate();});
  document.addEventListener("click",function(e){if(!e.target.closest(".searchbox"))$("categoryResults").classList.remove("show");});
 }
@@ -612,6 +649,8 @@ async function boot(){
   if(!response.ok)throw new Error("HTTP "+response.status);
   DB=await response.json();
   $("coverage").innerHTML="";
+  $("dateUsed").value=new Date().toISOString().slice(0,10);
+  activeMarketKey=val("market");
   readAllProductEvents();updateMarket();drawCoverage();
   $("categoryNote").textContent="Pilih kategori untuk mengambil tarif dari database.";
  }catch(err){
