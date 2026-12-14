@@ -21,7 +21,7 @@ PENTING:
 - Dataset tarif TikTok Shop/Tokopedia berlaku untuk periode 18 Mei–21 Desember 2026. Tarif mulai 22 Desember 2026 harus diperiksa dan dimasukkan dari Seller Center.
 - Lazada memakai tarif kategori manual. Blibli perlu dicocokkan dengan channel dan kontrak akun.
 - Aplikasi menghitung satu SKU per simulasi. Kuantitas adalah jumlah unit SKU yang sama dalam satu pesanan; belum tersedia simulasi gabungan beberapa SKU.
-- Input diproses di browser; profil toko tersimpan lokal dan tidak tersinkron antarperangkat.
+- Input diproses di browser. Versi ini belum memiliki akun, daftar profil toko tersimpan, atau sinkronisasi antarperangkat.
 - Versi saat ini tidak memiliki login, kode aktivasi, atau pembatasan lisensi pembeli. Tautan aplikasi bersifat publik dan dapat dibuka oleh siapa pun yang memilikinya.
 
 Terima kasih telah menggunakan CEK CUAN MARKETPLACE. Semoga harga makin terukur dan profit makin terjaga! 💙
