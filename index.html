@@ -233,7 +233,7 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
  <p class="hint">Promo XTRA, Live/Video XTRA, SPayLater XTRA, affiliate/AMS, dan layanan khusus tidak otomatis diberi tarif karena syarat, basis, serta batasnya dapat berbeda. Masukkan nilai aktual per unit atau per pesanan dari Seller Centre/rincian penghasilan.</p>
 </div>
 <div class="field full" id="orderFeeField" style="margin-top:12px">
- <label for="orderFee">Biaya proses per pesanan (Rp)</label>
+ <label for="orderFee">Biaya proses per transaksi selesai (Rp)</label>
  <input id="orderFee" type="number" min="0" step="50" value="1250" inputmode="numeric">
 </div>
 <p class="hint" id="feeModelNote">Pilih profil marketplace di bagian 01 untuk melihat panduan komponen biaya.</p>
@@ -390,8 +390,6 @@ function calculate(){
   const platform=$('profilePlatform').value||'Shopee';
   let result;
   if(platform==='Shopee'){
-   const firstUpload=$('extra-firstProductUploadDate')?.value||'';
-   const orders=$('extra-completedOrders')?.value??'';
    result=window.CekCuanCalculator.calculateShopeeSingleProduct({
     hpp:value('capital'),
     quantity:value('quantity'),
@@ -400,8 +398,6 @@ function calculate(){
     roundingStep:value('rounding'),
     sellerStatus:$('profileStatus').value||'Non-Star',
     transactionDate:$('shopeeTransactionDate').value,
-    firstProductUploadDate:firstUpload,
-    completedOrders:orders,
     adminPercent:value('shopeeAdminPercent'),
     adminRateConfirmed:$('shopeeAdminConfirmed').checked,
     orderFee:value('orderFee'),
@@ -477,8 +473,7 @@ function calculate(){
    $('profitPercent').textContent=pct(result.profitPercent||0);
    $('profitPercent').style.color=result.targetAchieved?'var(--green)':'var(--red)';
    const notes=[];
-   if(result.adminExempt)notes.push('Biaya administrasi Non-Star diperkirakan bebas berdasarkan tanggal upload, jumlah pesanan, dan masa 6 bulan yang diisi.');
-   if(result.orderProcessingExempt)notes.push('Biaya proses Rp1.250 diperkirakan bebas karena masih dalam 50 pesanan pertama yang memenuhi syarat.');
+   notes.push('Tarif administrasi Non-Star berlaku untuk semua pesanan sesuai kategori; biaya proses Rp1.250 berlaku per transaksi selesai, kecuali ada kesepakatan berbeda.');
    if(result.xtraRule)notes.push('XTRA '+result.xtraRule.category+' '+pct(result.xtraRule.ratePercent)+' dengan batas '+money(result.xtraRule.capPerUnit)+' per unit'+(result.xtraRule.rateOverrideApplied?' (tarif override manual)':'')+'.');
    $('status').textContent=(result.targetAchieved
     ?'Target profit tercapai berdasarkan komponen Shopee yang diisi.'
@@ -740,10 +735,8 @@ function setupProfiles(){
     ['Shopee Mall','Penjual Shopee Mall'],
     ['Custom','Status khusus / lainnya']
    ],
-   note:'Shopee menggunakan status Non-Star, Star, Star+, dan Shopee Mall. Tarif administrasi dipengaruhi kategori/subkategori. Untuk Non-Star dengan upload produk pertama sebelum 1 Agustus 2026, ada ketentuan masa bebas biaya administrasi berdasarkan 50 pesanan atau 6 bulan (mana yang tercapai lebih dahulu). Biaya proses pesanan Rp1.250 per transaksi selesai; ada pengecualian 50 pesanan pertama bagi Non-Star yang memenuhi syarat tanggal upload. Gratis Ongkir XTRA dan program promosi lain adalah program terpisah/opsional.',
+   note:'Shopee menggunakan status Non-Star, Star, Star+, dan Shopee Mall. Tarif administrasi dihitung sesuai kategori untuk semua pesanan Non-Star; biaya proses Rp1.250 berlaku per transaksi selesai, kecuali ada kesepakatan berbeda. Gratis Ongkir XTRA dan program promosi lain adalah program terpisah/opsional.',
    fields:[
-    {key:'firstProductUploadDate',label:'Tanggal upload produk pertama',type:'date',full:true},
-    {key:'completedOrders',label:'Pesanan selesai sebelum pesanan yang dihitung',type:'number',min:0,step:1},
     {key:'shopeeFreeShippingXtra',label:'Ikut program Gratis Ongkir XTRA',type:'checkbox'},
     {key:'shopeePromoProgram',label:'Program Promo XTRA yang aktif',type:'select',options:[['none','Tidak ikut'],['xtra','Promo XTRA (4,5%)'],['xtraPlus','Promo XTRA+ (6,5%)']]},
     {key:'shopeeXtraClass',label:'Kelas kategori Gratis Ongkir XTRA',type:'select',options:[['','Pilih kelas A–H'],['A','Kelas A'],['B','Kelas B'],['C','Kelas C'],['D','Kelas D'],['E','Kelas E'],['F','Kelas F'],['G','Kelas G'],['H','Kelas H']]},
@@ -926,12 +919,12 @@ function setupProfiles(){
    'Shopee':['Biaya administrasi kategori (%)','Gratis Ongkir XTRA (%)','Program promo tambahan (%)','Pre-order / affiliate / biaya lain (%)','Biaya proses pesanan per transaksi (Rp)'],
    'TikTok Shop':['Komisi Platform (%)','Komisi Dinamis (%)','Growth Xtra / Pre-order / program (%)','Biaya persentase tambahan (%)','Biaya pemrosesan per pesanan terkirim (Rp)'],
    'Tokopedia':['Komisi Platform (%)','Komisi Dinamis (%)','Growth Xtra / Pre-order / program (%)','Biaya persentase tambahan (%)','Biaya pemrosesan per pesanan terkirim (Rp)'],
-   'Lazada':['Komisi kategori (%)','Free Shipping Max (%)','Voucher campaign / program (%)','Biaya layanan tambahan (%)','Biaya proses per pesanan (Rp)'],
+   'Lazada':['Komisi kategori (%)','Free Shipping Max (%)','Voucher campaign / program (%)','Biaya layanan tambahan (%)','Biaya proses per transaksi selesai (Rp)'],
    'Blibli':['Komisi / biaya layanan merchant (%)','Biaya layanan pengiriman / program (%)','Promo atau layanan tambahan (%)','Biaya lain sesuai perjanjian (%)','Biaya tetap per pesanan (Rp)'],
    'Custom':['Biaya persentase A (%)','Biaya persentase B (%)','Biaya persentase C (%)','Biaya persentase D (%)','Biaya tetap per pesanan (Rp)']
   };
   const note={
-   'Shopee':'Shopee: masukkan tarif administrasi sesuai status dan subkategori. Gratis Ongkir XTRA hanya bila ikut program. Pre-order dan komisi affiliate/AMS adalah komponen terpisah. Biaya proses Rp1.250 berlaku per transaksi selesai, dengan pengecualian tertentu bagi seller yang memenuhi syarat.',
+   'Shopee':'Shopee: masukkan tarif administrasi sesuai status dan subkategori. Ketentuan saat ini menyebut tarif Non-Star berlaku untuk semua pesanan; biaya proses Rp1.250 berlaku per transaksi selesai kecuali ada kesepakatan berbeda. Gratis Ongkir XTRA hanya bila ikut program. Pre-order dan komisi affiliate/AMS adalah komponen terpisah.',
    'TikTok Shop':'TikTok Shop: Komisi Platform + Komisi Dinamis (3–8%, maksimum Rp60.000/item berdasarkan ketentuan periode berjalan) + biaya pemrosesan Rp1.250/pesanan terkirim + biaya logistik yang bergantung kanal/rute/berat. Mall memiliki Mall Service Fee 1,8% maksimum Rp50.000/produk. Growth Xtra dan Pre-order adalah komponen terpisah. Komisi Platform, Komisi Dinamis, dan pengurangan komisi diumumkan berubah mulai 22 Desember 2026.',
    'Tokopedia':'Tokopedia: untuk akun yang sudah terintegrasi, struktur biaya inti sama dengan TikTok Shop. Mall Service Fee 1,8% maksimum Rp50.000/produk; biaya logistik bergantung rincian order. Jika belum terintegrasi atau masih memakai skema lama, pilih status Custom dan gunakan tarif Seller Center akunmu. Perubahan komisi dijadwalkan 22 Desember 2026.',
    'Lazada':'Lazada: masukkan komisi kategori dan biaya transaksi sesuai tipe seller lokal. Free Shipping Max hanya bila ikut program. Biaya FBL/layanan lain jangan dicampur dengan komisi. Tabel LazMall yang terbuka untuk publik yang kami temukan berlabel CN, sehingga tidak dipakai sebagai tarif Lazada lokal Indonesia.',
