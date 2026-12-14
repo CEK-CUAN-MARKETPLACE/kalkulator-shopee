@@ -258,7 +258,7 @@ Sumber AMS resmi untuk dasar nilai bersih dan PPN:
 - DJP, PPN PMSE: tarif nominal 12% pada dasar pengenaan pajak 11/12: https://pajak.go.id/id/tentang-pajak/digital
 
 
-QA build terbaru sebelum revisi aturan Shopee: **67 tes otomatis lulus**, termasuk AMS net-purchase base, pengurang tambahan, dan PPN komisi. Tes regresi aturan Non-Star telah ditambahkan untuk memastikan pengecualian lama tidak kembali.
+QA build terbaru setelah revisi aturan Shopee: **67 tes otomatis lulus, 0 gagal**. Cakupan mencakup AMS net-purchase base, pengurang tambahan, PPN komisi, dan tes regresi yang memastikan tanggal upload/jumlah pesanan tidak lagi membuat pengecualian Non-Star.
 
 ## QA tampilan bagian 03 — 14 Desember 2026
 
@@ -271,4 +271,4 @@ Perbaikan:
 - Label biaya generik tidak lagi diubah ketika marketplace Shopee dipilih.
 - Catatan Shopee di bagian 03 tidak lagi menyatakan seluruh komponen dihitung dengan satu basis yang sama.
 
-Validasi CI terbaru perlu dibaca dari hasil workflow pada commit yang mencakup revisi aturan Shopee ini. Pengujian visual lintas browser/HP, PWA/offline, dan rekonsiliasi settlement transaksi riil tetap diperlukan sebelum rilis produksi.
+Validasi CI pada commit `7252374c210013678ccb5b28abd32e469d0a0fc6`: `npm run build` berhasil, `npm test` berhasil, **67 tes lulus, 0 gagal**. Pengujian visual lintas browser/HP, PWA/offline, dan rekonsiliasi settlement transaksi riil tetap diperlukan sebelum rilis produksi.
