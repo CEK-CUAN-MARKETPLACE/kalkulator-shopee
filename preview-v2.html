@@ -245,6 +245,57 @@ function automaticRate(r){
  if(m==="Blibli")return val("channel")==="Instore"?r.instore:(s==="Flagship Store"?r.flagship:r.regular);
  return null;
 }
+function isValidISODate(value){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(String(value||"")))return false;
+ const parts=String(value).split("-").map(Number);
+ const check=new Date(Date.UTC(parts[0],parts[1]-1,parts[2]));
+ return check.getUTCFullYear()===parts[0]&&check.getUTCMonth()===parts[1]-1&&check.getUTCDate()===parts[2];
+}
+function addCalendarMonthsISO(value,months){
+ if(!isValidISODate(value))return "";
+ const parts=value.split("-").map(Number),year=parts[0],month=parts[1]-1,day=parts[2];
+ const target=new Date(Date.UTC(year,month+months,1));
+ const lastDay=new Date(Date.UTC(target.getUTCFullYear(),target.getUTCMonth()+1,0)).getUTCDate();
+ target.setUTCDate(Math.min(day,lastDay));
+ return target.toISOString().slice(0,10);
+}
+function getShopeeNonStarEligibility(input){
+ const data=input||{};
+ const firstUpload=String(data.firstUploadDate||"");
+ const completedRaw=String(data.completedOrdersBefore??"").trim();
+ const transactionDate=String(data.transactionDate||"");
+ const sellerStatus=String(data.sellerStatus||"");
+ const adminConfirmed=Boolean(data.adminFeeConfirmed);
+ const result={eligibleForProcessFeeFree:false,eligibleForAdminFeeFree:false,processFeeFree:false,adminFeeFree:false,currentOrderNumber:null,adminFreeThrough:"",needsOrderCount:false,valid:true};
+ if(sellerStatus!=="Non-Star")return result;
+ if(firstUpload&&!isValidISODate(firstUpload)){result.valid=false;return result;}
+ if(transactionDate&&!isValidISODate(transactionDate)){result.valid=false;return result;}
+ if(!firstUpload||firstUpload>="2026-08-01")return result;
+ if(!transactionDate||firstUpload>transactionDate){result.valid=false;return result;}
+ if(completedRaw===""){result.needsOrderCount=true;return result;}
+ const completed=Number(completedRaw);
+ if(!Number.isInteger(completed)||completed<0){result.valid=false;return result;}
+ const currentOrder=completed+1;
+ const underFirst50=currentOrder<=50;
+ const adminFreeThrough=addCalendarMonthsISO(firstUpload,6);
+ const withinSixMonths=transactionDate<=adminFreeThrough;
+ result.currentOrderNumber=currentOrder;
+ result.adminFreeThrough=adminFreeThrough;
+ result.eligibleForProcessFeeFree=underFirst50;
+ result.eligibleForAdminFeeFree=underFirst50&&withinSixMonths;
+ result.processFeeFree=underFirst50;
+ result.adminFeeFree=adminConfirmed&&result.eligibleForAdminFeeFree;
+ return result;
+}
+function currentShopeeNonStarEligibility(){
+ return getShopeeNonStarEligibility({
+  firstUploadDate:val("shopeeFirstUpload"),
+  completedOrdersBefore:val("shopeeCompletedBefore"),
+  transactionDate:val("dateUsed"),
+  sellerStatus:val("seller"),
+  adminFeeConfirmed:checked("shopeeAdminExemptionConfirmed")
+ });
+}
 function dateRateExpired(){
  const m=val("market"),d=val("dateUsed");
  return (m==="TikTok Shop"||m==="Tokopedia")&&d>="2026-12-22";
@@ -290,9 +341,12 @@ function renderPrograms(){
  let h="";
  if(m==="Shopee"){
   h+='<div class="note warn">Program ini opsional. Aktifkan hanya jika toko benar-benar terdaftar. Komisi affiliate/AMS adalah tarif yang Anda tetapkan sendiri per produk atau kampanye.</div>';
-  h+='<div class="note">Ketentuan resmi terbaru pada Syarat Layanan Shopee (terakhir diubah 15 November 2026): biaya administrasi Non-Star berlaku untuk semua pesanan selesai sesuai kategori. Biaya proses pesanan Rp1.250 per transaksi selesai. Kalkulator tidak lagi menerapkan pengecualian lama yang tidak tercantum pada teks terbaru yang terverifikasi.</div>';
+  h+='<div class="note">Syarat Layanan Shopee membedakan Non-Star berdasarkan tanggal upload produk pertama. Untuk upload sebelum 1 Agustus 2026, biaya proses Rp1.250 dibebaskan pada 50 pesanan selesai pertama. Pembebasan biaya admin 0% memiliki batas 50 pesanan atau 6 bulan sejak upload pertama (mana yang tercapai lebih dulu); aktifkan hanya setelah dikonfirmasi di Seller Centre. <a href="https://help.shopee.co.id/portal/4/article/71187" target="_blank" rel="noopener">Baca syarat resmi Shopee</a>.</div>';
   h+='<div class="programGrid" style="margin-top:12px">';
-  h+='<div class="program"><label class="toggle"><input type="checkbox" id="shopeeXtraOn"> Gratis Ongkir XTRA</label><div class="subfields"><div class="field"><label for="shopeeXtraSize">Ukuran produk</label><select id="shopeeXtraSize"><option value="regular">Biasa</option><option value="special">Khusus</option></select></div><div class="field"><label>Tarif referensi</label><div id="shopeeXtraRate" class="pill">Pilih kategori dulu</div></div></div><div class="inlineInfo">Tarif XTRA otomatis per kategori, ukuran, status toko dan tanggal transaksi. Batas per produk juga berubah pada tanggal efektif.</div></div>';
+  h+='<div class="program"><div class="field"><label for="shopeeFirstUpload">Tanggal upload produk pertama</label><input id="shopeeFirstUpload" type="date"></div><div class="inlineInfo">Isi tanggal produk pertama kali di-upload. Pengecualian ini hanya untuk Non-Star yang upload sebelum 1 Agustus 2026.</div></div>';
+  h+='<div class="program"><div class="field"><label for="shopeeCompletedBefore">Pesanan selesai sebelum transaksi ini</label><input id="shopeeCompletedBefore" type="number" min="0" step="1" placeholder="Contoh: 49"></div><div class="inlineInfo">Masukkan jumlah pesanan selesai seumur hidup sebelum pesanan yang sedang dihitung. Kosong berarti kalkulator memakai biaya penuh secara konservatif.</div></div>';
+  h+='<div class="program"><label class="toggle"><input type="checkbox" id="shopeeAdminExemptionConfirmed"> Seller Centre mengonfirmasi biaya admin saya masih 0%</label><div class="inlineInfo">Pembebasan biaya admin hanya diterapkan bila tanggal upload, jumlah pesanan, masa 6 bulan, dan konfirmasi Seller Centre semuanya memenuhi syarat. Ini tidak menghapus biaya program lain.</div></div>';
+  h+='<div class="program"><label class="toggle"><input type="checkbox" id="shopeeXtraOn"> Gratis Ongkir XTRA</label><div class="subfields"><div class="field"><label for="shopeeXtraSize">Ukuran produk</label><select id="shopeeXtraSize"><option value="regular">Biasa</option><option value="special">Khusus</option></select></div><div class="field"><label>Tarif referensi</label><div id="shopeeXtraRate" class="pill">Pilih kategori dulu</div></div><div class="field"><label for="shopeeXtraRateManual">Override tarif dari Seller Centre (%)</label><input id="shopeeXtraRateManual" type="number" min="0" max="100" step="0.01" placeholder="Kosong = tarif referensi"></div></div><div class="inlineInfo">Tarif XTRA otomatis per kategori, ukuran, status toko dan tanggal transaksi. Isi override bila Seller Centre menunjukkan tarif akun berbeda, termasuk 0% selama masa bebas biaya program. Batas per produk tetap mengikuti periode dan ukuran produk.</div></div>';
   h+='<div class="program"><div class="field"><label for="shopeePromoType">Promo XTRA</label><select id="shopeePromoType"><option value="none">Tidak ikut</option><option value="promo">Promo XTRA · 4,5%</option><option value="plus">Promo XTRA+ · 6,5%</option></select></div><div class="inlineInfo">Angka referensi 4,5% / 6,5%; batas per produk Rp60.000 / Rp80.000. Cocokkan kontrak akun.</div></div>';
   h+='<div class="program"><label class="toggle"><input type="checkbox" id="shopeeLiveOn"> Shopee Live XTRA</label><div class="inlineInfo">3%; menjadi 2% bila juga ikut Promo XTRA. Batas Rp20.000 per produk.</div></div>';
   h+='<div class="program"><label class="toggle"><input type="checkbox" id="shopeePreorderOn"> Produk Pre-order (kategori memenuhi syarat)</label><div class="inlineInfo">Tarif referensi 3%. Aktifkan hanya untuk produk yang benar-benar memenuhi syarat kategori.</div></div>';
@@ -361,8 +415,8 @@ function commonTaxAndCosts(showLogistics){
 }
 function bindProgramEvents(){
  $("programs").querySelectorAll("input,select").forEach(function(e){
-  e.addEventListener("input",function(){saveProgramState();refreshProgramVisibility();updateDynamicPreview();calculate();});
-  e.addEventListener("change",function(){saveProgramState();refreshProgramVisibility();updateDynamicPreview();calculate();});
+  e.addEventListener("input",function(){saveProgramState();refreshProgramVisibility();updateDynamicPreview();if(chosen)renderSelected();calculate();});
+  e.addEventListener("change",function(){saveProgramState();refreshProgramVisibility();updateDynamicPreview();if(chosen)renderSelected();calculate();});
  });
 }
 function refreshProgramVisibility(){
@@ -466,12 +520,14 @@ function renderSelected(){
  if(!chosen)return;
  const rate=automaticRate(chosen),requires=needsManualBaseRate(chosen),m=val("market");
  const manual=val("manualBaseRate").trim();
+ const eligibility=m==="Shopee"?currentShopeeNonStarEligibility():null;
+ const adminFree=Boolean(eligibility&&eligibility.adminFeeFree);
  $("selectedCard").classList.add("show");
  $("selectedTitle").textContent=categoryTitle(chosen);
  $("selectedPath").textContent=categoryPath(chosen);
- $("selectedStatus").textContent=manual!==""?"Tarif manual dari Seller Center: "+pct(Number(manual)):(requires?"Tarif otomatis belum tersedia untuk kategori ini; wajib isi dari Seller Center.":(m==="TikTok Shop"||m==="Tokopedia"?"Tarif resmi Seller University, efektif 18 Mei–21 Desember 2026.":(m==="Shopee"?"Estimasi sumber sekunder (snapshot 25 Nov 2026), bukan tarif resmi yang terverifikasi.":"Tarif kategori ditemukan pada snapshot referensi 25 Nov 2026.")));
- $("selectedRate").textContent=manual!==""?pct(Number(manual)):(requires?"Input manual":pct(rate));
- $("selectedRate").style.color=requires?"#ffd27b":"#70e7b2";
+ $("selectedStatus").textContent=adminFree?"Pembebasan admin 0% dikonfirmasi oleh pengguna; pastikan sesuai Seller Centre.":manual!==""?"Tarif manual dari Seller Center: "+pct(Number(manual)):(requires?"Tarif otomatis belum tersedia untuk kategori ini; wajib isi dari Seller Center.":(m==="TikTok Shop"||m==="Tokopedia"?"Tarif resmi Seller University, efektif 18 Mei–21 Desember 2026.":(m==="Shopee"?"Estimasi sumber sekunder (snapshot 25 Nov 2026), bukan tarif resmi yang terverifikasi.":"Tarif kategori ditemukan pada snapshot referensi 25 Nov 2026.")));
+ $("selectedRate").textContent=adminFree?"0%":manual!==""?pct(Number(manual)):(requires?"Input manual":pct(rate));
+ $("selectedRate").style.color=adminFree?"#70e7b2":requires?"#ffd27b":"#70e7b2";
  $("manualBaseHelp").textContent=requires?"WAJIB: isi tarif komisi/admin yang berlaku pada tanggal transaksi dari Seller Center. Preview tidak akan menghitung dengan angka kosong.":(m==="Shopee"?"Disarankan: cocokkan dengan Seller Centre dan isi tarif akun Anda, karena angka otomatis ini hanya referensi sekunder.":"Opsional: isi hanya jika tarif toko Anda berbeda dari tarif referensi.");
  $("categoryNote").className=requires?"note warn":"note good";
  $("categoryNote").textContent=requires?
@@ -498,6 +554,8 @@ function shopeeXtra(){
  let rate;
  if(mall)rate=isNewMall?chosen[key]:chosen[oldKey];
  else rate=isNewRetail?chosen[key]:chosen[oldKey];
+ const manualXtra=val("shopeeXtraRateManual").trim();
+ if(manualXtra!=="")rate=rateNumber(manualXtra);
  const newSchedule=mall?isNewMall:isNewRetail;
  const cap=newSchedule?(size==="special"?80000:60000):(size==="special"?60000:40000);
  return {rate:rate,cap:cap};
@@ -547,6 +605,16 @@ function collectIssues(){
   if(v===null)issues.push("PPN atas komisi affiliate harus angka 0 sampai di bawah 100%.");
  }
  if(val("manualBaseRate").trim()!==""&&rateNumber(val("manualBaseRate"))===null)issues.push("Tarif komisi/admin harus di bawah 100%.");
+ if(m==="Shopee"&&val("seller")==="Non-Star"){
+  const firstUpload=val("shopeeFirstUpload").trim(),ordersBefore=val("shopeeCompletedBefore").trim();
+  if(firstUpload&&!isValidISODate(firstUpload))issues.push("Tanggal upload produk pertama tidak valid.");
+  if(firstUpload&&firstUpload>val("dateUsed"))issues.push("Tanggal upload produk pertama tidak boleh setelah tanggal transaksi.");
+  if(firstUpload<"2026-08-01"&&firstUpload&&ordersBefore==="")issues.push("Isi jumlah pesanan selesai sebelum transaksi untuk memeriksa pembebasan 50 pesanan pertama.");
+  if(ordersBefore!==""&&(!Number.isInteger(Number(ordersBefore))||Number(ordersBefore)<0))issues.push("Jumlah pesanan selesai sebelum transaksi harus bilangan bulat nol atau lebih.");
+  if(ordersBefore!==""&&!firstUpload)issues.push("Isi tanggal upload produk pertama agar jumlah pesanan dapat dipakai untuk menghitung pengecualian.");
+  if(checked("shopeeAdminExemptionConfirmed")&&(!firstUpload||!ordersBefore))issues.push("Isi tanggal upload pertama dan jumlah pesanan selesai sebelum mengonfirmasi pembebasan admin.");
+ }
+ if(checked("shopeeXtraOn")&&val("shopeeXtraRateManual").trim()!==""&&rateNumber(val("shopeeXtraRateManual"))===null)issues.push("Override tarif Gratis Ongkir XTRA harus angka 0 sampai di bawah 100%.");
  if(checked("lazadaFreeShip")){
   if(val("lazadaFreeShipRate").trim()==="")issues.push("Isi tarif Free Shipping Max Lazada.");
   else if(rateNumber(val("lazadaFreeShipRate"))===null)issues.push("Tarif Free Shipping Max harus di bawah 100%.");
@@ -564,9 +632,11 @@ function feeBreakdown(price){
  const m=val("market"),s=val("seller"),qty=Math.max(1,Math.floor(num("qty"))),hpp=num("hpp"),discount=num("discount");
  const unit=Math.max(0,price-discount),sales=unit*qty,rows=[];
  function add(name,amount,note){if(amount>0)rows.push({name:name,amount:amount,note:note||""});}
- let adminRate=baseRate(),processFee=0,tax=0,extraProfitFees=0;
+ const shopeeEligibility=m==="Shopee"?currentShopeeNonStarEligibility():null;
+ let adminRate=(shopeeEligibility&&shopeeEligibility.adminFeeFree)?0:baseRate(),processFee=0,tax=0,extraProfitFees=0;
  if(m==="Shopee"){
-  add("Biaya administrasi",sales*adminRate/100,pct(adminRate));
+  if(adminRate>0)add("Biaya administrasi",sales*adminRate/100,pct(adminRate));
+  else if(shopeeEligibility&&shopeeEligibility.adminFeeFree)rows.push({name:"Biaya administrasi",amount:0,note:"Pembebasan 0% terkonfirmasi di Seller Centre untuk masa bebas Non-Star."});
   if(s==="Shopee Mall")add("Biaya Pembayaran Mall",Math.min(unit*.018,50000)*qty,"1,8% · maks. Rp50.000 per produk");
   if(checked("shopeeXtraOn")){
    const x=shopeeXtra();add("Gratis Ongkir XTRA",Math.min(unit*x.rate/100,x.cap)*qty,pct(x.rate)+" · maks. "+money(x.cap)+"/produk");
@@ -576,7 +646,9 @@ function feeBreakdown(price){
   if(promo==="plus")add("Promo XTRA+",Math.min(unit*.065,80000)*qty,"6,5% · maks. Rp80.000/produk");
   if(checked("shopeeLiveOn")){const r=promo==="promo"?2:3;add("Shopee Live XTRA",Math.min(unit*r/100,20000)*qty,pct(r)+" · maks. Rp20.000/produk");}
   if(checked("shopeePreorderOn"))add("Layanan Pre-order",sales*.03,"3% · hanya kategori yang memenuhi syarat");
-  processFee=1250;add("Biaya proses pesanan",processFee,"Rp1.250 per transaksi selesai");
+  processFee=(shopeeEligibility&&shopeeEligibility.processFeeFree)?0:1250;
+  if(processFee>0)add("Biaya proses pesanan",processFee,"Rp1.250 per transaksi selesai");
+  else rows.push({name:"Biaya proses pesanan",amount:0,note:"Gratis untuk 50 pesanan selesai pertama; tanggal upload pertama dan jumlah pesanan diisi pengguna."});
  }
  if(m==="TikTok Shop"||m==="Tokopedia"){
   const saving=Math.min(100,Math.max(0,num("commissionSaving")));
@@ -654,6 +726,17 @@ function calculate(){
  if(val("market")==="Lazada")notes.push("Lazada menggunakan tarif komisi manual karena tarif kategori berubah pada 7 Desember 2026.");
  if(val("market")==="TikTok Shop"||val("market")==="Tokopedia")notes.push("Tarif komisi dan dinamis harus diperiksa lagi menjelang/per tanggal 22 Desember 2026.");
  if(val("market")==="Blibli")notes.push("Biaya tambahan akun dapat muncul pada tab kontrak Blibli yang belum terdata otomatis.");
+ if(val("market")==="Shopee"&&val("seller")==="Non-Star"){
+  const e=currentShopeeNonStarEligibility();
+  if(!val("shopeeFirstUpload"))notes.push("Hitungan memakai biaya penuh secara konservatif. Isi tanggal upload pertama dan jumlah pesanan selesai bila toko mungkin masih dalam masa bebas biaya.");
+  else if(val("shopeeFirstUpload")<"2026-08-01"&&val("shopeeCompletedBefore").trim()!==""){
+   if(e.processFeeFree)notes.push("Biaya proses Rp1.250 dibebaskan untuk pesanan ke-"+e.currentOrderNumber+" dari 50 pesanan pertama.");
+   if(e.eligibleForAdminFeeFree&&!e.adminFeeFree)notes.push("Syarat tanggal dan jumlah pesanan menunjukkan kemungkinan masa bebas admin; centang konfirmasi hanya jika Seller Centre benar-benar menampilkan tarif 0%.");
+   if(e.adminFeeFree)notes.push("Admin 0% diterapkan berdasarkan konfirmasi pengguna dan syarat tanggal/jumlah pesanan.");
+   if(!e.processFeeFree)notes.push("Ambang 50 pesanan pertama telah terlewati; biaya proses Rp1.250 dikenakan.");
+  }
+ }
+ if(checked("shopeeXtraOn")&&val("shopeeXtraRateManual").trim()!=="")notes.push("Tarif Gratis Ongkir XTRA memakai override manual dari Seller Centre.");
  $("calcNote").className="note good";$("calcNote").textContent="Harga jual dihitung untuk target profit "+pct(num("target"))+" dari total HPP. "+notes.join(" ");
 }
 function readAllProductEvents(){
