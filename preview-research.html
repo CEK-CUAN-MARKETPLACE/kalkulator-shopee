@@ -185,7 +185,7 @@ function setMarket(m){
  "Shopee":"Pilih status Non-Star, Star, Star+, atau Shopee Mall. Kolom Mall, biaya pengecualian Non-Star, dan program hanya tampil jika relevan.",
  "TikTok Shop":"Marketplace dan Mall menggunakan tarif komisi yang berbeda. Komisi dasar dan komisi dinamis dipisahkan.",
  "Tokopedia":"Form Tokopedia terpisah dari Blibli. Data tarif mengikuti toko Tokopedia yang sudah terintegrasi dengan sistem Shop.",
- "Lazada":"Marketplace dan LazMall dipisahkan. Tarif kategori terbaru masih perlu rekonsiliasi; hasil tidak akan dipaksakan dari rentang.",
+ "Lazada":"43 kategori Marketplace dari artikel resmi; semua tarif termasuk PPN dan berupa rentang, bukan tarif subkategori. LazMall perlu tabel tersendiri.",
  "Blibli":"Channel Online/Instore hanya ditampilkan untuk Blibli. Tipe seller Regular/Flagship menentukan tarif Online."
  };
  $("marketNote").textContent=notes[m];
@@ -248,7 +248,7 @@ function chooseCategory(r){
  var canRate=rate!==null&&rate!==undefined;
  if(market==="Lazada"||r.needsSubcategory){
   $("categoryNote").className="note warn";
-  $("categoryNote").textContent=market==="Lazada"?"Data yang tersedia hanya rentang kategori, bukan tarif pasti subkategori terbaru setelah perubahan Desember. Harga jual otomatis belum diaktifkan untuk kategori ini.":"Tarif parent kategori menunjukkan perlu pilih subkategori. Tarif belum boleh dihitung dari persentase perkiraan.";
+  $("categoryNote").textContent=market==="Lazada"?"Tarif resmi tersedia untuk 43 kategori Marketplace, termasuk PPN, tetapi sebagian berupa rentang. Tarif subkategori dan LazMall belum cukup spesifik untuk harga jual otomatis.":"Tarif parent kategori menunjukkan perlu pilih subkategori. Tarif belum boleh dihitung dari persentase perkiraan.";
  }else{
   $("categoryNote").className="note ok";
   $("categoryNote").textContent="Tarif dasar ditemukan untuk pilihan marketplace, status toko dan kategori ini. Komponen program opsional ditambahkan terpisah.";
