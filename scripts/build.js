@@ -44,4 +44,4 @@ for (const relativePath of appFiles) {
   fs.copyFileSync(source, destination);
 }
 
-console.log("Build CEK CUAN MARKETPLACE V1 selesai. " + appFiles.length + " file aplikasi dan database disalin ke dist/.");
+console.log("Build CEK CUAN MARKETPLACE V2 selesai. " + appFiles.length + " file aplikasi dan database disalin ke dist/.");
