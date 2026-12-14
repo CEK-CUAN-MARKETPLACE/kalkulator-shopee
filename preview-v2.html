@@ -414,9 +414,14 @@ function getDynamicRow(){
 function updateDynamicPreview(){
  const m=val("market");if(m!=="TikTok Shop"&&m!=="Tokopedia")return;
  const row=getDynamicRow(),auto=row?.dynamicCommissionPercent,help=$("dynamicAutoHelp");
- if(help)help.textContent=auto===null||auto===undefined?"Kelompok L1 tidak punya padanan yang dapat dipastikan. Masukkan angka dari Seller Center.":"Tarif referensi kelompok kategori besar: "+pct(auto)+". Angka bisa dikoreksi sesuai Seller Center.";
  const d=$("dynamicRateManual"),c=$("dynamicCap");
- if(d&&!d.value&&auto!==null&&auto!==undefined&&!dateRateExpired())d.placeholder="Otomatis: "+auto+"% · bisa isi koreksi";
+ if(help)help.textContent=auto===null||auto===undefined
+  ?"Kelompok kategori L1 belum punya padanan tarif resmi. Isi angka dari Seller Center."
+  :"Sumber resmi Seller University (diperbarui 16 Sep 2026): "+pct(auto)+
+   " · batas Rp"+Number(row.dynamicCommissionCap||60000).toLocaleString("id-ID")+
+   "/item. Dasar hitung: harga produk dikurangi diskon seller; ongkir dan diskon platform tidak masuk.";
+ if(d&&!d.value&&auto!==null&&auto!==undefined&&!dateRateExpired())d.placeholder="Otomatis dari sumber resmi: "+auto+"% · bisa koreksi manual";
+ if(c&&!dateRateExpired()&&(!c.value||c.value==="60000"))c.value=String(row?.dynamicCommissionCap||60000);
  if(dateRateExpired()&&d){d.placeholder="Tarif baru wajib diisi";if(c)c.value=c.value==="60000"?"":c.value;}
 }
 function drawCoverage(){
@@ -515,7 +520,7 @@ function collectIssues(){
   if(dateRateExpired()&&d==="")issues.push("Isi Komisi Dinamis yang berlaku sejak 22 Desember 2026.");
   else if(!dateRateExpired()&&d===""&&(auto===null||auto===undefined))issues.push("Isi Komisi Dinamis kategori L1.");
   if(dateRateExpired()&&val("dynamicCap").trim()==="")issues.push("Isi batas maksimum Komisi Dinamis pasca-perubahan.");
-  if(checked("growthOn")&&val("growthRateManual").trim()===""&&getDynamicRow()?.growthXtraRegularPercent==null)issues.push("Isi tarif Growth Xtra untuk kategori ini.");
+  if(checked("growthOn")&&val("growthRateManual").trim()==="")issues.push("Isi tarif Growth Xtra sesuai Seller Center. Angka referensi lama belum diverifikasi sebagai tarif resmi terkini.");
  }
  if(checked("affiliateOn")){
   const a=rateNumber(val("affiliateRate")),v=val("affiliateVat").trim()===""?0:rateNumber(val("affiliateVat"));
@@ -648,6 +653,31 @@ async function boot(){
   const response=await fetch("./marketplace-fees-2026-11-25.json",{cache:"no-store"});
   if(!response.ok)throw new Error("HTTP "+response.status);
   DB=await response.json();
+  try{
+   const officialResponse=await fetch("./data/tiktok-tokopedia-dynamic-commission-2026-09-16.json",{cache:"no-store"});
+   if(!officialResponse.ok)throw new Error("HTTP "+officialResponse.status);
+   const officialData=await officialResponse.json();
+   const priorGrowthRows=DB.tiktokProgramL1||[];
+   DB.tiktokProgramL1=officialData.rates.map(function(r){
+    const prior=priorGrowthRows.find(function(p){return normalize(p.categoryL1)===normalize(r.category_l1_local);});
+    return {
+     categoryL1:r.category_l1_local,
+     dynamicCommissionPercent:r.dynamic_commission_percent,
+     dynamicCommissionCap:r.cap_idr_per_item,
+     dynamicCommissionSource:officialData.metadata.source_url,
+     dynamicCommissionVerifiedOn:officialData.metadata.verified_on,
+     growthXtraRegularPercent:prior?.growthXtraRegularPercent??null,
+     growthXtraSourceStatus:"secondary-reference; seller-centre confirmation required"
+    };
+   });
+   DB.metadata.officialDynamicCommission={
+    source:officialData.metadata.source_url,
+    verifiedOn:officialData.metadata.verified_on,
+    categoryL1Rows:officialData.rates.length
+   };
+  }catch(officialErr){
+   console.warn("Official dynamic commission dataset unavailable; legacy reference rows are not promoted to official.",officialErr);
+  }
   $("coverage").innerHTML="";
   $("dateUsed").value=new Date().toISOString().slice(0,10);
   activeMarketKey=val("market");
