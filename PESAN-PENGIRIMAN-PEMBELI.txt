@@ -1,10 +1,10 @@
 TERIMA KASIH SUDAH MEMBELI CEK CUAN MARKETPLACE! 🙌
 
 Akses Aplikasi V2:
-[GANTI DENGAN URL APLIKASI NETLIFY SETELAH DEPLOY]
+https://cek-cuan-marketplace.ridwanpangestu0706.workers.dev/
 
 Panduan Pengguna V2:
-[GANTI DENGAN URL PANDUAN NETLIFY SETELAH DEPLOY]
+https://cek-cuan-marketplace.ridwanpangestu0706.workers.dev/panduan
 
 MULAI PAKAI:
 1. Buka aplikasi melalui browser HP atau komputer.
@@ -20,7 +20,7 @@ PENTING:
 - Tarif Shopee dalam database kategori adalah referensi sekunder; label tambahan hanya untuk pencarian dan wajib diisi manual.
 - Dataset tarif TikTok Shop/Tokopedia berlaku untuk periode 18 Mei–21 Desember 2026. Tarif mulai 22 Desember 2026 harus diperiksa dan dimasukkan dari Seller Center.
 - Lazada memakai tarif kategori manual. Blibli perlu dicocokkan dengan channel dan kontrak akun.
-- Mode Harga Jual menghitung satu SKU dan merekomendasikan harga berdasarkan target profit. Mode Simulasi Pesanan mendukung beberapa SKU, tetapi harga jual dan tarif persentase setiap SKU harus diisi manual; biaya proses pesanan dialokasikan secara proporsional.
+- Aplikasi menghitung satu SKU per simulasi. Kuantitas adalah jumlah unit SKU yang sama dalam satu pesanan; belum tersedia simulasi gabungan beberapa SKU.
 - Input diproses di browser; profil toko tersimpan lokal dan tidak tersinkron antarperangkat.
 - Versi saat ini tidak memiliki login, kode aktivasi, atau pembatasan lisensi pembeli. Tautan aplikasi bersifat publik dan dapat dibuka oleh siapa pun yang memilikinya.
 
