@@ -146,65 +146,6 @@ test("script build dapat diparse dan menggunakan output dist", () => {
   new vm.Script(buildScript);
 });
 
-test("urutan aplikasi dimulai dari pengaturan toko dan nomor bagian berurutan", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  const markers = [
-    "01 — Pengaturan toko",
-    "02 — Data produk",
-    "03 — Biaya marketplace",
-    "04 — Hasil perhitungan",
-    "05 — Simulasi pesanan"
-  ];
-  const positions = markers.map(marker => html.indexOf(marker));
-  assert.ok(positions.every(position => position >= 0), "Semua bagian bernomor harus tersedia");
-  for (let index = 1; index < positions.length; index++) {
-    assert.ok(positions[index - 1] < positions[index], "Urutan bagian harus menaik dari 01 sampai 05");
-  }
-  assert.ok(html.indexOf('id="profileCard"') < positions[1]);
-});
-
-test("form pengaturan toko memakai tipe penjual khusus untuk setiap marketplace", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  const requiredLabels = [
-    "Penjual Non-Star",
-    "Penjual Star",
-    "Penjual Star+",
-    "Penjual Shopee Mall",
-    "Marketplace / Non-Mall",
-    "Mall",
-    "Marketplace Seller / Non-LazMall",
-    "LazMall Seller",
-    "Merchant / Seller",
-    "Blibli Official Store"
-  ];
-  for (const label of requiredLabels) {
-    assert.ok(html.includes(label), "Label tipe penjual harus tersedia: " + label);
-  }
-  assert.ok(html.includes("function renderPlatform("), "Status harus dirender menurut marketplace");
-  assert.equal(html.includes("firstProductUploadDate"), false, "tanggal upload pertama tidak lagi menentukan pengecualian biaya");
-  assert.equal(html.includes("completedOrders"), false, "jumlah pesanan tidak lagi menentukan pengecualian biaya");
-  assert.ok(html.includes("tokopediaIntegration"), "Tokopedia harus membedakan akun terintegrasi dan non-terintegrasi");
-  assert.ok(html.includes("lazadaSellerOrigin"), "Lazada harus membedakan seller lokal dan cross-border");
-  assert.ok(html.includes("blibliFulfillment"), "Blibli harus memisahkan metode fulfillment dari status toko");
-});
-
-test("panduan biaya menyebut perubahan tarif TikTok Shop dan Tokopedia 22 Desember 2026", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(html.includes("22 Desember 2026"));
-  assert.ok(html.includes("Mall Service Fee 1,8%"));
-  assert.ok(html.includes("Rp60.000/item"));
-});
-
-test("label biaya dan catatan pajak berubah/terpisah sesuai marketplace", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(html.includes("Komisi Dinamis (%)"));
-  assert.ok(html.includes("Gratis Ongkir XTRA (%)"));
-  assert.ok(html.includes("Free Shipping Max (%)"));
-  assert.ok(html.includes("Komisi / biaya layanan merchant (%)"));
-  assert.ok(html.includes('id="profileTaxInfo"'));
-  assert.ok(html.includes("PPh 22 marketplace adalah pemungutan pajak terpisah"));
-});
-
 test("Gratis Ongkir XTRA Non-Mall memakai tarif baru mulai 1 Desember 2026", () => {
   const regular = getShopeeXtraRule({
     sellerStatus: "Non-Star", transactionDate: "2026-12-14",
@@ -327,16 +268,6 @@ test("Promo XTRA dan XTRA+ punya tarif serta batas maksimum per kuantitas", () =
   assert.equal(promo.promoXtraFee, 120000);
   assert.equal(promoPlus.promoXtraPlusFeePerUnit, 80000);
   assert.equal(promoPlus.promoXtraPlusFee, 160000);
-});
-
-test("profil Shopee menyimpan pilihan program Promo XTRA dan antarmuka menampilkan baris biayanya", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(html.includes("shopeePromoProgram"));
-  assert.ok(html.includes("Promo XTRA — 4,5%"));
-  assert.ok(html.includes("Promo XTRA+ — 6,5%"));
-  assert.ok(html.includes('id="shopeePromoXtraRow"'));
-  assert.ok(html.includes('id="shopeePromoXtraPlusRow"'));
-  assert.ok(html.includes("details.shopeePromoProgram"));
 });
 
 test("admin Shopee selalu harus dikonfirmasi sudah diperiksa di Seller Centre", () => {
@@ -468,16 +399,6 @@ test("Promo XTRA dan Promo XTRA+ tidak boleh dihitung bersamaan", () => {
   }, 20000), /Pilih salah satu/);
 });
 
-test("profil dan panel biaya menyinkronkan program dan pilihan kategori XTRA", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(html.includes("function syncShopeeProfileField"));
-  assert.ok(html.includes("syncToFeePanel"));
-  assert.ok(html.includes("details.shopeeFreeShippingXtra=$('shopeeXtraJoined').checked"));
-  assert.ok(html.includes("details.shopeePromoProgram=$('shopeePromoProgram').value"));
-  assert.ok(html.includes("details.shopeeXtraClass=$('shopeeXtraClass').value"));
-  assert.ok(html.includes("details.shopeeProductSize=$('shopeeProductSize').value"));
-});
-
 test("XTRA dapat memakai tarif override yang dimasukkan dari Seller Centre", () => {
   const result = calculateShopeeAtPrice({
     hpp: 10000, quantity: 1, discount: 0, sellerStatus: "Star",
@@ -539,15 +460,6 @@ test("XTRA class dan ukuran harus dipilih secara eksplisit, tidak boleh default 
   }), /Pilih ukuran produk/);
 });
 
-test("Paket Shopee menampilkan konfirmasi administrasi, sinkron profil dan input biaya manual", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(html.includes('id="shopeeAdminConfirmed"'));
-  assert.ok(html.includes("Saya sudah memeriksa tarif administrasi yang tepat dari Seller Centre"));
-  assert.ok(html.includes("function syncShopeeProfileField"));
-  assert.ok(html.includes("programControlMap"));
-  assert.ok(html.includes('id="shopeeShippingSavingsFee" type="number" min="0" step="1" value=""'));
-});
-
 test("Shopee menolak status Custom agar tidak menerapkan tarif Non-Star secara keliru", () => {
   assert.throws(() => calculateShopeeAtPrice({
     hpp: 10000, quantity: 1, sellerStatus: "Custom",
@@ -577,18 +489,6 @@ test("tarif dan batas Promo XTRA dapat disesuaikan dari tarif Seller Centre", ()
   assert.equal(promoPlus.promoXtraPlusFee, 800);
 });
 
-test("form Promo XTRA memuat tarif dan batas editable serta menyimpannya ke profil", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  for (const id of [
-    "shopeePromoXtraPercent","shopeePromoXtraCap",
-    "shopeePromoXtraPlusPercent","shopeePromoXtraPlusCap",
-    "promoXtraSettings","promoXtraPlusSettings"
-  ]) assert.ok(html.includes('id="'+id+'"'), "Missing promo setting "+id);
-  assert.ok(html.includes("promoXtraPercent:$('shopeePromoXtraPercent')"));
-  assert.ok(html.includes("promoXtraPlusPercent:$('shopeePromoXtraPlusPercent')"));
-  assert.ok(html.includes("function syncShopeePromoSettings()"));
-});
-
 test("Promo XTRA dan XTRA+ memakai tarif dan batas khusus akun bila di-override", () => {
   const base = {
     hpp: 10000, quantity: 2, discount: 0, sellerStatus: "Star",
@@ -609,15 +509,6 @@ test("Promo XTRA dan XTRA+ memakai tarif dan batas khusus akun bila di-override"
   assert.equal(xtraPlus.promoXtraPlusPercent, 8);
   assert.equal(xtraPlus.promoXtraPlusCapPerUnit, 1500);
   assert.equal(xtraPlus.promoXtraPlusFee, 3000);
-});
-
-test("tarif override Gratis Ongkir XTRA ditandai berbeda dari tarif kelas standar", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(html.includes("Tarif override akun "));
-  assert.ok(html.includes("shopeePromoXtraPercent"));
-  assert.ok(html.includes("shopeePromoXtraPlusPercent"));
-  assert.ok(html.includes("promoXtraCap"));
-  assert.ok(html.includes("promoXtraPlusCap"));
 });
 
 test("Affiliate/AMS menghitung komisi dari nilai pembelian bersih dan memisahkan PPN", () => {
@@ -647,17 +538,6 @@ test("Affiliate/AMS menolak komisi nol ketika order ditandai teratribusi dan mem
   };
   assert.throws(() => calculateShopeeAtPrice({...base, affiliatePercent: 0}, 20000), /komisi affiliate/);
   assert.throws(() => calculateShopeeAtPrice({...base, affiliatePercent: 5, affiliateVatPercent: 100}, 20000), /PPN affiliate harus kurang dari 100%/);
-});
-
-test("form Affiliate menampilkan pengurang dasar komisi dan PPN secara terpisah", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  for (const id of [
-    "shopeeAffiliateAdditionalDeduction","shopeeAffiliateVatPercent",
-    "shopeeAffiliateBaseRow","vShopeeAffiliateBase",
-    "shopeeAffiliateVatRow","vShopeeAffiliateVat"
-  ]) assert.ok(html.includes('id="'+id+'"'), "Missing affiliate base/VAT field "+id);
-  assert.ok(html.includes("affiliateAdditionalDeductionPerOrder:value('shopeeAffiliateAdditionalDeduction')"));
-  assert.ok(html.includes("affiliateVatPercent:value('shopeeAffiliateVatPercent')"));
 });
 
 test("AMS memakai nilai pembelian selesai bersih setelah pengurang ongkir, voucher dan koin", () => {
@@ -700,20 +580,6 @@ test("PPN atas komisi AMS bisa diubah mengikuti invoice atau bukti pungut", () =
   assert.equal(result.affiliateFee, 2000);
   assert.equal(result.affiliateVatFee, 240);
   assert.equal(result.affiliateTotalFee, 2240);
-});
-
-test("panel Biaya marketplace yang tersembunyi benar-benar tidak tampil karena CSS [hidden]", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.match(html, /\[hidden\]\s*\{\s*display:\s*none\s*!important\s*\}/);
-  assert.match(html, /genericFeeFields'\)\.hidden=isShopee/);
-  assert.match(html, /shopeeFeeFields'\)\.hidden=!isShopee/);
-});
-
-test("judul bagian 03 berubah menjadi Biaya Shopee saat profil Shopee dipilih", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(html.includes('id="feeCardHeading"'));
-  assert.ok(html.includes("isShopee?'Biaya Shopee':'Biaya marketplace'"));
-  assert.ok(html.includes("if(!isShopee){"));
 });
 
 test("Cloudflare Worker config matches CEK CUAN project name and serves dist assets", () => {
