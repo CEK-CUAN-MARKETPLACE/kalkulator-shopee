@@ -199,10 +199,10 @@ test("kalkulator menolak tanggal transaksi yang kosong sebelum memakai tarif ber
     rateNumber: () => null,
     shopeeXtra: () => ({ rate: 0 })
   };
-  vm.runInNewContext(helper + "\\n" + collector + "; globalThis.issuesForTest = collectIssues();", context);
+  vm.runInNewContext(helper + "\n" + collector + "; globalThis.issuesForTest = collectIssues();", context);
   assert.ok(context.issuesForTest.includes("Tanggal transaksi wajib diisi dengan tanggal yang valid."));
   context.val = id => id === "dateUsed" ? "2026-12-15" : "";
   context.chosen = {};
-  vm.runInNewContext(helper + "\\n" + collector + "; globalThis.issuesForTest = collectIssues();", context);
+  vm.runInNewContext(helper + "\n" + collector + "; globalThis.issuesForTest = collectIssues();", context);
   assert.equal(context.issuesForTest.includes("Tanggal transaksi wajib diisi dengan tanggal yang valid."), false);
 });
