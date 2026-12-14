@@ -11,13 +11,15 @@ MULAI PAKAI:
 2. Pilih marketplace, tipe toko, dan tanggal transaksi.
 3. Cari kategori/subkategori produk yang paling sesuai.
 4. Periksa tarif referensi. Bila tarif belum tersedia atau berbeda dengan akun, masukkan tarif dari Seller Centre/Seller Center.
-5. Aktifkan hanya program yang benar-benar diikuti dan isi biaya sesuai akun/pesanan.
-6. Masukkan HPP, diskon penjual, kuantitas SKU, target profit, dan pembulatan.
-7. Tekan “Hitung harga jual”, lalu periksa harga rekomendasi, uang bersih, profit, serta rincian biaya.
+5. Untuk Shopee Non-Star, isi tanggal upload produk pertama dan jumlah pesanan selesai sebelum transaksi bila ingin menghitung pengecualian biaya proses 50 pesanan pertama.
+6. Centang konfirmasi admin 0% hanya jika Seller Centre menunjukkan pembebasan admin masih berlaku. Isi override Gratis Ongkir XTRA bila tarif akun berbeda, termasuk 0% jika memang mendapat masa bebas.
+7. Aktifkan hanya program yang benar-benar diikuti dan isi biaya sesuai akun/pesanan.
+8. Masukkan HPP, diskon penjual, kuantitas SKU, target profit, dan pembulatan.
+9. Tekan “Hitung harga jual”, lalu periksa harga rekomendasi, uang bersih, profit, serta rincian biaya.
 
 PENTING:
 - Tarif marketplace dapat berubah; cocokkan dengan Seller Centre/Seller Center dan settlement aktual.
-- Tarif Shopee dalam database kategori adalah referensi sekunder; label tambahan hanya untuk pencarian dan wajib diisi manual.
+- Tarif kategori Shopee dalam database adalah referensi sekunder; label tambahan hanya untuk pencarian dan wajib diisi manual. Pengecualian Non-Star dan program harus cocok dengan akun serta dikonfirmasi di Seller Centre.
 - Dataset tarif TikTok Shop/Tokopedia berlaku untuk periode 18 Mei–21 Desember 2026. Tarif mulai 22 Desember 2026 harus diperiksa dan dimasukkan dari Seller Center.
 - Lazada memakai tarif kategori manual. Blibli perlu dicocokkan dengan channel dan kontrak akun.
 - Aplikasi menghitung satu SKU per simulasi. Kuantitas adalah jumlah unit SKU yang sama dalam satu pesanan; belum tersedia simulasi gabungan beberapa SKU.
