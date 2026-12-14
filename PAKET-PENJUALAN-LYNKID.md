@@ -91,8 +91,8 @@ Gunakan isi file `PESAN-PENGIRIMAN-PEMBELI.txt`. Pastikan tautan aplikasi dan pa
 - Pastikan pesan pengiriman menyertakan kedua tautan dan cara mulai pakai yang benar.
 - Jangan menulis “tarif otomatis update”, “semua marketplace full otomatis”, atau “simulasi multi-SKU”. Jelaskan bahwa satu simulasi menghitung satu SKU dengan kuantitas beberapa unit. Jangan mengklaim “profil tersimpan permanen” atau “kode aktivasi”.
 - Jangan mengklaim akses eksklusif/lifetime per pembeli selama URL publik belum dilindungi lisensi atau autentikasi.
-- Terbitkan produk hanya setelah URL Netlify final sudah aktif, semua tes manual selesai, harga sudah ditetapkan, dan alur pembelian/pengiriman diuji dari sisi calon pembeli.
+- Terbitkan produk hanya setelah URL Cloudflare Workers aktif dan kedua tautan sudah diuji, semua tes manual selesai, harga sudah ditetapkan, dan alur pembelian/pengiriman diuji dari sisi calon pembeli.
 
 ## Catatan untuk penjual
 
-Aplikasi V2 sudah dibangun dan lulus tes otomatis. Domain Netlify final belum dibuat; ganti kedua tautan produk dengan URL Netlify setelah deploy dan QA. Pembayaran, kode aktivasi, login pembeli, lisensi lifetime, dan pembatasan akses belum terintegrasi; hal tersebut perlu disiapkan terpisah sebelum menjualnya sebagai produk dengan akses privat per pembeli.
+Aplikasi V2 sudah dibangun dan lulus tes otomatis. Hosting Cloudflare Workers sudah aktif; gunakan URL aplikasi dan panduan yang tercantum di atas. Pembayaran, kode aktivasi, login pembeli, lisensi lifetime, dan pembatasan akses belum terintegrasi; hal tersebut perlu disiapkan terpisah sebelum menjualnya sebagai produk dengan akses privat per pembeli.
