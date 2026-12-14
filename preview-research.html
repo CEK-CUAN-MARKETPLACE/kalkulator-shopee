@@ -292,15 +292,33 @@ function renderFees(){
   optHtml+='<div class="subfields" id="affiliateFields" hidden><div class="field"><label for="affiliateRate">Komisi AMS yang diatur toko (%)</label><input id="affiliateRate" type="number" min="0" max="100" step="0.1" placeholder="Masukkan sesuai Seller Centre"><div class="hint">Hanya satu tarif khusus akun yang perlu dimasukkan. Tidak ada angka default dari marketplace.</div></div></div>';
  }else if(market==="TikTok Shop"||market==="Tokopedia"){
   var base=s==="Mall"?r.commission_mall_pct:r.commission_marketplace_pct;
-  reqHtml+=feeCard("Komisi platform", "Sesuai subkategori; dasar harga produk setelah diskon penjual",pct(base));
-  reqHtml+=feeCard("Komisi dinamis", "Sesuai kategori; batas maksimum Rp60.000 per produk",pct(r.dynamic_commission_pct));
-  reqHtml+=feeCard("Biaya pemrosesan pesanan", "Rp1.250 per pesanan yang berhasil dikirim", "Rp1.250");
-  if(s==="Mall")reqHtml+=feeCard("Biaya layanan Mall","1,8%; maksimum Rp50.000 per produk","1,8%");
-  optHtml+=makeToggle("optPreorder","Layanan Pre-order","3% dari harga setelah diskon penjual.")+
-   makeToggle("optAffiliate","Komisi Affiliate kreator","Tarif ditentukan seller pada rencana affiliate akun.");
-  optHtml+='<div class="subfields" id="affiliateFields" hidden><div class="field"><label for="affiliateRate">Komisi affiliate yang ditetapkan toko (%)</label><input id="affiliateRate" type="number" min="0" max="100" step="0.1" placeholder="Sesuai Seller Center"><div class="hint">Tarif ini berbeda tiap rencana affiliate dan akun.</div></div></div>';
-  eligHtml='<div class="note warn">Pengurangan komisi GMV Max dan Growth Xtra bergantung pada kampanye aktif serta rasio belanja iklan toko. Lampiran resmi yang memuat seluruh tarif final belum berhasil diekstrak, sehingga pengurangan belum dihitung di preview ini.</div><div class="note">Biaya logistik bergantung pada layanan, rute, dan berat paket. Data ongkir belum masuk ke database kalkulator ini.</div>';
- }else if(market==="Lazada"){
+  var dyn=r.dynamic_commission_pct;
+  reqHtml+=feeCard("Komisi platform", "Tarif per subkategori dari tabel rujukan; dasar harga setelah diskon seller",base===null||base===undefined?"Belum ada tarif":pct(base));
+  reqHtml+=feeCard("Komisi dinamis", "Tarif cluster resmi "+(r.dynamic_commission_cluster||"belum dipetakan")+"; cap Rp60.000/item; termasuk pajak",dyn===null||dyn===undefined?"Belum dipetakan":pct(dyn));
+  reqHtml+=feeCard("Biaya pemrosesan pesanan", "Rp1.250 per pesanan berhasil dikirim; rebate 50 pesanan pertama untuk seller baru", "Rp1.250");
+  reqHtml+=feeCard("Biaya logistik", "Berdasarkan layanan, rute dan berat paket; estimasi publik Rp540–Rp5.060/order", "Pilih rute");
+  if(s==="Mall")reqHtml+=feeCard("Biaya layanan Mall","1,8%; maksimum Rp50.000 per produk; termasuk pajak","1,8%");
+  var logServices=Object.keys(db.tiktok_shop_tokopedia.logistics.services);
+  var logServiceOptions=logServices.map(function(x){return '<option value="'+clean(x)+'">'+clean(x)+'</option>';}).join("");
+  var weightOptions=db.tiktok_shop_tokopedia.logistics.weight_bands.map(function(w,i){return '<option value="'+i+'">'+clean(w.label)+'</option>';}).join("");
+  eligHtml='<div class="grid"><label class="toggle"><input type="checkbox" id="ttFirst50"><span><b>Seller baru: 50 pesanan pertama</b><small>Rebate biaya proses diberikan di akhir bulan; pilih hanya bila masih memenuhi syarat.</small></span></label><div class="field"><label for="ttLogisticsService">Layanan pengiriman</label><select id="ttLogisticsService"><option value="">Pilih layanan</option>'+logServiceOptions+'</select></div><div class="field"><label for="ttLogisticsRoute">Rute pengiriman</label><select id="ttLogisticsRoute" disabled><option value="">Pilih rute</option></select></div><div class="field" id="ttWeightWrap"><label for="ttLogisticsWeight">Berat paket yang dikenakan</label><select id="ttLogisticsWeight" disabled><option value="">Pilih berat</option>'+weightOptions+'</select></div></div><div class="note warn">Biaya logistik dalam preview memakai rate card referensi publik untuk estimasi. Nilai settlement aktual mengikuti ukuran dan rute aktual dari penyedia logistik.</div><div class="note">Biaya proses dan komisi dinamis dikenakan pada pesanan yang berhasil dikirim. Komisi dinamis tetap dipungut bila pesanan berhasil dikirim lalu kemudian diretur/refund.</div>';
+  optHtml+=makeToggle("optPreorder","Layanan Pre-order","3% dari harga item setelah diskon seller.")+
+   makeToggle("optGrowthXtra","Growth Xtra","Regular sesuai tarif program; Super 2%, maksimum Rp20.000/item.")+
+   makeToggle("optLiveSpecial","Live Specials","2%, maksimum Rp20.000/SKU order; hanya untuk seller Growth Xtra.")+
+   makeToggle("optAffiliate","Komisi Affiliate kreator","Rate ditentukan seller pada Open/Target Collaboration.");
+  optHtml+='<div class="subfields" id="gxpFields" hidden><div class="grid"><div class="field"><label for="gxpType">Jenis Growth Xtra</label><select id="gxpType"><option value="Regular">Regular</option><option value="Super">Super</option></select></div><div class="field" id="gxpRateWrap"><label for="gxpRate">Tarif GXP Regular (%)</label><input id="gxpRate" type="number" min="0" max="100" step="0.1" placeholder="Sesuai program seller"></div></div><div class="hint">Super dikenakan 2% dengan batas Rp20.000 per produk. Regular mengikuti rate program pada akun Seller Center.</div></div>';
+  optHtml+='<div class="subfields" id="affiliateFields" hidden><div class="field"><label for="affiliateRate">Komisi affiliate yang ditetapkan toko (%)</label><input id="affiliateRate" type="number" min="0" max="100" step="0.1" placeholder="Sesuai rencana affiliate Seller Center"><div class="hint">Tidak ada satu tarif default untuk semua toko.</div></div></div>';
+  optHtml+='<details style="grid-column:1/-1;margin-top:4px"><summary style="cursor:pointer;font-size:11px;font-weight:850;color:#bdd0df;padding:8px">Program lanjutan dan biaya akun khusus</summary><div class="toggle-list" style="margin-top:8px">'+
+    makeToggle("optSAP","Swift Accelerator Program","Biaya 6%–29,2% + affiliate + biaya platform.")+
+    makeToggle("optPayLater","PayLater Seller Promo","Rate campaign khusus akun + PPN.")+
+    makeToggle("optCofunded","Campaign Co-funded","Biaya berdasarkan rate campaign.")+
+    makeToggle("optMarketing","Marketing Benefits Package","Tarif tergantung paket; tidak selalu biaya per order.")+
+   '</div>'+
+   '<div class="subfields" id="sapFields" hidden><div class="field"><label for="sapRate">Tarif layanan SAP sesuai akun (%)</label><input id="sapRate" type="number" min="0" max="100" step="0.1" placeholder="6–29,2% sesuai program"></div></div>'+
+   '<div class="subfields" id="payLaterFields" hidden><div class="field"><label for="payLaterRate">Tarif campaign PayLater sebelum PPN (%)</label><input id="payLaterRate" type="number" min="0" max="100" step="0.1" placeholder="Sesuai campaign seller"></div><div class="hint">Formula resmi: rate × (Customer Payment − Refund) × (1 + VAT).</div></div>'+
+   '<div class="subfields" id="cofundFields" hidden><div class="field"><label for="cofundRate">Tarif co-funded campaign (%)</label><input id="cofundRate" type="number" min="0" max="100" step="0.1" placeholder="Sesuai campaign"></div></div>'+
+   '<div class="note">GMV Max Ads merupakan biaya iklan terpisah dari komisi platform. Marketing Benefits Package bergantung pada paket. Seller-fault return fee hanya timbul pada kasus retur akibat kesalahan seller. Keduanya tidak dimasukkan otomatis ke biaya standar per pesanan.</div></details>';
+  }else if(market==="Lazada"){
   reqHtml+=feeCard("Komisi kategori Marketplace","Tarif resmi per 43 kategori, termasuk PPN; beberapa kategori berupa rentang sehingga belum dapat dipakai untuk harga pasti","Tabel kategori");
   reqHtml+=feeCard("Biaya proses pesanan","Rp1.250 per pesanan; berlaku untuk toko berusia lebih dari 90 hari","Bersyarat");
   reqHtml+=feeCard("Voucher Campaign","Ditanggung Lazada; seller tidak dikenai biaya","Rp0");
@@ -338,16 +356,27 @@ function renderFees(){
  hookOptionals();applyEligibility();
 }
 function hookOptionals(){
- var ids=["optGox","optPromo","optPromoPlus","optLive","optVideo","optPreorder","optShipSavings","optAffiliate","optVoucher","optShipping","optFbb","optPayment"];
+ var ids=["optGox","optPromo","optPromoPlus","optLive","optVideo","optPreorder","optShipSavings","optAffiliate","optVoucher","optShipping","optFbb","optPayment","optGrowthXtra","optLiveSpecial","optSAP","optPayLater","optCofunded","optMarketing"];
  ids.forEach(function(id){
   if($(id))$(id).addEventListener("change",function(){
-   var map={optGox:"goxFields",optPreorder:"preorderFields",optAffiliate:"affiliateFields",optFbb:"fbbFields",optPayment:"paymentFields"};
+   var map={optGox:"goxFields",optPreorder:"preorderFields",optAffiliate:"affiliateFields",optFbb:"fbbFields",optPayment:"paymentFields",optGrowthXtra:"gxpFields",optSAP:"sapFields",optPayLater:"payLaterFields",optCofunded:"cofundFields"};
    if(map[id]&&$(map[id]))$(map[id]).hidden=!$(id).checked;
+   if(id==="optGrowthXtra"&&$("gxpFields"))$("gxpFields").hidden=!$(id).checked;
    applyEligibility();calculate();
   });
  });
- ["affiliateRate","goxSize","fbbSize","paymentType","preorderCategoryConfirmed","lazadaOver90"].forEach(function(id){if($(id))$(id).addEventListener("input",calculate);});
+ ["affiliateRate","goxSize","fbbSize","paymentType","preorderCategoryConfirmed","lazadaOver90","ttFirst50","ttLogisticsService","ttLogisticsRoute","ttLogisticsWeight","gxpType","gxpRate","sapRate","payLaterRate","cofundRate"].forEach(function(id){if($(id))$(id).addEventListener("change",calculate);});
+ if($("gxpType"))$("gxpType").addEventListener("change",function(){$("gxpRateWrap").hidden=$("gxpType").value==="Super";calculate();});
+ if($("ttLogisticsService"))$("ttLogisticsService").addEventListener("change",function(){populateLogisticsRoutes();calculate();});
+ if($("ttLogisticsRoute"))$("ttLogisticsRoute").addEventListener("change",calculate);
  if($("nonStarExempt"))$("nonStarExempt").addEventListener("change",function(){nonStarEligible=$("nonStarExempt").checked;applyEligibility();calculate();});
+}
+function populateLogisticsRoutes(){
+ if(!$("ttLogisticsService")||!$("ttLogisticsRoute"))return;
+ var service=$("ttLogisticsService").value,rows=db.tiktok_shop_tokopedia.logistics.services[service]||[];
+ $("ttLogisticsRoute").innerHTML='<option value="">Pilih rute</option>'+rows.map(function(row,i){return '<option value="'+i+'">'+clean(row.route)+'</option>';}).join("");
+ $("ttLogisticsRoute").disabled=!service;
+ if($("ttLogisticsWeight")){$("ttLogisticsWeight").disabled=!service||service==="Instant & Sameday";$("ttWeightWrap").classList.toggle("hidden",service==="Instant & Sameday");}
 }
 function applyEligibility(){
  if(market!=="Shopee"||$("sellerStatus").value!=="Non-Star"||!$("nonStarExempt"))return;
@@ -362,7 +391,7 @@ function addFee(list,name,rate,cap,basis){
  list.push({name:name,rate:Number(rate),cap:cap===undefined?null:cap,basis:basis||"item"});
 }
 function selectedFees(){
- var fees=[],fixed=0,itemFixed=0,missing=false,notes=[];
+ var fees=[],fixed=0,itemFixed=0,missing=false,notes=[],fixedLines=[];
  if(!selected)return {fees:[],fixed:0,missing:true,notes:["Pilih kategori."]};
  var s=$("sellerStatus").value,r=selected,base=rowRate(r);
  if(base===null||base===undefined)missing=true;
@@ -396,17 +425,67 @@ function selectedFees(){
   if(exempt)notes.push("Pembebasan biaya Non-Star dikonfirmasi; periksa syarat akun dan larangan gabung program promosi.");
  }else if(market==="TikTok Shop"||market==="Tokopedia"){
   var baseRate=s==="Mall"?r.commission_mall_pct:r.commission_marketplace_pct;
-  addFee(fees,"Komisi platform",baseRate,null,"item");
-  addFee(fees,"Komisi dinamis",r.dynamic_commission_pct,60000,"item");
-  fixed+=1250;
+  if(baseRate===null||baseRate===undefined){missing=true;notes.push("Tarif komisi platform untuk subkategori ini belum tersedia.");}
+  else addFee(fees,"Komisi platform (tabel rujukan)",baseRate,null,"item");
+  if(r.dynamic_commission_pct===null||r.dynamic_commission_pct===undefined){
+   missing=true;notes.push("Cluster komisi dinamis untuk subkategori ini belum dipetakan.");
+  }else addFee(fees,"Komisi dinamis resmi",r.dynamic_commission_pct,60000,"item");
+  if(toggleValue("ttFirst50"))notes.push("Rebate biaya proses 50 pesanan pertama dipilih; rebate diberikan akhir bulan.");
+  else fixed+=1250;
   if(s==="Mall")addFee(fees,"Biaya layanan Mall",1.8,50000,"item");
   if(toggleValue("optPreorder"))addFee(fees,"Biaya Pre-order",3,null,"item");
+  if(toggleValue("optGrowthXtra")){
+   var gxpType=$("gxpType")?$("gxpType").value:"Regular";
+   if(gxpType==="Super")addFee(fees,"Growth Xtra Super",2,20000,"item");
+   else{
+    var gxpRate=$("gxpRate")?Number($("gxpRate").value):NaN;
+    if(!Number.isFinite(gxpRate)){missing=true;notes.push("Isi rate Growth Xtra Regular dari akun Seller Center.");}
+    else addFee(fees,"Growth Xtra Regular",gxpRate,null,"item");
+   }
+  }
+  if(toggleValue("optLiveSpecial")){
+   if(!toggleValue("optGrowthXtra")){missing=true;notes.push("Live Specials hanya berlaku untuk seller Growth Xtra.");}
+   else addFee(fees,"Live Specials",2,20000,"item");
+  }
+  if(toggleValue("optSAP")){
+   var sapRate=$("sapRate")?Number($("sapRate").value):NaN;
+   if(!Number.isFinite(sapRate)){missing=true;notes.push("Isi tarif SAP dari akun seller; biaya SAP 6–29,2% ditambah affiliate dan biaya platform.");}
+   else addFee(fees,"Swift Accelerator Program",sapRate,null,"item");
+  }
+  if(toggleValue("optPayLater")){
+   var plRate=$("payLaterRate")?Number($("payLaterRate").value):NaN;
+   if(!Number.isFinite(plRate)){missing=true;notes.push("Isi rate campaign PayLater dari akun seller.");}
+   else addFee(fees,"PayLater Program (termasuk PPN 11%)",plRate*1.11,null,"item");
+  }
+  if(toggleValue("optCofunded")){
+   var cfRate=$("cofundRate")?Number($("cofundRate").value):NaN;
+   if(!Number.isFinite(cfRate)){missing=true;notes.push("Isi biaya Campaign Co-funded dari detail campaign.");}
+   else addFee(fees,"Campaign Co-funded",cfRate,null,"item");
+  }
   if(toggleValue("optAffiliate")){
    var tkAr=$("affiliateRate")?Number($("affiliateRate").value):NaN;
    if(!Number.isFinite(tkAr)){missing=true;notes.push("Isi komisi kreator yang diatur pada rencana affiliate toko.");}
    else addFee(fees,"Komisi affiliate kreator",tkAr,null,"item");
   }
-  notes.push("Pengurangan GMV Max/Growth Xtra dan biaya logistik belum dihitung; tabel diskon final serta rute/berat belum masuk database.");
+  var shipService=$("ttLogisticsService")?$("ttLogisticsService").value:"";
+  var shipRoute=$("ttLogisticsRoute")?$("ttLogisticsRoute").value:"";
+  if(!shipService||shipRoute===""){missing=true;notes.push("Pilih layanan dan rute pengiriman untuk menghitung estimasi biaya logistik.");}
+  else{
+   var shipRows=db.tiktok_shop_tokopedia.logistics.services[shipService]||[];
+   var shipData=shipRows[Number(shipRoute)];
+   var shipFee=null;
+   if(shipData){
+    if(shipService==="Instant & Sameday")shipFee=shipData.fee_rp;
+    else{
+     var wi=$("ttLogisticsWeight")?Number($("ttLogisticsWeight").value):NaN;
+     if(!Number.isFinite(wi)){missing=true;notes.push("Pilih berat paket untuk estimasi biaya logistik.");}
+     else shipFee=shipData.fees_rp[wi];
+    }
+    if(shipFee===null||shipFee===undefined){missing=true;notes.push("Rute/layanan/berat ini belum memiliki rate card estimate.");}
+    else{fixed+=shipFee;notes.push("Biaya logistik menggunakan rate-card referensi (estimasi), settlement aktual dapat berbeda.");}
+   }else{missing=true;notes.push("Rute logistik tidak ditemukan pada rate card.");}
+  }
+  notes.push("Platform Commission Savings GMV Max/Growth Xtra belum diterapkan otomatis; rate final bergantung pada kondisi akun dan aktivitas toko.");
  }else if(market==="Lazada"){
   missing=true;
   fixed=toggleValue("lazadaOver90")?1250:0;
@@ -461,7 +540,7 @@ function selectedFees(){
    }
   }
  }
- return {fees:fees,fixed:fixed,itemFixed:itemFixed,missing:missing,notes:notes};
+ return {fees:fees,fixed:fixed,itemFixed:itemFixed,fixedLines:fixedLines,missing:missing,notes:notes};
 }
 function feeAmounts(price){
  var selection=selectedFees(),base=Math.max(0,price-n("discount")),qty=Math.max(1,Math.floor(n("qty")||1));
