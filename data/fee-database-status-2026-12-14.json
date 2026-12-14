@@ -1,0 +1,42 @@
+{
+  "dataset_version": "2026-12-14-review-1",
+  "environment": "preview-only",
+  "production_touched": false,
+  "marketplaces": {
+    "Shopee": {
+      "category_subcategory_count_publicly_listed": 356,
+      "category_rows_imported": 0,
+      "status": "source-found; data-import-pending",
+      "notes": "Do not present sample or incomplete category mappings as full coverage.",
+      "sources": [
+        "https://help.shopee.co.id/portal/4/article/71187",
+        "https://help.shopee.co.id/portal/4/article/71196-1",
+        "https://kalkulatorku.com/biaya-marketplace/shopee"
+      ]
+    },
+    "TikTok Shop and Tokopedia": {
+      "category_subcategory_count_official_document": 1105,
+      "category_rows_imported": 0,
+      "status": "official-file-found; data-import-pending",
+      "upcoming_change_date": "2026-12-22",
+      "sources": [
+        "https://seller-id.tokopedia.com/university/essay?knowledge_id=5411650459305729",
+        "https://kalkulatorku.com/biaya-marketplace/tokopedia-tiktokshop"
+      ]
+    },
+    "Lazada": {
+      "category_rows_imported": 0,
+      "status": "partial-public-ranges; exact-subcategory-map-pending",
+      "marketplace_schedule_effective": "2026-12-07",
+      "lazmall_schedule_effective": "2027-01-01"
+    },
+    "Blibli": {
+      "category_rows_imported": 0,
+      "status": "live-contract-portal; subcategory-map-pending",
+      "channel_dimensions": ["Online", "Instore"],
+      "seller_dimensions": ["Regular", "Flagship"],
+      "source": "https://seller.blibli.com/contract?parentCategoryCode=JE-1000056&tab=BASE"
+    }
+  },
+  "implementation_rule": "A rate may be auto-filled only when the exact marketplace, seller status, channel (when applicable), full category path, effective date, and source are present and verified."
+}
