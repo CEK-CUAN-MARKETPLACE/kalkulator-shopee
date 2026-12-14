@@ -226,3 +226,12 @@ Formulir profil toko kini:
 - Perubahan biaya 22 Desember 2026 perlu diperiksa lagi setelah efektif sebelum tarif periode berikutnya dipasang.
 
 Kesimpulan implementasi: profil toko sekarang spesifik per marketplace, tetapi engine fee lengkap belum selesai. Sampai engine dan tarif diverifikasi, gunakan angka manual dari settlement/Seller Center dan jangan mengiklankan aplikasi seolah-olah seluruh tarif semua marketplace sudah otomatis akurat.
+
+
+### Implementasi pagar tanggal pada kandidat rilis — 14 Desember 2026
+
+Per tanggal pemeriksaan ini, tarif baru 22 Desember belum dapat diverifikasi dari tabel publik yang ditemukan. Aplikasi tidak memasang angka baru secara otomatis. Untuk transaksi TikTok Shop/Tokopedia pada atau setelah 22 Desember 2026, kalkulator meminta pengguna mencentang konfirmasi tarif baru pada profil, mengisi tanggal berlaku dan tanggal pemeriksaan yang tidak lebih awal dari 22 Desember, serta mencatat sumber tarif. Jika salah satu belum lengkap, kalkulator menolak perhitungan agar tarif lama tidak dipakai tanpa sengaja.
+
+Pengguna perlu memasukkan Komisi Platform sebagai tarif efektif setelah Diskon Komisi Platform yang berlaku untuk akun, dan Komisi Dinamis secara terpisah. Input persentase generik masih memakai asumsi basis hitung yang sama; biaya logistik dan biaya tetap tetap harus dicocokkan secara terpisah dengan Seller Center/settlement.
+
+Rujukan perubahan yang diperbarui 7 Desember 2026 dan menyatakan rincian tarif baru belum diumumkan: https://kargoku.id/biaya-tiktok-shop-tokopedia-22-desember-2026/ (sumber sekunder). Halaman Seller University resmi berbasis JavaScript masih belum menyediakan tabel publik yang dapat diverifikasi penuh dalam pemeriksaan ini.
