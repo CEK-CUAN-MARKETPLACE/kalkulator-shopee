@@ -125,11 +125,20 @@ test("halaman produk mendaftar manifest dan service worker, serta menggunakan ta
   assert.equal(script.includes("new Date().toISOString().slice(0,10)"), false);
 });
 
-test("service worker menyimpan seluruh database V2 untuk penggunaan offline", () => {
+test("service worker memakai cache V8 dan tidak memaksa unduh database marketplace besar saat instalasi", () => {
   const worker = read("sw.js");
   new vm.Script(worker);
-  assert.match(worker, /cek-cuan-marketplace-v7/);
-  for (const file of requiredDataFiles) assert.ok(worker.includes('"./' + file + '"'));
+  assert.match(worker, /cek-cuan-marketplace-v8/);
+  assert.ok(worker.includes('"./marketplace-fees-2026-11-25.json"'));
+  assert.ok(worker.includes('"./data/shopee-supplemental-categories-secondary-2026-12-14.json"'));
+  assert.doesNotMatch(worker, /tiktok-tokopedia-platform-commission-official/);
+  assert.doesNotMatch(worker, /tiktok-tokopedia-dynamic-commission/);
+});
+
+test("database TikTok Shop/Tokopedia dimuat setelah marketplace tersebut dipilih", () => {
+  assert.match(page, /async function loadTikTokData\(\)/);
+  assert.match(page, /if\(m==="TikTok Shop"\|\|m==="Tokopedia"\)loadTikTokData\(\)/);
+  assert.match(page, /Optional Shopee search labels load after the calculator is already usable/);
 });
 
 test("build menyalin halaman V2 dan semua database yang dibutuhkan ke dist", () => {
