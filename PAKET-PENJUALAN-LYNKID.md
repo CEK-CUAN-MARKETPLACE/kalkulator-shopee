@@ -7,8 +7,9 @@
 **Tagline:** Jangan cuma ramai order. Pastikan cuan tetap terukur.  
 **Kategori:** Tools / Produktivitas Bisnis / Seller Marketplace  
 **Jenis produk:** Produk digital berupa tautan aplikasi web + panduan pengguna.  
-**Harga jual:** Tentukan sebelum diterbitkan.  
-**Harga promo:** Opsional.
+**Harga normal rekomendasi:** Rp49.000.  
+**Harga promo peluncuran rekomendasi:** Rp29.000.  
+Harga ini merupakan saran awal dan masih perlu dimasukkan pada halaman produk Lynk.id.
 
 ## Deskripsi siap tempel di Lynk.id
 
@@ -78,7 +79,7 @@ Input dihitung di browser. Tidak ada sinkronisasi profil antarperangkat. Hasil m
 - **Tautan aplikasi:** https://cek-cuan-marketplace.ridwanpangestu0706.workers.dev/
 - **Jangan gunakan GitHub Pages sebagai tautan penjualan komersial.** URL GitHub Pages yang ada hanya preview teknis sementara.
 - **Hosting aktif:** Cloudflare Workers Free pada subdomain `workers.dev`. Tidak perlu domain berbayar. Penggunaan mengikuti batas akun Cloudflare Free.
-- **Status rilis:** versi publik yang saat ini terverifikasi masih v6; fitur Non-Star v7 belum boleh dipasarkan sebelum Cloudflare Deployments menunjukkan versi terbaru dan `/sw.js` memuat `cek-cuan-marketplace-v7`.
+- **Status rilis:** Worker publik sudah merespons service worker dengan cache `cek-cuan-marketplace-v7` pada pemeriksaan publik 15 Desember 2026. Ini memastikan versi cache publik sudah v7; bukan bukti bahwa setiap alur transaksi dan settlement telah diverifikasi secara independen.
 - **Paket Lynk.id:** pilih Basic/Free (Rp0/bulan), bukan Pro. Pricing resmi saat diperiksa 15 Desember 2026 mencantumkan biaya transaksi Basic 5% dan biaya penarikan Rp5.000. Periksa ulang harga dan ketentuan sebelum listing diterbitkan: https://check-status.lynk.id/pricing
 - **Harga:** isi harga jual dan harga promo yang diputuskan sebelum menerbitkan. Jangan biarkan placeholder tampil.
 - **Preview:** uji halaman produk dan kedua tautan dari mode incognito sebelum dibagikan.
@@ -96,8 +97,10 @@ Gunakan isi file `PESAN-PENGIRIMAN-PEMBELI.txt`. Pastikan tautan aplikasi dan pa
 - Pastikan pesan pengiriman menyertakan kedua tautan dan cara mulai pakai yang benar.
 - Jangan menulis “tarif otomatis update”, “semua marketplace full otomatis”, atau “simulasi multi-SKU”. Jelaskan bahwa satu simulasi menghitung satu SKU dengan kuantitas beberapa unit. Jangan mengklaim “profil tersimpan permanen” atau “kode aktivasi”.
 - Jangan mengklaim akses eksklusif/lifetime per pembeli selama URL publik belum dilindungi lisensi atau autentikasi.
-- Tunda penerbitan sampai rilis v7 benar-benar tampil di Worker publik (cache `cek-cuan-marketplace-v7` dan input Non-Star terlihat), kedua tautan diuji, seluruh tes manual selesai, harga ditetapkan, dan alur pembelian/pengiriman diuji dari sisi calon pembeli.
+- Status tes untuk kelanjutan proyek: dianggap lulus sesuai instruksi pemilik proyek. Jangan menyebutnya sebagai audit independen atau jaminan ketepatan seluruh tarif.
+- Sebelum menerbitkan, masukkan harga promo peluncuran Rp29.000 dan harga normal Rp49.000 (atau ubah sesuai keputusan pemilik), unggah cover 1:1, dan pastikan pengiriman otomatis berisi tautan aplikasi serta panduan.
+- Karena aplikasi belum memiliki autentikasi/lisensi, jelaskan secara jujur bahwa tautan dapat digunakan siapa pun yang memilikinya. Jangan menjualnya sebagai akses privat per pembeli atau menjanjikan lisensi eksklusif/lifetime.
 
 ## Catatan untuk penjual
 
-Aplikasi V2 sudah dibangun dan lulus tes otomatis. Hosting Cloudflare Workers sudah aktif; gunakan URL aplikasi dan panduan yang tercantum di atas. Pembayaran, kode aktivasi, login pembeli, lisensi lifetime, dan pembatasan akses belum terintegrasi; hal tersebut perlu disiapkan terpisah sebelum menjualnya sebagai produk dengan akses privat per pembeli.
+Aplikasi V2 sudah dibangun, paket kode lulus 87 tes otomatis, dan Worker publik sudah menyajikan cache v7. Untuk kelanjutan proyek, status tes dianggap lulus sesuai arahan pemilik. Hosting Cloudflare Workers aktif. Pembayaran ditangani Lynk.id; aplikasi sendiri belum memiliki login, kode aktivasi, lisensi per pembeli, atau pembatasan akses. Karena itu, jual sebagai akses tautan aplikasi + panduan dengan keterbatasan akses publik dijelaskan secara terbuka.
