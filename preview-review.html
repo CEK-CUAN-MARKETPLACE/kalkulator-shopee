@@ -196,7 +196,6 @@ const config = {
   note:"Tarif administrasi Non-Star, Star, dan Star+ mengikuti subkategori yang sama setelah ambang. Shopee Mall memiliki tabel admin sendiri dan biaya pembayaran Mall.",
   label:"Tarif administrasi kategori (%)",
   required:[
-   {id:"admin",name:"Biaya administrasi kategori",type:"rate",base:"harga setelah diskon penjual",help:"Masukkan tarif sesuai subkategori. Tarif kategori belum diisi otomatis."},
    {id:"process",name:"Biaya proses pesanan",type:"fixed",value:1250,unit:"per pesanan",help:"Rp1.250 per transaksi selesai. Pengecualian akun tertentu harus dikonfirmasi."}
   ]
  },
@@ -206,7 +205,6 @@ const config = {
   note:"Struktur biaya TikTok Shop dan Tokopedia sudah terintegrasi pada Seller Center. Pilih status Marketplace atau Mall.",
   label:"Komisi platform kategori (%)",
   required:[
-   {id:"platform",name:"Komisi platform kategori",type:"rate",help:"Tarif final tergantung subkategori dan pengurangan komisi yang memenuhi syarat."},
    {id:"dynamic",name:"Komisi dinamis",type:"rate",cap:60000,help:"Tarif tergantung subkategori. Batas maksimal Rp60.000 per item menurut lampiran tarif yang berlaku saat ini."},
    {id:"process",name:"Biaya pemrosesan order",type:"fixed",value:1250,unit:"per pesanan",help:"Rp1.250 per pesanan terkirim. Periksa kelayakan pengembalian biaya untuk 50 pesanan pertama."},
    {id:"logistics",name:"Biaya layanan logistik",type:"fixed",value:0,unit:"per pesanan",manual:true,help:"Masukkan estimasi dari rute, berat, dan layanan pengiriman."}
@@ -231,7 +229,6 @@ const config = {
   label:"Komisi kategori produk (%)",
   required:[
    {id:"transaction",name:"Biaya transaksi",type:"rate",value:1.82,help:"Biaya transaksi 1,82%."},
-   {id:"admin",name:"Komisi kategori produk",type:"rate",help:"Marketplace: rentang kategori 0,68%–8,18% sejak 7 Desember 2026; tarif pasti tetap bergantung subkategori. LazMall perlu tabel terpisah."},
    {id:"process",name:"Biaya proses pesanan",type:"fixed",value:1250,unit:"per pesanan",help:"Masukkan 0 bila akun masih memiliki pengecualian biaya yang terkonfirmasi."}
   ]
  },
@@ -241,7 +238,6 @@ const config = {
   note:"Blibli menggunakan tipe seller Regular/Flagship dan channel Online/Instore. Channel hanya ditampilkan saat marketplace Blibli dipilih.",
   label:"Komisi kategori sesuai kontrak (%)",
   required:[
-   {id:"admin",name:"Komisi merchant kategori",type:"rate",help:"Tarif harus mengikuti kategori, tipe seller dan channel di portal kontrak. Tidak ada satu tarif universal."},
    {id:"logistics",name:"Biaya pengiriman / fulfillment",type:"fixed",value:0,unit:"per pesanan",manual:true,help:"Masukkan hanya biaya yang benar-benar dibebankan kepada merchant."}
   ]
  }
@@ -303,9 +299,19 @@ function getOptional(market,status){
  return a;
 }
 
-function render(){
+let lastRenderedMarket=null;
+function render(preserve=true){
  const m=$("market").value, c=config[m], status=$("seller");
+ const oldStatus=status.value;
+ const saved={};
+ if(preserve && lastRenderedMarket===m){
+  document.querySelectorAll("input,select").forEach(el=>{
+   if(!el.id)return;
+   saved[el.id]={value:el.value,checked:el.checked};
+  });
+ }
  status.innerHTML=c.statuses.map(x=>'<option>'+x+'</option>').join("");
+ status.value=c.statuses.includes(oldStatus)?oldStatus:c.statuses[0];
  $("channelWrap").classList.toggle("hidden",m!=="Blibli");
  $("statusNote").textContent=c.note;
  $("coverage").innerHTML='<div class="coverage-item"><b>Marketplace dipilih</b><span>'+m+'</span></div><div class="coverage-item"><b>Status kategori</b><span>'+c.coverage+'</span></div>';
@@ -338,7 +344,12 @@ function render(){
  $("requiredNote").textContent=m==="Blibli"?"Portal kontrak Blibli adalah sumber tarif akhir. Pilihan Online/Instore dan Regular/Flagship tidak boleh saling tertukar.":m==="Shopee"?"Biaya proses Rp1.250 per transaksi selesai. Non-Star dengan kelayakan yang benar dapat memperoleh pengecualian tertentu; status Mall tidak mendapat baris pengecualian Non-Star.":"Biaya yang berubah menurut kategori, rute, status toko, dan program harus diambil dari data yang sesuai untuk toko ini.";
  $("categoryNote").textContent=c.coverage+" Tarif persis per subkategori belum diimpor ke preview; input manual wajib sampai tabel diverifikasi.";
  $("categoryHelp").textContent="Data kategori otomatis belum aktif untuk marketplace ini. Ini sengaja dikunci agar tidak ada tarif dari kategori yang salah.";
- $("baseRate").value="";$("categoryName").value="";
+ Object.entries(saved).forEach(([id,v])=>{
+  const el=$(id);if(!el)return;
+  if(el.type==="checkbox")el.checked=v.checked;else el.value=v.value;
+ });
+ document.querySelectorAll("[data-opt]").forEach(el=>{const f=$(el.id+"_fields");if(f)f.hidden=!el.checked;});
+ lastRenderedMarket=m;
  clearResults();
 }
 
@@ -369,15 +380,16 @@ function collectFees(){
  let adjustment=0;
  document.querySelectorAll("[data-opt]:checked").forEach(toggle=>{
   const oid=toggle.dataset.opt, fields=document.querySelectorAll('[data-opt-input="'+oid+'"]');
-  let rate=0,cap=0,fixedVal=0;
+  let rate=0,cap=0,fixedVal=0,vat=0;
   fields.forEach(f=>{
    if(f.dataset.optField==="rate")rate=Number(f.value||0);
    if(f.dataset.optField==="cap")cap=Number(f.value||0);
    if(f.dataset.optField==="fixed")fixedVal=Number(f.value||0);
-   if(f.dataset.optField==="vat"){ /* VAT on commission shown separately in a future tax line */ }
+   if(f.dataset.optField==="vat")vat=Number(f.value||0);
   });
   if(oid==="commissionSaving"){adjustment=rate;return;}
-  if(rate>0)lines.push({name:oid,rate,group:oid==="affiliate"?"affiliate":oid==="pph22"?"tax":"program",cap});
+  if(rate>0)lines.push({name:oid,rate,group:oid==="affiliate"?"affiliate":oid==="pph22"?"tax":"program",cap,capScope:oid==="voucher"?"order":"item"});
+  if(oid==="affiliate"&&rate>0&&vat>0)lines.push({name:"affiliateVAT",rate:rate*vat/100,group:"tax",cap:0});
   if(fixedVal>0)fixed+=fixedVal;
  });
  if(adjustment>0){
@@ -392,8 +404,9 @@ function calcAt(price){
  let category=0,mandatory=0,program=0,affiliate=0,tax=0,other=0;
  for(const l of f.lines){
   let fee=base*l.rate/100;
-  if(l.cap>0)fee=Math.min(fee,l.cap);
-  const orderFee=fee*qty;
+  if(l.cap>0 && l.capScope!=="order")fee=Math.min(fee,l.cap);
+  let orderFee=fee*qty;
+  if(l.cap>0 && l.capScope==="order")orderFee=Math.min(orderFee,l.cap);
   if(l.group==="category")category+=orderFee;
   else if(l.group==="program")program+=orderFee;
   else if(l.group==="affiliate")affiliate+=orderFee;
@@ -418,7 +431,7 @@ function calculate(){
  let p=baseTarget;
  for(let i=0;i<120;i++){
   const c=calcAt(p);
-  const next=baseTarget+(c.category+c.mandatory+c.program+c.affiliate+c.fixed)/qty;
+  const next=baseTarget+(c.category+c.mandatory+c.program+c.affiliate+c.fixed+c.tax)/qty;
   if(Math.abs(next-p)<0.001){p=next;break;}p=next;
  }
  p=Math.ceil(p/step)*step;
