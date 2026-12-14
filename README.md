@@ -26,7 +26,7 @@ Aplikasi tidak memiliki daftar profil toko tersimpan atau sinkronisasi akun. Inp
 
 ## Paket produksi
 
-Workflow GitHub Actions **Build and package CEK CUAN MARKETPLACE web** membangun folder `dist/`, menjalankan `npm test`, lalu mengunggah artifact siap deploy. Konfigurasi Netlify lama tersimpan pada `netlify.toml`; hosting aktif sekarang menggunakan Cloudflare Workers:
+Workflow GitHub Actions **Build and package CEK CUAN MARKETPLACE web** membangun folder `dist/`, menjalankan `npm test`, lalu mengunggah artifact siap deploy. Hosting produksi menggunakan Cloudflare Workers; konfigurasi Netlify lama hanya arsip:
 
 - Build command: `npm run build && npm test`
 - Publish directory: `dist`
@@ -63,7 +63,7 @@ Input diproses di browser. Tidak ada sinkronisasi profil atau data antarperangka
 ## Dokumen
 
 - [Panduan pengguna V2](./panduan.html)
-- [Panduan deploy Netlify Free](./DEPLOY-NETLIFY.md)
+- [Panduan deploy Cloudflare Workers](./DEPLOY-CLOUDFLARE-WORKERS.md)
 - [Paket penjualan Lynk.id](./PAKET-PENJUALAN-LYNKID.md)
 - [Pesan pengiriman pembeli](./PESAN-PENGIRIMAN-PEMBELI.txt)
 - [Riset profil dan biaya marketplace](./RISET-PROFIL-DAN-BIAYA-MARKETPLACE.md)
