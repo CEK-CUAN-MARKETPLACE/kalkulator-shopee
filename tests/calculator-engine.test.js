@@ -147,7 +147,7 @@ test("script build dapat diparse dan menggunakan output dist", () => {
 });
 
 test("urutan aplikasi dimulai dari pengaturan toko dan nomor bagian berurutan", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  const html = fs.readFileSync(path.join(__dirname, "../legacy-calculator-v1.html"), "utf8");
   const markers = [
     "01 — Pengaturan toko",
     "02 — Data produk",
@@ -164,7 +164,7 @@ test("urutan aplikasi dimulai dari pengaturan toko dan nomor bagian berurutan", 
 });
 
 test("form pengaturan toko memakai tipe penjual khusus untuk setiap marketplace", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  const html = fs.readFileSync(path.join(__dirname, "../legacy-calculator-v1.html"), "utf8");
   const requiredLabels = [
     "Penjual Non-Star",
     "Penjual Star",
@@ -189,14 +189,14 @@ test("form pengaturan toko memakai tipe penjual khusus untuk setiap marketplace"
 });
 
 test("panduan biaya menyebut perubahan tarif TikTok Shop dan Tokopedia 22 Desember 2026", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  const html = fs.readFileSync(path.join(__dirname, "../legacy-calculator-v1.html"), "utf8");
   assert.ok(html.includes("22 Desember 2026"));
   assert.ok(html.includes("Mall Service Fee 1,8%"));
   assert.ok(html.includes("Rp60.000/item"));
 });
 
 test("label biaya dan catatan pajak berubah/terpisah sesuai marketplace", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  const html = fs.readFileSync(path.join(__dirname, "../legacy-calculator-v1.html"), "utf8");
   assert.ok(html.includes("Komisi Dinamis (%)"));
   assert.ok(html.includes("Gratis Ongkir XTRA (%)"));
   assert.ok(html.includes("Free Shipping Max (%)"));
@@ -330,7 +330,7 @@ test("Promo XTRA dan XTRA+ punya tarif serta batas maksimum per kuantitas", () =
 });
 
 test("profil Shopee menyimpan pilihan program Promo XTRA dan antarmuka menampilkan baris biayanya", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  const html = fs.readFileSync(path.join(__dirname, "../legacy-calculator-v1.html"), "utf8");
   assert.ok(html.includes("shopeePromoProgram"));
   assert.ok(html.includes("Promo XTRA — 4,5%"));
   assert.ok(html.includes("Promo XTRA+ — 6,5%"));
@@ -469,7 +469,7 @@ test("Promo XTRA dan Promo XTRA+ tidak boleh dihitung bersamaan", () => {
 });
 
 test("profil dan panel biaya menyinkronkan program dan pilihan kategori XTRA", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  const html = fs.readFileSync(path.join(__dirname, "../legacy-calculator-v1.html"), "utf8");
   assert.ok(html.includes("function syncShopeeProfileField"));
   assert.ok(html.includes("syncToFeePanel"));
   assert.ok(html.includes("details.shopeeFreeShippingXtra=$('shopeeXtraJoined').checked"));
@@ -540,7 +540,7 @@ test("XTRA class dan ukuran harus dipilih secara eksplisit, tidak boleh default 
 });
 
 test("Paket Shopee menampilkan konfirmasi administrasi, sinkron profil dan input biaya manual", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  const html = fs.readFileSync(path.join(__dirname, "../legacy-calculator-v1.html"), "utf8");
   assert.ok(html.includes('id="shopeeAdminConfirmed"'));
   assert.ok(html.includes("Saya sudah memeriksa tarif administrasi yang tepat dari Seller Centre"));
   assert.ok(html.includes("function syncShopeeProfileField"));
@@ -578,7 +578,7 @@ test("tarif dan batas Promo XTRA dapat disesuaikan dari tarif Seller Centre", ()
 });
 
 test("form Promo XTRA memuat tarif dan batas editable serta menyimpannya ke profil", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  const html = fs.readFileSync(path.join(__dirname, "../legacy-calculator-v1.html"), "utf8");
   for (const id of [
     "shopeePromoXtraPercent","shopeePromoXtraCap",
     "shopeePromoXtraPlusPercent","shopeePromoXtraPlusCap",
@@ -612,7 +612,7 @@ test("Promo XTRA dan XTRA+ memakai tarif dan batas khusus akun bila di-override"
 });
 
 test("tarif override Gratis Ongkir XTRA ditandai berbeda dari tarif kelas standar", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  const html = fs.readFileSync(path.join(__dirname, "../legacy-calculator-v1.html"), "utf8");
   assert.ok(html.includes("Tarif override akun "));
   assert.ok(html.includes("shopeePromoXtraPercent"));
   assert.ok(html.includes("shopeePromoXtraPlusPercent"));
@@ -650,7 +650,7 @@ test("Affiliate/AMS menolak komisi nol ketika order ditandai teratribusi dan mem
 });
 
 test("form Affiliate menampilkan pengurang dasar komisi dan PPN secara terpisah", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  const html = fs.readFileSync(path.join(__dirname, "../legacy-calculator-v1.html"), "utf8");
   for (const id of [
     "shopeeAffiliateAdditionalDeduction","shopeeAffiliateVatPercent",
     "shopeeAffiliateBaseRow","vShopeeAffiliateBase",
@@ -703,14 +703,14 @@ test("PPN atas komisi AMS bisa diubah mengikuti invoice atau bukti pungut", () =
 });
 
 test("panel Biaya marketplace yang tersembunyi benar-benar tidak tampil karena CSS [hidden]", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  const html = fs.readFileSync(path.join(__dirname, "../legacy-calculator-v1.html"), "utf8");
   assert.match(html, /\[hidden\]\s*\{\s*display:\s*none\s*!important\s*\}/);
   assert.match(html, /genericFeeFields'\)\.hidden=isShopee/);
   assert.match(html, /shopeeFeeFields'\)\.hidden=!isShopee/);
 });
 
 test("judul bagian 03 berubah menjadi Biaya Shopee saat profil Shopee dipilih", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  const html = fs.readFileSync(path.join(__dirname, "../legacy-calculator-v1.html"), "utf8");
   assert.ok(html.includes('id="feeCardHeading"'));
   assert.ok(html.includes("isShopee?'Biaya Shopee':'Biaya marketplace'"));
   assert.ok(html.includes("if(!isShopee){"));
@@ -724,4 +724,82 @@ test("Cloudflare Worker config matches CEK CUAN project name and serves dist ass
   assert.equal(config.assets.directory, "./dist");
   assert.equal(config.compatibility_date, "2026-12-14");
   assert.equal(fs.existsSync(path.join(root, "scripts/build.js")), true);
+});
+
+
+test("halaman utama produksi menggunakan desain dan fungsi V2 yang sudah direview", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  assert.match(html, /<title>CEK CUAN MARKETPLACE — Kalkulator Seller<\/title>/);
+  assert.ok(html.includes("Hitung biaya toko dengan"));
+  assert.ok(html.includes('id="market"'));
+  assert.ok(html.includes('id="categorySearch"'));
+  assert.ok(html.includes('id="programs"'));
+  assert.ok(html.includes('id="suggestedPrice"'));
+  assert.ok(html.includes("APLIKASI SELLER"));
+  assert.equal(html.includes("PREVIEW V2"), false);
+  assert.equal(html.includes("REVIEW ONLY"), false);
+  assert.equal(html.includes("Tidak mengubah aplikasi utama"), false);
+});
+
+test("URL preview-v2 tetap membuka aplikasi produksi V2 yang sama dengan halaman utama", () => {
+  const root = path.join(__dirname, "..");
+  const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const alias = fs.readFileSync(path.join(root, "preview-v2.html"), "utf8");
+  assert.equal(alias, home);
+});
+
+test("halaman V2 memuat empat file database yang benar-benar tersedia", () => {
+  const root = path.join(__dirname, "..");
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const expected = [
+    "./marketplace-fees-2026-11-25.json",
+    "./data/shopee-supplemental-categories-secondary-2026-12-14.json",
+    "./data/tiktok-tokopedia-platform-commission-official-2026-05-18.json",
+    "./data/tiktok-tokopedia-dynamic-commission-2026-09-16.json"
+  ];
+  for (const asset of expected) {
+    assert.ok(html.includes('fetch("' + asset + '"'), "Halaman V2 harus memuat " + asset);
+    assert.equal(fs.existsSync(path.join(root, asset)), true, "File sumber database harus tersedia: " + asset);
+    assert.equal(fs.existsSync(path.join(root, "dist", asset)), true, "File produksi harus terpaket: " + asset);
+  }
+  const mainDb = JSON.parse(fs.readFileSync(path.join(root, expected[0]), "utf8"));
+  const supplemental = JSON.parse(fs.readFileSync(path.join(root, expected[1]), "utf8"));
+  const platform = JSON.parse(fs.readFileSync(path.join(root, expected[2]), "utf8"));
+  const dynamic = JSON.parse(fs.readFileSync(path.join(root, expected[3]), "utf8"));
+  assert.equal(mainDb.shopee.length, 312);
+  assert.equal(supplemental.rows.length, 112);
+  assert.equal(platform.rows.length, 1105);
+  assert.equal(dynamic.rates.length, 30);
+});
+
+test("build produksi memaketkan halaman utama, alias, panduan, ikon, dan data tanpa halaman legacy", () => {
+  const root = path.join(__dirname, "..");
+  const dist = path.join(root, "dist");
+  for (const asset of [
+    "index.html", "preview-v2.html", "panduan.html",
+    "manifest.webmanifest", "sw.js", "assets/icon.svg"
+  ]) assert.equal(fs.existsSync(path.join(dist, asset)), true, asset + " harus ada di dist");
+  assert.equal(fs.existsSync(path.join(dist, "legacy-calculator-v1.html")), false);
+});
+
+test("PWA production mendaftarkan service worker dan pre-cache seluruh database", () => {
+  const root = path.join(__dirname, "..");
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+  assert.ok(html.includes('<link rel="manifest" href="./manifest.webmanifest">'));
+  assert.ok(html.includes('navigator.serviceWorker.register("./sw.js")'));
+  assert.ok(sw.includes('CACHE_NAME = "cek-cuan-marketplace-v5"'));
+  for (const asset of [
+    "./marketplace-fees-2026-11-25.json",
+    "./data/shopee-supplemental-categories-secondary-2026-12-14.json",
+    "./data/tiktok-tokopedia-platform-commission-official-2026-05-18.json",
+    "./data/tiktok-tokopedia-dynamic-commission-2026-09-16.json"
+  ]) assert.ok(sw.includes('"' + asset + '"'), "Service worker harus cache " + asset);
+});
+
+test("tanggal awal simulasi menggunakan tanggal lokal, bukan UTC", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  assert.ok(html.includes("function localDateValue(date)"));
+  assert.ok(html.includes('$("dateUsed").value=localDateValue()'));
+  assert.equal(html.includes('new Date().toISOString().slice(0,10)'), false);
 });
