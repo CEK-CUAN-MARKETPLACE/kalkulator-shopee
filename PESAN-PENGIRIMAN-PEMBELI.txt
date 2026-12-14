@@ -1,24 +1,29 @@
 TERIMA KASIH SUDAH MEMBELI CEK CUAN MARKETPLACE! 🙌
 
-Akses Kalkulator:
+Akses Aplikasi V2:
 https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/
 
-Panduan Pengguna Lengkap:
+Panduan Pengguna V2:
 https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/panduan.html
 
 MULAI PAKAI:
-1. Buka panduan untuk mengenal semua fitur CEK CUAN.
-2. Klik tombol “Mulai Hitung Sekarang” atau “Buka Kalkulator”.
-3. Buat profil toko dan pilih marketplace.
-4. Masukkan HPP, diskon, jumlah produk, target profit, dan tarif dari akun seller.
-5. Lihat estimasi harga jual, uang bersih, dan profit.
-6. Cocokkan hasil dengan rincian transaksi aktual.
+1. Buka aplikasi melalui browser HP atau komputer.
+2. Pilih marketplace, tipe toko, dan tanggal transaksi.
+3. Cari kategori/subkategori produk yang paling sesuai.
+4. Periksa tarif referensi. Bila tarif belum tersedia atau berbeda dengan akun, masukkan tarif dari Seller Centre/Seller Center.
+5. Aktifkan hanya program yang benar-benar diikuti dan isi biaya sesuai akun/pesanan.
+6. Masukkan HPP, diskon penjual, kuantitas SKU, target profit, dan pembulatan.
+7. Tekan “Hitung harga jual”, lalu periksa harga rekomendasi, uang bersih, profit, serta rincian biaya.
 
 PENTING:
-- Tarif marketplace perlu diperiksa dan dimasukkan sendiri.
-- Form biaya khusus paling lengkap saat ini tersedia untuk Shopee.
-- Marketplace lain menggunakan simulasi tarif umum/manual.
-- Profil toko tersimpan di browser/perangkat, tidak otomatis tersinkron.
-- Versi saat ini memakai tautan publik dan belum memiliki login/kode aktivasi.
+- Tarif marketplace dapat berubah; cocokkan dengan Seller Centre/Seller Center dan settlement aktual.
+- Tarif Shopee dalam database kategori adalah referensi sekunder; label tambahan hanya untuk pencarian dan wajib diisi manual.
+- Dataset tarif TikTok Shop/Tokopedia berlaku untuk periode 18 Mei–21 Desember 2026. Tarif mulai 22 Desember 2026 harus diperiksa dan dimasukkan dari Seller Center.
+- Lazada memakai tarif kategori manual. Blibli perlu dicocokkan dengan channel dan kontrak akun.
+- Satu simulasi menghitung satu SKU dengan kuantitas unit yang sama, belum gabungan beberapa SKU.
+- Input diproses di browser; tidak ada sinkronisasi profil antarperangkat.
+- Tautan saat ini bersifat publik dan belum menggunakan login/kode aktivasi atau pembatasan lisensi pembeli.
 
-Terima kasih dan semoga jualanmu makin terukur dan cuan! 💙
+Panduan lengkap tersedia pada tautan Panduan Pengguna V2 di atas.
+
+Terima kasih telah menggunakan CEK CUAN MARKETPLACE. Semoga harga makin terukur dan profit makin terjaga! 💙
