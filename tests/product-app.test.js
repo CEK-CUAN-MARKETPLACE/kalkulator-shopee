@@ -10,10 +10,10 @@ const root = path.join(__dirname, "..");
 const read = (relativePath) => fs.readFileSync(path.join(root, relativePath), "utf8");
 const readJson = (relativePath) => JSON.parse(read(relativePath));
 const page = read("index.html");
-const script = [...page.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
+const script = [...page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
   .map(match => match[1])
   .filter(source => source.trim().length > 0)
-  .join("\\n");
+  .join("\n");
 
 const requiredDataFiles = [
   "marketplace-fees-2026-11-25.json",
@@ -25,8 +25,8 @@ const requiredDataFiles = [
 
 test("halaman utama adalah produk V2 yang sama dengan URL V2 lama, bukan halaman kalkulator lama", () => {
   assert.equal(page, read("preview-v2.html"));
-  assert.match(page, /<title>CEK CUAN MARKETPLACE<\\/title>/);
-  assert.match(page, /APLIKASI SELLER · VERSI 1\\.0/);
+  assert.match(page, /<title>CEK CUAN MARKETPLACE<\/title>/);
+  assert.match(page, /APLIKASI SELLER · VERSI 1\.0/);
   assert.doesNotMatch(page, /PREVIEW V2|REVIEW ONLY|Tidak mengubah aplikasi utama/);
 });
 
@@ -85,24 +85,24 @@ test("komisi Dinamis resmi memiliki 30 kelompok dengan batas Rp60.000 per item",
 });
 
 test("V2 menolak penggunaan tarif TikTok/Tokopedia lama mulai 22 Desember 2026", () => {
-  assert.match(script, /function dateRateExpired\\(\\)/);
-  assert.match(script, /d>=\"2026-12-22\"/);
-  assert.match(script, /Tarif lama tidak dipakai setelah 21 Desember 2026/);
-  assert.match(script, /Isi Komisi Platform, Komisi Dinamis, dan batas dinamis sesuai tarif baru Seller Center/);
+  assert.ok(script.includes('function dateRateExpired()'));
+  assert.ok(script.includes('d>="2026-12-22"'));
+  assert.ok(script.includes("Tarif lama tidak dipakai setelah 21 Desember 2026"));
+  assert.ok(script.includes("Isi Komisi Platform, Komisi Dinamis, dan batas dinamis sesuai tarif baru Seller Center"));
 });
 
 test("V2 meminta tarif manual untuk Lazada dan kategori yang belum memiliki tarif pasti", () => {
-  assert.match(script, /return m===\"Lazada\"\\|\\|dateRateExpired\\(\\)\\|\\|automaticRate\\(r\\)===null/);
-  assert.match(script, /Isi tarif baru dari Seller Center/);
-  assert.match(script, /Isi tarif manual dari kontrak atau Seller Center/);
+  assert.ok(script.includes('return m==="Lazada"||dateRateExpired()||automaticRate(r)===null'));
+  assert.ok(script.includes("Isi tarif baru dari Seller Center"));
+  assert.ok(script.includes("Isi tarif manual dari kontrak atau Seller Center"));
 });
 
 test("perhitungan memisahkan komisi Platform, Komisi Dinamis, logistik, dan pajak", () => {
-  assert.match(script, /add\\(\"Komisi Platform\"/);
-  assert.match(script, /add\\(\"Komisi Dinamis\"/);
-  assert.match(script, /add\\(\"Biaya layanan logistik\"/);
-  assert.match(script, /const taxOn=checked\\(\"pph22On\"\\)/);
-  assert.match(script, /operatingProfit=sales-feeTotal-\\(hpp\\*qty\\)/);
+  assert.ok(script.includes('add("Komisi Platform"'));
+  assert.ok(script.includes('add("Komisi Dinamis"'));
+  assert.ok(script.includes('add("Biaya layanan logistik"'));
+  assert.ok(script.includes('const taxOn=checked("pph22On")'));
+  assert.ok(script.includes("operatingProfit=sales-feeTotal-(hpp*qty)"));
 });
 
 test("perhitungan Shopee V2 memisahkan admin, XTRA, promo, Live, pre-order, dan biaya pesanan", () => {
@@ -122,7 +122,7 @@ test("halaman produk mendaftar manifest dan service worker, serta menggunakan ta
   assert.ok(page.includes('rel="manifest" href="./manifest.webmanifest"'));
   assert.ok(page.includes('navigator.serviceWorker.register("./sw.js")'));
   assert.ok(script.includes("function localDateValue()"));
-  assert.ok(script.includes('value=localDateValue()'));
+  assert.ok(script.includes("value=localDateValue()"));
   assert.equal(script.includes("new Date().toISOString().slice(0,10)"), false);
 });
 
