@@ -1,0 +1,53 @@
+name: Build and package CEK CUAN MARKETPLACE web
+
+on:
+  push:
+    branches:
+      - ce-cuan-marketplace-redesign
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build production site
+        run: npm run build
+
+      - name: Run automated tests
+        run: npm test
+
+      - name: Create deploy-ready ZIP
+        run: |
+          cd dist
+          zip -r ../CEK-CUAN-MARKETPLACE-WEB-V1.0.0.zip .
+          cd ..
+
+      - name: Upload deploy-ready ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: CEK-CUAN-MARKETPLACE-WEB-V1.0.0
+          path: CEK-CUAN-MARKETPLACE-WEB-V1.0.0.zip
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Optional Netlify production deploy
+        if: ${{ secrets.NETLIFY_AUTH_TOKEN != '' && secrets.NETLIFY_SITE_ID != '' }}
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: npx --yes netlify-cli@latest deploy --prod --dir=dist --site="$NETLIFY_SITE_ID" --auth="$NETLIFY_AUTH_TOKEN"
+
+      - name: Explain skipped Netlify deploy
+        if: ${{ secrets.NETLIFY_AUTH_TOKEN == '' || secrets.NETLIFY_SITE_ID == '' }}
+        run: echo "Netlify deploy skipped: configure NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID after creating the free Netlify site.";
