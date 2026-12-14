@@ -1,7 +1,7 @@
 {
   "dataset_version": "2026-12-14-review-4",
-  "environment": "development-preview-only",
-  "production_touched": false,
+  "environment": "production-web-v1",
+  "production_touched": true,
   "marketplaces": {
     "Shopee": {
       "category_subcategory_count_publicly_listed": 356,
@@ -102,5 +102,5 @@
       "source": "https://seller.blibli.com/contract?parentCategoryCode=JE-1000056&tab=BASE"
     }
   },
-  "implementation_rule": "A rate may be auto-filled only when the exact marketplace, seller status, full category path, effective date and source are present and verified. Secondary Shopee supplement rows remain search-only with null default rates. TikTok/Tokopedia commission scenarios are not auto-selected; seller eligibility must be confirmed in Seller Centre."
+  "implementation_rule": "A rate may be auto-filled only when the exact marketplace, seller status, full category path, effective date and source are present and verified. Secondary Shopee supplement rows remain search-only with null default rates. TikTok/Tokopedia commission scenarios are not auto-selected; seller eligibility must be confirmed in Seller Centre. Production web V1 ships the reviewed Preview V2 interface as the root application, with required database files packaged for both online and offline use. Source confidence and manual-rate rules remain unchanged."
 }
