@@ -94,7 +94,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
  <div class="selected" id="selectedCard">
   <div class="grid" style="align-items:center">
    <div><strong id="selectedTitle"></strong><small id="selectedPath"></small><div class="statusLine" id="selectedStatus"></div></div>
-   <div style="text-align:right"><div class="rateValue" id="selectedRate">—</div><small>Tarif dasar saat ini</small></div>
+   <div style="text-align:right"><div class="rateValue" id="selectedRate">—</div><small>Tarif dasar referensi</small></div>
   </div>
   <div class="field" style="margin-top:12px">
    <label for="manualBaseRate">Tarif komisi/admin (%)</label>
@@ -459,10 +459,10 @@ function renderSelected(){
  $("selectedCard").classList.add("show");
  $("selectedTitle").textContent=categoryTitle(chosen);
  $("selectedPath").textContent=categoryPath(chosen);
- $("selectedStatus").textContent=manual!==""?"Tarif manual dari Seller Center: "+pct(Number(manual)):(requires?"Tarif otomatis belum tersedia untuk kategori ini; wajib isi dari Seller Center.":(m==="TikTok Shop"||m==="Tokopedia"?"Tarif resmi Seller University, efektif 18 Mei–21 Desember 2026.":"Tarif kategori ditemukan pada snapshot referensi 25 Nov 2026."));
+ $("selectedStatus").textContent=manual!==""?"Tarif manual dari Seller Center: "+pct(Number(manual)):(requires?"Tarif otomatis belum tersedia untuk kategori ini; wajib isi dari Seller Center.":(m==="TikTok Shop"||m==="Tokopedia"?"Tarif resmi Seller University, efektif 18 Mei–21 Desember 2026.":(m==="Shopee"?"Estimasi sumber sekunder (snapshot 25 Nov 2026), bukan tarif resmi yang terverifikasi.":"Tarif kategori ditemukan pada snapshot referensi 25 Nov 2026.")));
  $("selectedRate").textContent=manual!==""?pct(Number(manual)):(requires?"Input manual":pct(rate));
  $("selectedRate").style.color=requires?"#ffd27b":"#70e7b2";
- $("manualBaseHelp").textContent=requires?"WAJIB: isi tarif komisi/admin yang berlaku pada tanggal transaksi dari Seller Center. Preview tidak akan menghitung dengan angka kosong.":"Opsional: isi hanya jika tarif toko Anda berbeda dari tarif referensi.";
+ $("manualBaseHelp").textContent=requires?"WAJIB: isi tarif komisi/admin yang berlaku pada tanggal transaksi dari Seller Center. Preview tidak akan menghitung dengan angka kosong.":(m==="Shopee"?"Disarankan: cocokkan dengan Seller Centre dan isi tarif akun Anda, karena angka otomatis ini hanya referensi sekunder.":"Opsional: isi hanya jika tarif toko Anda berbeda dari tarif referensi.");
  $("categoryNote").className=requires?"note warn":"note good";
  $("categoryNote").textContent=requires?
   (m==="Lazada"?"Tarif kategori Lazada berubah 7 Desember 2026. Tarif lama tidak akan digunakan. Isi tarif baru dari Seller Center.":dateRateExpired()?"Perubahan tarif TikTok Shop/Tokopedia berlaku 22 Desember 2026. Isi tarif pasca-perubahan dari Seller Center.":"Kategori ini belum memiliki tarif pasti untuk kombinasi toko/channel yang dipilih. Isi manual dari kontrak atau Seller Center.")
