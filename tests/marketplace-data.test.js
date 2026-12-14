@@ -90,15 +90,14 @@ test("Shopee supplemental names do not duplicate the main category/subcategory k
   }
 });
 
-test("Shopee preview applies current admin/process fees without the old Non-Star exemption", () => {
-  const html = fs.readFileSync(path.join(root, "preview-v2.html"), "utf8");
-  assert.equal(html.includes("shopeeExempt"), false);
-  assert.equal(html.includes("shopeeFirstUpload"), false);
-  assert.equal(html.includes("shopeeCompletedOrders"), false);
-  assert.ok(html.includes('add("Biaya administrasi",sales*adminRate/100,pct(adminRate));'));
-  assert.ok(html.includes('processFee=1250;add("Biaya proses pesanan",processFee,"Rp1.250 per transaksi selesai");'));
-  assert.ok(html.includes("terakhir diubah 15 November 2026"));
-  assert.ok(html.includes("Estimasi sumber sekunder"));
+test("Shopee preview models conditional Non-Star admin and first-50 order-fee exemptions", () => {
+  assert.match(page, /id="shopeeFirstUpload"/);
+  assert.match(page, /id="shopeeCompletedBefore"/);
+  assert.match(page, /id="shopeeAdminExemptionConfirmed"/);
+  assert.match(page, /processFee=\(shopeeEligibility&&shopeeEligibility\.processFeeFree\)\?0:1250/);
+  assert.match(page, /adminFeeFree\)?0:baseRate\(\)/);
+  assert.match(page, /Konfirmasi Seller Centre/);
+  assert.match(page, /Gratis untuk 50 pesanan selesai pertama/);
 });
 
 test("preview loads the official schedule and keeps Shopee supplemental rows manual-only", () => {
