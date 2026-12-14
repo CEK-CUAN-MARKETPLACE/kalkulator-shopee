@@ -2,13 +2,14 @@
 
 Kalkulator biaya marketplace, harga jual, dan profit seller. Aplikasi produksi memakai desain dan alur **Preview V2 yang sudah direview**.
 
-## Aplikasi online
+## Status publikasi
 
-- **Aplikasi utama:** https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/
-- **Panduan V2:** https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/panduan.html
-- **Alias URL lama Preview V2:** https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/preview-v2.html
+- **Preview teknis sementara (GitHub Pages):** https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/
+- **Panduan preview:** https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/panduan.html
+- **Hosting komersial final:** belum dipublikasikan. Target hosting adalah Netlify Free; ikuti [panduan deploy Netlify](./DEPLOY-NETLIFY.md).
+- **Jangan gunakan GitHub Pages sebagai tautan penjualan komersial.** Gunakan URL Netlify setelah deploy dan pengujian selesai.
 
-Aplikasi utama dan alias V2 menampilkan halaman yang sama. Kalkulator lama diarsipkan sebagai `legacy-calculator-v1.html` dan tidak masuk paket produksi.
+GitHub Pages dipertahankan sementara agar preview lama tidak putus sebelum hosting pengganti aktif. Kalkulator lama diarsipkan sebagai `legacy-calculator-v1.html` dan tidak masuk paket produksi.
 
 ## Fungsi V2
 
@@ -18,12 +19,19 @@ Aplikasi utama dan alias V2 menampilkan halaman yang sama. Kalkulator lama diars
 4. Aktifkan program dan biaya tambahan yang benar-benar berlaku.
 5. Masukkan HPP, diskon penjual, kuantitas satu SKU, target profit, dan pembulatan.
 6. Hitung harga jual rekomendasi, rincian biaya, uang bersih masuk, dan profit operasional.
+7. Mode pesanan multi-produk juga tersedia; tarif per SKU harus diperiksa dan dimasukkan sesuai kondisi akun.
 
-Aplikasi menghitung **satu SKU per simulasi**. Kuantitas adalah jumlah unit SKU yang sama dalam satu pesanan; belum ada simulasi gabungan beberapa SKU.
+Profil toko disimpan lokal di browser/perangkat pengguna; tidak tersinkron antarperangkat.
 
-## Isi paket produksi
+## Paket produksi
 
-`npm run build` membuat `dist/` dengan halaman aplikasi V2, alias V2, panduan pengguna, manifest, service worker, ikon, dan lima file data yang digunakan aplikasi:
+Workflow GitHub Actions **Build and package CEK CUAN MARKETPLACE web** membangun folder `dist/`, menjalankan `npm test`, lalu mengunggah artifact siap deploy. Konfigurasi Netlify ada pada `netlify.toml`:
+
+- Build command: `npm run build && npm test`
+- Publish directory: `dist`
+- Node.js: `22`
+
+Lima file dataset yang dipakai aplikasi:
 1. `marketplace-fees-2026-11-25.json` — database utama.
 2. `data/fee-database-status-2026-12-14.json` — status/metadata cakupan database.
 3. `data/shopee-supplemental-categories-secondary-2026-12-14.json` — label pencarian tambahan Shopee, manual-only.
@@ -37,8 +45,6 @@ npm run build
 npm test
 ```
 
-Build memeriksa file wajib dan validitas JSON sebelum menyalin aset. Service worker menyimpan aplikasi, panduan, dan file database ke cache setelah instalasi berhasil.
-
 ## Status data dan batas akurasi
 
 - **Shopee:** 312 baris tarif kategori merupakan kompilasi sumber sekunder, bukan tabel resmi Shopee. Tambahan 112 label hanya untuk pencarian dan tidak mengisi tarif otomatis. Cocokkan tarif kategori, program, dan status ke Seller Centre.
@@ -49,13 +55,14 @@ Build memeriksa file wajib dan validitas JSON sebelum menyalin aset. Service wor
 
 ## Status untuk dijual
 
-Aplikasi V2 dan panduannya sudah online. **Pembayaran, login pembeli, kode aktivasi, lisensi lifetime, dan pembatasan akses belum tersedia.** URL bersifat publik sehingga siapa pun yang memiliki tautan dapat membuka aplikasi. Jangan menjualnya sebagai akses privat/eksklusif per pembeli sebelum sistem lisensi disiapkan.
+Aplikasi V2 dan panduannya sudah dibangun serta lulus tes otomatis. **Hosting Netlify final dan listing Lynk.id belum dipublikasikan.** Pembayaran, login pembeli, kode aktivasi, lisensi lifetime, dan pembatasan akses belum tersedia. URL aplikasi yang ada bersifat publik sehingga siapa pun yang memiliki tautan dapat membuka aplikasi. Jangan menjualnya sebagai akses privat/eksklusif per pembeli atau mengklaim proteksi anti-sharing.
 
 Input diproses di browser. Tidak ada sinkronisasi profil atau data antarperangkat. QA otomatis tidak menggantikan uji manual di HP/browser, PWA offline, dan pencocokan hasil dengan settlement toko nyata.
 
 ## Dokumen
 
 - [Panduan pengguna V2](./panduan.html)
+- [Panduan deploy Netlify Free](./DEPLOY-NETLIFY.md)
 - [Paket penjualan Lynk.id](./PAKET-PENJUALAN-LYNKID.md)
 - [Pesan pengiriman pembeli](./PESAN-PENGIRIMAN-PEMBELI.txt)
 - [Riset profil dan biaya marketplace](./RISET-PROFIL-DAN-BIAYA-MARKETPLACE.md)
