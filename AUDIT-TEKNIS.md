@@ -164,7 +164,7 @@ Sumber resmi:
 Dokumen lengkap: `RISET-PROFIL-DAN-BIAYA-MARKETPLACE.md`.
 
 Form profil kini memakai tipe penjual berbeda per marketplace:
-- Shopee: Non-Star, Star, Star+, Shopee Mall; ada tanggal upload produk pertama, hitungan pesanan, serta pilihan program.
+- Shopee: Non-Star, Star, Star+, Shopee Mall; profil menyimpan pilihan program dan data biaya. Tanggal upload produk pertama dan hitungan pesanan tidak lagi dipakai untuk menentukan pengecualian biaya.
 - TikTok Shop: Marketplace (Non-Mall) atau Mall; ada GMV Max, Growth Xtra, Pre-order, pembebasan 50 pesanan pertama, dan catatan logistik.
 - Tokopedia: Marketplace (Non-Mall) atau Mall; ada status integrasi Seller Center, program, dan catatan logistik.
 - Lazada: Marketplace Seller (Non-LazMall) atau LazMall; dibedakan seller lokal/cross-border, Free Shipping Max, FBL, dan tanggal toko aktif.
@@ -188,9 +188,9 @@ Per 14 Desember 2026, kalkulator Shopee satu produk telah dipisahkan dari mesin 
 
 ### Komponen Shopee yang sudah dimodelkan
 
-1. **Biaya administrasi** — persentase input berdasarkan status dan subkategori; dihitung pada nilai produk setelah potongan/voucher penjual. Pengguna wajib mencentang konfirmasi bahwa tarif telah diperiksa di Seller Centre. Status `Custom` ditolak agar tidak otomatis dianggap Non-Star. Konfirmasi tarif administrasi disimpan dalam profil.
-2. **Pengecualian Non-Star** — memeriksa tanggal upload produk pertama, jumlah pesanan selesai sebelum pesanan yang dihitung, serta batas enam bulan. Pengecualian biaya proses 50 pesanan pertama dimodelkan terpisah dari pengecualian administrasi.
-3. **Biaya proses pesanan** — default Rp1.250 sekali per transaksi selesai, bukan sekali per SKU atau per kuantitas. Pengecualian 50 pesanan pertama untuk Non-Star yang memenuhi syarat dimodelkan.
+1. **Biaya administrasi** — persentase input berdasarkan status dan subkategori; dihitung pada nilai produk setelah potongan/voucher penjual. Untuk Non-Star, Syarat Layanan yang diperiksa menampilkan “Semua pesanan” dikenakan tarif kategori. Pengguna wajib mencentang konfirmasi bahwa tarif telah diperiksa di Seller Centre. Status `Custom` ditolak agar tidak otomatis dianggap Non-Star. Konfirmasi tarif administrasi disimpan dalam profil.
+2. **Aturan Non-Star** — kode lama yang menggunakan tanggal upload produk pertama, jumlah pesanan, dan masa enam bulan telah dihapus karena tabel Syarat Layanan terkini yang diperiksa tidak lagi menampilkan pengecualian tersebut.
+3. **Biaya proses pesanan** — default Rp1.250 per transaksi selesai, bukan per SKU atau per kuantitas. Nominal berbeda hanya digunakan jika ada kesepakatan atau ketentuan akun yang dapat dibuktikan.
 4. **Biaya Pembayaran Shopee Mall** — default 1,8%, maksimum Rp50.000 per kuantitas produk.
 5. **Gratis Ongkir XTRA** — kelas A–H, ukuran biasa/khusus, pergantian tanggal tarif Non-Mall/Mall, batas maksimum per kuantitas; pengguna dapat memasukkan override tarif akun.
 6. **Pre-order** — 3% hanya jika pengguna menandai produk sebagai kategori Pre-order yang memenuhi syarat.
@@ -213,7 +213,7 @@ Semua komponen biaya yang dihitung ditampilkan sebagai baris terpisah pada ringk
 
 ### Status QA
 
-Build statis berhasil dan **53 tes otomatis lulus** pada branch `ce-cuan-marketplace-redesign` (commit teruji terbaru `cc958b89ae9c0ad71b09651947161ef3579673c2`). Cakupan termasuk rumus, alokasi biaya per pesanan, pengecualian Non-Star, Mall fee cap, XTRA caps/tanggal, program opsional, konfirmasi admin, status Custom, sintaks halaman dan service worker, serta urutan bagian.
+Build statis berhasil pada branch `ce-cuan-marketplace-redesign`. Cakupan tes mencakup rumus, alokasi biaya per pesanan, tarif Non-Star untuk semua pesanan, Mall fee cap, XTRA caps/tanggal, program opsional, konfirmasi admin, status Custom, sintaks halaman dan service worker, serta urutan bagian.
 
 Pengujian otomatis belum menggantikan QA browser/perangkat nyata, khususnya perilaku instalasi PWA/offline dan penggunaan profil tersimpan di Netlify.
 
@@ -227,8 +227,8 @@ Kolom tarif dan batas maksimum Promo XTRA / Promo XTRA+ sekarang tersedia secara
 
 Bagian 03 kini memakai panel Shopee khusus dan tidak menjumlah seluruh komponen ke satu tarif gabungan. Mesin Shopee menghitung komponen terpisah:
 - Administrasi per subkategori, dengan checkbox konfirmasi bahwa nilai diperiksa pada Seller Centre.
-- Pengecualian Non-Star untuk upload pertama sebelum 1 Agustus 2026 sesuai tanggal transaksi dan pesanan selesai sebelumnya.
-- Biaya proses Rp1.250 sekali per transaksi, dengan pengecualian 50 pesanan pertama yang memenuhi syarat.
+- Tarif administrasi Non-Star dihitung untuk semua pesanan sesuai kategori pada ketentuan terkini yang diperiksa.
+- Biaya proses Rp1.250 dikenakan per transaksi selesai, kecuali terdapat kesepakatan berbeda yang dapat dibuktikan.
 - Biaya Pembayaran Shopee Mall 1,8%, maksimum Rp50.000 per kuantitas.
 - Gratis Ongkir XTRA berdasarkan kelas A–H, ukuran biasa/khusus, tanggal efektif menurut Mall/Non-Mall, dan tarif override akun.
 - Pre-order 3% untuk kategori yang memenuhi syarat; basis nilai setelah diskon ditandai sebagai estimasi karena tabel dan basis rinci kategori tidak dapat dibaca penuh dari halaman publik.
@@ -258,7 +258,7 @@ Sumber AMS resmi untuk dasar nilai bersih dan PPN:
 - DJP, PPN PMSE: tarif nominal 12% pada dasar pengenaan pajak 11/12: https://pajak.go.id/id/tentang-pajak/digital
 
 
-QA build terbaru: **57 tes otomatis lulus**, termasuk AMS net-purchase base, pengurang tambahan, dan PPN komisi.
+QA build terbaru sebelum revisi aturan Shopee: **67 tes otomatis lulus**, termasuk AMS net-purchase base, pengurang tambahan, dan PPN komisi. Tes regresi aturan Non-Star telah ditambahkan untuk memastikan pengecualian lama tidak kembali.
 
 ## QA tampilan bagian 03 — 14 Desember 2026
 
@@ -271,4 +271,4 @@ Perbaikan:
 - Label biaya generik tidak lagi diubah ketika marketplace Shopee dipilih.
 - Catatan Shopee di bagian 03 tidak lagi menyatakan seluruh komponen dihitung dengan satu basis yang sama.
 
-Validasi CI terbaru pada commit `6decfc065a3bd6c91622f807cfc379590478a02b`: build berhasil dan **57 tes lulus, 0 gagal**. Pengujian visual aktual setelah deployment Netlify tetap perlu dilakukan melalui browser pemilik proyek.
+Validasi CI terbaru perlu dibaca dari hasil workflow pada commit yang mencakup revisi aturan Shopee ini. Pengujian visual lintas browser/HP, PWA/offline, dan rekonsiliasi settlement transaksi riil tetap diperlukan sebelum rilis produksi.
