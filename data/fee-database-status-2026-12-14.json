@@ -1,5 +1,5 @@
 {
-  "dataset_version": "2026-12-14-review-1",
+  "dataset_version": "2026-12-14-review-2",
   "environment": "preview-only",
   "production_touched": false,
   "marketplaces": {
@@ -22,7 +22,32 @@
       "sources": [
         "https://seller-id.tokopedia.com/university/essay?knowledge_id=5411650459305729",
         "https://kalkulatorku.com/biaya-marketplace/tokopedia-tiktokshop"
-      ]
+      ],
+      "dynamic_commission_fee": {
+        "category_l1_rows_imported": 30,
+        "status": "official public Seller University rate table extracted and verified",
+        "source_title": "Dynamic Commission Fee",
+        "source_updated_date": "2026-09-16",
+        "verified_on": "2026-12-14",
+        "rate_range_percent": [
+          3,
+          8
+        ],
+        "cap_idr_per_item": 60000,
+        "tax_inclusive": true,
+        "source": "https://seller-id.tokopedia.com/university/essay?knowledge_id=6385751723132688",
+        "dataset_path": "data/tiktok-tokopedia-dynamic-commission-2026-09-16.json",
+        "notes": "Applies to successfully delivered orders. Uses item price less seller discount; excludes shipping and platform-sponsored discounts. Does not refund for orders returned after successful delivery."
+      },
+      "platform_commission_schedule": {
+        "official_pdf_found": true,
+        "official_workbook_found": true,
+        "official_workbook_name": "Kalkulator Perkiraan Biaya_Tokopedia&TikTokShop.xlsx",
+        "status": "source-found; category-rate mapping not imported because column grouping and full taxonomy must be reconciled before production use",
+        "published_schedule_from": "2026-05-18",
+        "source_article": "https://seller-id.tokopedia.com/university/essay?knowledge_id=5411650459305729",
+        "notes": "Platform commission formula excludes shipping and platform-sponsored discounts; uses item price less seller discount. Savings depend on GMV Max and Growth Xtra eligibility. An announced change is scheduled for 2026-12-22."
+      }
     },
     "Lazada": {
       "category_rows_imported": 0,
@@ -33,8 +58,14 @@
     "Blibli": {
       "category_rows_imported": 0,
       "status": "live-contract-portal; subcategory-map-pending",
-      "channel_dimensions": ["Online", "Instore"],
-      "seller_dimensions": ["Regular", "Flagship"],
+      "channel_dimensions": [
+        "Online",
+        "Instore"
+      ],
+      "seller_dimensions": [
+        "Regular",
+        "Flagship"
+      ],
       "source": "https://seller.blibli.com/contract?parentCategoryCode=JE-1000056&tab=BASE"
     }
   },
