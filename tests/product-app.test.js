@@ -312,3 +312,23 @@ test("UI Shopee menyediakan input tanggal upload pertama, jumlah pesanan, konfir
   assert.match(page, /currentShopeeNonStarEligibility\(\)/);
   assert.match(page, /eligibleForProcessFeeFree/);
 });
+
+
+test("hasil menolak admin 0% jika checkbox dikonfirmasi tetapi batas 6 bulan atau 50 pesanan sudah lewat", () => {
+  const context = evaluateShopeeEligibility();
+  const result = context.eligibilityForTest({
+    firstUploadDate: "2026-07-01",
+    completedOrdersBefore: "50",
+    transactionDate: "2026-12-15",
+    sellerStatus: "Non-Star",
+    adminFeeConfirmed: true
+  });
+  assert.equal(result.eligibleForAdminFeeFree, false);
+  assert.equal(result.adminFeeFree, false);
+  assert.equal(result.processFeeFree, false);
+});
+
+test("XTRA override 0% tetap ditampilkan sebagai baris biaya bernilai nol", () => {
+  assert.match(page, /if\(x\.rate===0\)rows\.push/);
+  assert.match(page, /Tarif 0% dari override Seller Centre/);
+});
