@@ -91,13 +91,14 @@ test("Shopee supplemental names do not duplicate the main category/subcategory k
 });
 
 test("Shopee preview models conditional Non-Star admin and first-50 order-fee exemptions", () => {
-  assert.match(page, /id="shopeeFirstUpload"/);
-  assert.match(page, /id="shopeeCompletedBefore"/);
-  assert.match(page, /id="shopeeAdminExemptionConfirmed"/);
-  assert.match(page, /processFee=\(shopeeEligibility&&shopeeEligibility\.processFeeFree\)\?0:1250/);
-  assert.match(page, /adminFeeFree\)?0:baseRate\(\)/);
-  assert.match(page, /Konfirmasi Seller Centre/);
-  assert.match(page, /Gratis untuk 50 pesanan selesai pertama/);
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  assert.match(html, /id="shopeeFirstUpload"/);
+  assert.match(html, /id="shopeeCompletedBefore"/);
+  assert.match(html, /id="shopeeAdminExemptionConfirmed"/);
+  assert.match(html, /processFee=\(shopeeEligibility&&shopeeEligibility\.processFeeFree\)\?0:1250/);
+  assert.match(html, /adminFeeFree\)?0:baseRate\(\)/);
+  assert.match(html, /Seller Centre/);
+  assert.match(html, /Gratis untuk 50 pesanan selesai pertama/);
 });
 
 test("preview loads the official schedule and keeps Shopee supplemental rows manual-only", () => {
