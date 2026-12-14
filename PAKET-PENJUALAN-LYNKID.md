@@ -1,113 +1,94 @@
-# PAKET PENJUALAN LYNK.ID — CEK CUAN MARKETPLACE
+# PAKET PENJUALAN LYNK.ID — CEK CUAN MARKETPLACE V2
 
 ## Identitas produk
+
 **Nama produk:** CEK CUAN MARKETPLACE — Kalkulator Potongan & Profit Seller  
 **Headline:** Hitung Harga Jual, Estimasi Potongan, dan Profit dari Satu Tempat.  
 **Tagline:** Jangan cuma ramai order. Pastikan cuan tetap terukur.  
 **Kategori:** Tools / Produktivitas Bisnis / Seller Marketplace  
 **Jenis produk:** Produk digital berupa tautan aplikasi web + panduan pengguna.  
-**Harga:** Isi harga jual sebelum menerbitkan.  
+**Harga jual:** Tentukan sebelum diterbitkan.  
 **Harga promo:** Opsional.
 
 ## Deskripsi siap tempel di Lynk.id
 
 Sering bingung menentukan harga jual karena potongan marketplace berbeda-beda?
 
-**CEK CUAN MARKETPLACE** membantu seller menghitung harga jual, memperkirakan potongan, melihat uang bersih, dan mengecek profit sebelum mengambil keputusan.
+**CEK CUAN MARKETPLACE** membantu seller menghitung rekomendasi harga jual, memperkirakan potongan yang dimasukkan, melihat uang bersih, dan mengecek profit sebelum mengambil keputusan.
 
-Satu alat bantu untuk mengelola simulasi produk di berbagai marketplace.
+### Fitur yang tersedia
 
-### Apa yang bisa kamu lakukan?
-✅ Menghitung rekomendasi harga jual berdasarkan HPP, target profit, diskon, dan biaya yang kamu masukkan.  
-✅ Melihat estimasi uang bersih diterima dan profit.  
-✅ Menyimpan beberapa profil toko di browser/perangkat yang digunakan.  
-✅ Menghitung komponen biaya khusus Shopee yang tersedia di aplikasi, termasuk program yang relevan dengan toko.  
-✅ Membuat simulasi tarif umum/manual untuk TikTok Shop, Tokopedia, Lazada, Blibli, dan marketplace lainnya.  
-✅ Menghitung beberapa SKU dalam satu pesanan serta alokasi biaya proses pesanan.
+✅ Pilih marketplace: Shopee, TikTok Shop, Tokopedia, Lazada, dan Blibli.  
+✅ Cari kategori/subkategori produk melalui database yang tersedia.  
+✅ Tarif referensi terisi otomatis jika data tersedia dan masih berlaku. Kategori atau periode yang belum terverifikasi meminta input tarif manual.  
+✅ Atur komponen program, affiliate, logistik, biaya tambahan, dan pajak sesuai kondisi akun.  
+✅ Hitung rekomendasi harga jual berdasarkan HPP, diskon penjual, kuantitas SKU, target profit, dan pembulatan.  
+✅ Lihat rincian biaya, uang bersih masuk, serta profit operasional per pesanan.
 
-### Apa yang kamu dapatkan?
-1. Tautan aplikasi web CEK CUAN MARKETPLACE.
-2. Tautan Panduan Pengguna Lengkap yang dapat dibuka di browser dan disimpan sebagai PDF.
-3. Petunjuk penggunaan awal, contoh hitung, FAQ, dan checklist seller di dalam halaman panduan.
+### Apa yang didapat pembeli?
+
+1. Akses ke aplikasi web CEK CUAN MARKETPLACE V2.
+2. Panduan Pengguna V2 yang bisa dibuka di browser atau disimpan sebagai PDF.
+3. Petunjuk pengisian marketplace, kategori, program/biaya, HPP, serta cara membaca hasil.
 
 ### Cocok untuk
+
 - Seller marketplace pemula maupun yang sudah aktif.
 - Reseller, dropshipper, dan pemilik toko online.
-- Seller yang ingin menetapkan harga berdasarkan perhitungan, bukan perkiraan.
+- Seller yang ingin menghitung harga jual berdasarkan HPP, biaya, dan target profit.
 
 ### Cara menggunakan
-1. Buka tautan aplikasi melalui browser HP atau komputer.
-2. Buat profil toko dan pilih marketplace.
-3. Masukkan HPP, diskon, jumlah produk, target profit, serta biaya yang berlaku.
-4. Lihat estimasi harga jual, uang bersih, dan profit.
-5. Cocokkan tarif dengan Seller Centre atau rincian transaksi aktual.
 
-### Informasi penting
-Aplikasi ini adalah alat bantu simulasi, bukan aplikasi resmi Shopee, TikTok Shop, Tokopedia, Lazada, maupun Blibli. Tarif harus diperiksa dan dimasukkan oleh pengguna. Perincian khusus saat ini paling lengkap untuk Shopee; marketplace lain menggunakan model persentase umum dan biaya tetap secara manual, sehingga tidak mencakup seluruh basis biaya, batas maksimum, logistik, atau aturan program khusus secara otomatis.
+1. Buka aplikasi melalui browser HP atau komputer.
+2. Pilih marketplace, tipe toko, dan tanggal transaksi.
+3. Cari kategori/subkategori produk.
+4. Periksa tarif referensi; masukkan tarif dari Seller Centre/Seller Center bila diminta atau bila tarif akun berbeda.
+5. Isi program dan biaya yang benar-benar berlaku.
+6. Masukkan HPP, diskon penjual, kuantitas, target profit, dan pembulatan.
+7. Hitung dan cocokkan estimasi dengan rincian transaksi aktual.
 
-Versi saat ini menggunakan tautan aplikasi publik dan belum memiliki login, kode aktivasi, atau lisensi per pembeli. Profil toko tersimpan lokal di browser/perangkat dan tidak otomatis tersinkron antarperangkat.
+### Cakupan data tarif
 
-Hasil merupakan estimasi sesuai data yang dimasukkan. Selalu verifikasi tarif dan hasil settlement pada akun marketplace masing-masing.
+- **Shopee:** 312 baris kategori dari kompilasi sumber sekunder dan 112 label tambahan untuk pencarian saja. Label tambahan tidak mengisi tarif otomatis; tarif wajib dicocokkan dengan Seller Centre.
+- **TikTok Shop/Tokopedia:** 1.105 tarif dasar dari PDF publik Seller University untuk periode 18 Mei–21 Desember 2026, serta dataset 30 kelompok Komisi Dinamis yang diperiksa 16 September 2026. Perubahan tarif mulai 22 Desember 2026 perlu diisi manual setelah diverifikasi dari Seller Center.
+- **Lazada:** daftar kategori membantu pencarian; tarif kategori berjalan perlu dimasukkan manual.
+- **Blibli:** kategori memiliki referensi tarif menurut tipe seller/channel jika tersedia; cek kontrak akun dan isi manual jika belum tersedia.
 
-**Mulai hitung lebih teliti bersama CEK CUAN MARKETPLACE.**
+### Informasi penting sebelum membeli
+
+Aplikasi ini merupakan alat bantu simulasi dan bukan aplikasi resmi Shopee, TikTok Shop, Tokopedia, Lazada, atau Blibli. Tarif dapat berubah dan bisa berbeda menurut kategori, status, kontrak, program, dan akun. Pengguna wajib memeriksa tarif melalui Seller Centre/Seller Center, kontrak, atau rincian settlement.
+
+Aplikasi menghitung **satu produk/SKU per simulasi**. Kuantitas berarti jumlah unit SKU yang sama dalam satu pesanan; belum ada simulasi gabungan beberapa SKU.
+
+Versi saat ini **belum memiliki login, kode aktivasi, lisensi per pembeli, atau pembatasan akses**. Tautan bersifat publik dan dapat dibuka siapa pun yang memilikinya. Jangan menjanjikan akses eksklusif atau proteksi lisensi per pembeli sebelum sistem tersebut benar-benar tersedia.
+
+Input dihitung di browser. Tidak ada sinkronisasi profil antarperangkat. Hasil merupakan estimasi dan tidak menggantikan rincian settlement marketplace.
 
 ## Pengaturan produk di Lynk.id
+
 - **Judul:** CEK CUAN MARKETPLACE — Kalkulator Potongan & Profit Seller
-- **Deskripsi:** Tempel bagian deskripsi penjualan di atas.
-- **Gambar cover:** Gunakan visual persegi 1:1, dominan navy #10243A, biru #245B9E, aksen emas #E5A83B, aksen hijau profit #20A36B. Headline: “HITUNG HARGA JUAL & PROFIT”; subheadline: “Kalkulator Potongan Marketplace”. Tampilkan mockup layar aplikasi, jangan menampilkan klaim tarif otomatis.
-- **Tautan digital utama:** https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/panduan.html
-- **Tautan kalkulator langsung:** https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/
-- Atur produk Digital Products agar pembeli menerima tautan halaman panduan. Halaman panduan memiliki tombol untuk membuka kalkulator dan opsi cetak/simpan sebagai PDF.
-- **Harga:** Isi sendiri sebelum menerbitkan. Jangan biarkan kolom harga kosong atau placeholder tampil.
-- **Preview:** Cek halaman produk dari tampilan calon pembeli sebelum dibagikan.
+- **Deskripsi:** Tempel bagian “Deskripsi siap tempel di Lynk.id” beserta fitur dan informasi penting di atas.
+- **Cover:** gunakan visual 1:1, dominan navy #10243A, biru #245B9E, aksen emas #E5A83B, hijau profit #20A36B. Headline: “HITUNG HARGA JUAL & PROFIT”; subheadline: “Kalkulator Potongan Marketplace”. Tampilkan mockup **aplikasi V2**; jangan menampilkan klaim tarif otomatis menyeluruh.
+- **Tautan produk digital utama:** https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/panduan.html
+- **Tautan aplikasi:** https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/
+- **Harga:** isi harga jual dan harga promo yang diputuskan sebelum menerbitkan. Jangan biarkan placeholder tampil.
+- **Preview:** uji halaman produk dan kedua tautan dari mode incognito sebelum dibagikan.
 
 ## Pesan pengiriman setelah pembelian
 
-Terima kasih sudah membeli **CEK CUAN MARKETPLACE**! 🙌
-
-Pembelianmu sudah kami terima. Berikut akses produk:
-
-🔗 **Buka Kalkulator:**  
-https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/
-
-📘 **Panduan Pengguna Lengkap:**  
-https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/panduan.html
-
-**Mulai dari sini:**
-1. Buka aplikasi melalui browser HP atau komputer.
-2. Buat profil toko sesuai marketplace yang digunakan.
-3. Masukkan HPP, diskon, target profit, dan tarif dari akun seller.
-4. Lihat hasil estimasi, lalu cocokkan dengan rincian transaksi aktual.
-
-Catatan: tarif marketplace perlu diperiksa dan diisi sendiri. Profil toko tersimpan di browser/perangkat yang digunakan. Versi saat ini tidak menggunakan login atau kode aktivasi.
-
-Terima kasih telah mempercayakan CEK CUAN MARKETPLACE untuk membantu perhitungan tokomu. Semoga makin teliti, makin terukur, dan makin cuan! 💙
-
-## FAQ singkat untuk calon pembeli
-
-**Apakah bisa dibuka di HP?**  
-Bisa melalui browser HP maupun komputer.
-
-**Apakah semua marketplace bisa dihitung?**  
-Bisa dibuat simulasi untuk Shopee, TikTok Shop, Tokopedia, Lazada, Blibli, dan Custom. Form perincian khusus paling lengkap saat ini tersedia untuk Shopee. Marketplace lainnya menggunakan input tarif umum/manual.
-
-**Apakah tarif otomatis diperbarui?**  
-Tidak. Pengguna perlu memeriksa tarif resmi dan memasukkannya sendiri.
-
-**Apakah harus instal aplikasi?**  
-Tidak wajib. Aplikasi dibuka melalui tautan web.
-
-**Apakah ada kode aktivasi?**  
-Belum. Versi saat ini menggunakan tautan publik tanpa login/kode aktivasi.
+Gunakan isi file `PESAN-PENGIRIMAN-PEMBELI.txt`. Pastikan tautan aplikasi dan panduan sama dengan tautan di atas.
 
 ## Checklist sebelum klik Terbitkan
-- Tentukan harga jual dan harga promo bila digunakan.
-- Masukkan tautan panduan sebagai tautan produk digital utama dan tautan kalkulator sebagai akses langsung tambahan bila diinginkan.
-- Unggah cover produk 1:1.
-- Uji tautan aplikasi dan panduan melalui mode incognito.
-- Pastikan pesan pengiriman menyertakan tautan panduan dan kalkulator yang benar.
-- Jangan menulis “tarif otomatis update”, “semua marketplace full otomatis”, “akun pribadi”, atau “kode aktivasi” karena fitur tersebut belum tersedia.
-- Terbitkan produk, lalu buka dari sisi calon pembeli untuk memastikan alur pembelian dan pengiriman berfungsi.
 
-## Catatan penting untuk penjual
-Tautan aplikasi saat ini bersifat publik. Siapa pun yang memperoleh tautan dapat membukanya. Produk belum dilengkapi autentikasi pembeli atau pembatasan lisensi. Jangan menjanjikan proteksi eksklusif per pembeli sampai sistem akses berbayar benar-benar diterapkan.
+- Pastikan produk digital utama mengarah ke panduan V2.
+- Pastikan tautan aplikasi membuka aplikasi V2, bukan kalkulator lama.
+- Unggah cover produk 1:1 dengan mockup V2.
+- Coba tautan aplikasi dan panduan melalui mode incognito.
+- Pastikan pesan pengiriman menyertakan kedua tautan dan cara mulai pakai yang benar.
+- Jangan menulis “tarif otomatis update”, “semua marketplace full otomatis”, “simulasi multi-SKU”, “profil tersimpan permanen”, atau “kode aktivasi”.
+- Jangan mengklaim akses eksklusif/lifetime per pembeli selama URL publik belum dilindungi lisensi atau autentikasi.
+- Terbitkan produk lalu uji alur pembelian dan pengiriman dari sisi calon pembeli.
+
+## Catatan untuk penjual
+
+Aplikasi V2 sudah menjadi halaman utama publik. Panduan V2 ikut dalam paket build. Pembayaran, kode aktivasi, login pembeli, lisensi lifetime, dan pembatasan akses belum terintegrasi; hal tersebut perlu disiapkan terpisah sebelum menjualnya sebagai produk dengan akses privat per pembeli.
