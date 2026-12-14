@@ -209,7 +209,7 @@ function restoreProgramState(){
 function getCategoryRows(){
  const m=val("market");
  if(!DB)return [];
- if(m==="Shopee")return DB.shopee;
+ if(m==="Shopee")return (DB.shopee||[]).concat(DB.shopeeSupplemental||[]);
  if(m==="TikTok Shop"||m==="Tokopedia")return DB.tiktokTokopedia;
  if(m==="Lazada")return LAZADA;
  return BLIBLI;
@@ -409,7 +409,7 @@ function getDynamicRow(){
   "bookings vouchers":"pemesanan voucher"
  };
  const alias=aliases[target];
- return DB.tiktokProgramL1.find(function(r){return normalize(r.categoryL1)===target||(alias&&normalize(r.categoryL1)===alias);})||null;
+ return (DB.tiktokProgramL1||[]).find(function(r){return normalize(r.categoryL1)===target||(alias&&normalize(r.categoryL1)===alias);})||null;
 }
 function updateDynamicPreview(){
  const m=val("market");if(m!=="TikTok Shop"&&m!=="Tokopedia")return;
@@ -426,8 +426,8 @@ function updateDynamicPreview(){
 }
 function drawCoverage(){
  if(!DB){$("coverage").textContent="Database belum dimuat.";return;}
- const c=DB.metadata.counts;
- $("coverage").innerHTML="<b>Shopee:</b> "+c.shopee+" baris kategori (rujukan menyebut 356 subkategori total).<br><b>TikTok Shop/Tokopedia:</b> "+c.tiktokTokopedia+" baris Level 3 (Seller University menyebut 1.105 subkategori).<br><b>Kelompok Komisi Dinamis/Growth Xtra:</b> "+c.tiktokProgramL1+" kelompok L1.<br><b>Lazada:</b> daftar kategori, tarif baru setelah 7 Desember 2026 harus diinput manual.<br><b>Blibli:</b> "+BLIBLI.length+" kategori utama yang tampil pada portal; beberapa rate menunggu subkategori/kontrak.<br><br><span class='pill'>Snapshot 25 Nov 2026</span><span class='pill'>Data pihak ketiga</span><span class='pill'>Bukan feed API resmi</span>";
+ const shopeeBase=(DB.shopee||[]).length,shopeeExtra=(DB.shopeeSupplemental||[]).length,officialTikTok=(DB.tiktokTokopedia||[]).length;
+ $("coverage").innerHTML="<b>Shopee:</b> "+shopeeBase+" baris referensi utama + "+shopeeExtra+" nama kategori tambahan (sumber sekunder; input tarif manual). Angka 356 adalah inventaris opsi produk/widget, bukan jumlah tarif terverifikasi.<br><b>TikTok Shop/Tokopedia:</b> "+officialTikTok+" baris kategori dari PDF resmi Seller University; komisi dasar Marketplace/Mall tersedia untuk jadwal 18 Mei–21 Desember 2026.<br><b>Komisi Dinamis:</b> "+((DB.tiktokProgramL1||[]).length)+" kelompok tarif resmi 16 Sep 2026, plafon Rp60.000/item.<br><b>Penghematan GMV Max/Growth Xtra:</b> skenario tersedia sebagai referensi berurutan; belum dipilih otomatis karena skenario akun harus cocok dengan kondisi Seller Centre.<br><b>Lazada:</b> daftar kategori, tarif setelah 7 Desember 2026 wajib diinput manual.<br><b>Blibli:</b> "+BLIBLI.length+" kategori utama; beberapa tarif menunggu subkategori/kontrak.<br><br><span class='pill'>PDF TikTok/Tokopedia resmi</span><span class='pill'>Shopee tambahan manual-only</span><span class='pill'>Tarif efektif perlu dicek</span>";
 }
 function drawCategories(){
  const q=normalize(val("categorySearch")),box=$("categoryResults");
@@ -466,16 +466,24 @@ function renderSelected(){
  $("selectedCard").classList.add("show");
  $("selectedTitle").textContent=categoryTitle(chosen);
  $("selectedPath").textContent=categoryPath(chosen);
- $("selectedStatus").textContent=manual!==""?"Tarif manual dari Seller Center: "+pct(Number(manual)):(requires?"Tarif otomatis belum dapat dipakai; perlu angka pasti dari Seller Center.":"Tarif kategori ditemukan pada snapshot 25 Nov 2026.");
+ $("selectedStatus").textContent=manual!==""?"Tarif manual dari Seller Center: "+pct(Number(manual)):(requires?"Tarif otomatis belum tersedia untuk kategori ini; wajib isi dari Seller Center.":(m==="TikTok Shop"||m==="Tokopedia"?"Tarif resmi Seller University, efektif 18 Mei–21 Desember 2026.":"Tarif kategori ditemukan pada snapshot referensi 25 Nov 2026."));
  $("selectedRate").textContent=manual!==""?pct(Number(manual)):(requires?"Input manual":pct(rate));
  $("selectedRate").style.color=requires?"#ffd27b":"#70e7b2";
  $("manualBaseHelp").textContent=requires?"WAJIB: isi tarif komisi/admin yang berlaku pada tanggal transaksi dari Seller Center. Preview tidak akan menghitung dengan angka kosong.":"Opsional: isi hanya jika tarif toko Anda berbeda dari tarif referensi.";
  $("categoryNote").className=requires?"note warn":"note good";
  $("categoryNote").textContent=requires?
   (m==="Lazada"?"Tarif kategori Lazada berubah 7 Desember 2026. Tarif lama tidak akan digunakan. Isi tarif baru dari Seller Center.":dateRateExpired()?"Perubahan tarif TikTok Shop/Tokopedia berlaku 22 Desember 2026. Isi tarif pasca-perubahan dari Seller Center.":"Kategori ini belum memiliki tarif pasti untuk kombinasi toko/channel yang dipilih. Isi manual dari kontrak atau Seller Center.")
-  :"Tarif kategori terisi otomatis dari snapshot referensi. Cocokkan dengan Seller Center sebelum transaksi.";
- $("categorySource").innerHTML='Sumber tabel kategori: <a href="https://kaliolab.com/tabel-tarif/" target="_blank" rel="noopener">Kaliolab · diperiksa 25 Nov 2026</a>. Tarif akun dapat berbeda.';
- if(m==="Blibli")$("categorySource").innerHTML='Rujukan kategori: <a href="https://seller.blibli.com/contract?parentCategoryCode=JE-1000056&tab=BASE" target="_blank" rel="noopener">Blibli Seller Contract</a>. Cek tab biaya tambahan untuk kontrak toko.';
+  :(m==="TikTok Shop"||m==="Tokopedia"?"Tarif dasar resmi dari PDF Seller University. Jadwal ini hanya untuk transaksi sampai 21 Desember 2026; perubahan diumumkan mulai 22 Desember 2026.":"Tarif kategori terisi otomatis dari snapshot referensi. Cocokkan dengan Seller Centre sebelum transaksi.");
+ if(m==="Shopee"&&chosen.categorySourceStatus==="secondary_reference_unverified"){
+  $("categorySource").innerHTML='Daftar kategori tambahan dari <a href="https://takarlaba.com/tarif/shopee" target="_blank" rel="noopener">TakarLaba</a> (sumber sekunder). Tarif tidak diisi otomatis; wajib verifikasi Seller Centre.';
+ }else if(m==="Shopee"){
+  $("categorySource").innerHTML='Sumber referensi: <a href="https://kaliolab.com/tabel-tarif/" target="_blank" rel="noopener">Kaliolab · snapshot 25 Nov 2026</a>. Tarif akun dapat berbeda; konfirmasi di Seller Centre.';
+ }else if(m==="TikTok Shop"||m==="Tokopedia"){
+  $("categorySource").innerHTML='Sumber resmi: <a href="https://seller-id.tokopedia.com/university/essay?knowledge_id=5411650459305729" target="_blank" rel="noopener">Seller University — Platform Commission Fee</a>. Tarif efektif 18 Mei–21 Desember 2026; cek pembaruan sebelum transaksi 22 Desember 2026.';
+ }else{
+  $("categorySource").innerHTML='Sumber tabel kategori: <a href="https://kaliolab.com/tabel-tarif/" target="_blank" rel="noopener">Kaliolab · diperiksa 25 Nov 2026</a>. Tarif akun dapat berbeda.';
+ }
+ if(m==="Blibli")$("categorySource").innerHTML='Rujukan kategori: <a href="https://seller.blibli.com/contract?parentCategoryCode=JE-1000066&tab=BASE" target="_blank" rel="noopener">Blibli Seller Contract</a>. Cek tab biaya tambahan untuk kontrak toko.';
 }
 function shopeeExempt(){
  if(val("market")!=="Shopee"||val("seller")!=="Non-Star")return false;
@@ -654,29 +662,36 @@ async function boot(){
   if(!response.ok)throw new Error("HTTP "+response.status);
   DB=await response.json();
   try{
+   const extraShopeeResponse=await fetch("./data/shopee-supplemental-categories-secondary-2026-12-14.json",{cache:"no-store"});
+   if(!extraShopeeResponse.ok)throw new Error("HTTP "+extraShopeeResponse.status);
+   const extraShopeeData=await extraShopeeResponse.json();
+   DB.shopeeSupplemental=extraShopeeData.rows||[];
+   DB.metadata.shopeeSupplemental={rows:DB.shopeeSupplemental.length,status:"secondary_reference_manual_only",source:extraShopeeData.metadata.sourceUrl};
+  }catch(extraShopeeErr){
+   DB.shopeeSupplemental=[];
+   console.warn("Shopee supplemental search-only category list unavailable.",extraShopeeErr);
+  }
+  try{
+   const platformResponse=await fetch("./data/tiktok-tokopedia-platform-commission-official-2026-05-18.json",{cache:"no-store"});
+   if(!platformResponse.ok)throw new Error("HTTP "+platformResponse.status);
+   const platformData=await platformResponse.json();
+   DB.tiktokTokopedia=platformData.rows||[];
+   DB.metadata.officialPlatformCommission={source:platformData.metadata.sourceArticle,verifiedOn:platformData.metadata.verifiedOn,categoryRows:DB.tiktokTokopedia.length,effectiveFrom:platformData.metadata.platformCommissionEffectiveFrom,validThrough:platformData.metadata.platformCommissionScheduleValidThrough,nextAnnouncedChange:platformData.metadata.announcedNextChangeDate,scenarioColumnsStatus:platformData.metadata.scenarioColumnSchema.status};
+   DB.metadata.counts=DB.metadata.counts||{};
+   DB.metadata.counts.tiktokTokopedia=DB.tiktokTokopedia.length;
+  }catch(platformErr){
+   console.warn("Official 1,105-row platform commission schedule unavailable; falling back to legacy category reference.",platformErr);
+  }
+  try{
    const officialResponse=await fetch("./data/tiktok-tokopedia-dynamic-commission-2026-09-16.json",{cache:"no-store"});
    if(!officialResponse.ok)throw new Error("HTTP "+officialResponse.status);
    const officialData=await officialResponse.json();
-   const priorGrowthRows=DB.tiktokProgramL1||[];
    DB.tiktokProgramL1=officialData.rates.map(function(r){
-    const prior=priorGrowthRows.find(function(p){return normalize(p.categoryL1)===normalize(r.category_l1_local);});
-    return {
-     categoryL1:r.category_l1_local,
-     dynamicCommissionPercent:r.dynamic_commission_percent,
-     dynamicCommissionCap:r.cap_idr_per_item,
-     dynamicCommissionSource:officialData.metadata.source_url,
-     dynamicCommissionVerifiedOn:officialData.metadata.verified_on,
-     growthXtraRegularPercent:prior?.growthXtraRegularPercent??null,
-     growthXtraSourceStatus:"secondary-reference; seller-centre confirmation required"
-    };
+    return {categoryL1:r.category_l1_local,dynamicCommissionPercent:r.dynamic_commission_percent,dynamicCommissionCap:r.cap_idr_per_item,dynamicCommissionSource:officialData.metadata.source_url,dynamicCommissionVerifiedOn:officialData.metadata.verified_on,growthXtraRegularPercent:null,growthXtraSourceStatus:"manual Seller Centre confirmation required"};
    });
-   DB.metadata.officialDynamicCommission={
-    source:officialData.metadata.source_url,
-    verifiedOn:officialData.metadata.verified_on,
-    categoryL1Rows:officialData.rates.length
-   };
+   DB.metadata.officialDynamicCommission={source:officialData.metadata.source_url,verifiedOn:officialData.metadata.verified_on,categoryL1Rows:officialData.rates.length};
   }catch(officialErr){
-   console.warn("Official dynamic commission dataset unavailable; legacy reference rows are not promoted to official.",officialErr);
+   console.warn("Official dynamic commission dataset unavailable; unresolved category rows require manual rate entry.",officialErr);
   }
   $("coverage").innerHTML="";
   $("dateUsed").value=new Date().toISOString().slice(0,10);
