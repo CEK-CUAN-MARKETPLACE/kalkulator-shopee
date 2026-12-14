@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<title>CEK CUAN MARKETPLACE — Preview Riset</title>
+<style>
+:root{color-scheme:dark;--bg:#091522;--panel:#10263c;--panel2:#0c1e30;--line:#29445f;--text:#f3f6fa;--muted:#aabaca;--gold:#e5a83b;--green:#27aa78;--red:#ec9b86;--blue:#4f94cf}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 8% -5%,#1d3e5d 0,transparent 43%),linear-gradient(145deg,#0d1e2f,#07111d 72%);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:1120px;margin:auto;padding:22px 16px 55px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;object-fit:contain}
+.brand small{display:block;color:var(--gold);letter-spacing:.14em;font-size:9px;font-weight:900}.brand strong{font-size:14px;letter-spacing:.02em}
+.tag{font-size:10px;padding:6px 10px;border:1px solid #536b82;border-radius:999px;background:#17334c;color:#d9e6ef;font-weight:800;white-space:nowrap}
+.hero{margin:8px 0 18px}.eyebrow{font-size:10px;letter-spacing:.16em;font-weight:900;color:var(--gold);text-transform:uppercase}
+h1{font-size:clamp(27px,4.4vw,40px);line-height:1.08;letter-spacing:-.045em;margin:7px 0 8px}
+.lead{max-width:790px;color:#bfd0df;margin:0}
+.card{background:linear-gradient(155deg,#112941f5,#0d2033f5);border:1px solid var(--line);border-radius:17px;padding:18px;margin:13px 0;box-shadow:0 12px 34px #0002}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.section{font-size:10px;color:var(--gold);font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+h2{font-size:16px;margin:3px 0 0;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field.full{grid-column:1/-1}
+label{font-size:11px;color:#becbd7;font-weight:750}
+input,select{width:100%;min-width:0;border:1px solid #38536d;background:#081827;color:#f2f6fa;padding:11px 12px;border-radius:10px;font:inherit;outline:none}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e5a83b21}
+input[readonly]{color:#b9cbdc;background:#112b42}
+.hint{font-size:10px;color:#9db0c1;line-height:1.45}
+.markets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.market{background:#0a1b2b;color:#cdd9e4;border:1px solid #38536d;padding:12px 9px;border-radius:11px;text-align:center;font-weight:800;font:inherit;cursor:pointer;min-width:0}
+.market span{display:block;font-weight:850;font-size:12px}.market small{display:block;font-size:9px;color:#8fa7bb;margin-top:3px}
+.market.active{background:linear-gradient(145deg,#4b391d,#332b20);border-color:#bc8c3e;color:#ffe1a7;box-shadow:0 0 0 2px #e5a83b18}
+.status-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.status-row.one{grid-template-columns:1fr}
+.search-wrap{position:relative}.search-list{position:absolute;z-index:10;top:calc(100% + 5px);left:0;right:0;max-height:260px;overflow:auto;background:#091a2b;border:1px solid #45617b;border-radius:11px;box-shadow:0 16px 34px #0008;display:none}
+.search-list.open{display:block}.search-option{padding:10px 12px;border-bottom:1px solid #203c54;cursor:pointer;font-size:12px}.search-option:last-child{border:0}.search-option:hover{background:#1b3b56}.search-option b{display:block;color:#eff5fa}.search-option small{display:block;color:#9eb4c8;font-size:10px;margin-top:2px}
+.chosen{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#0c302f;border:1px solid #2b725d;border-radius:11px;padding:11px 13px;margin-top:9px}
+.chosen b{font-size:13px}.chosen small{display:block;color:#a8c6c4;font-size:10px}.chosen-rate{font-weight:950;font-size:18px;color:#81e1b4;white-space:nowrap}
+.note{border:1px solid #304a62;border-left:3px solid var(--gold);background:#0b1c2d;color:#c6d4df;border-radius:9px;padding:10px 12px;font-size:11px;line-height:1.5;margin-top:10px}
+.note.ok{border-left-color:var(--green)}.note.warn{border-left-color:var(--red)}
+.badge{display:inline-flex;align-items:center;border:1px solid #425a72;border-radius:999px;padding:4px 8px;font-size:9px;font-weight:850;color:#bdcbd8;white-space:nowrap}
+.badge.ok{border-color:#287658;color:#91e4bf;background:#11372f}.badge.warn{border-color:#8b5a41;color:#ffc09f;background:#38251d}
+.fee-list{display:grid;gap:8px}
+.fee-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;background:#091b2b;border:1px solid #29445e;border-radius:10px;padding:10px 12px}
+.fee-row .name{font-size:12px;font-weight:800;color:#ecf2f7}.fee-row .desc{font-size:10px;color:#9eb1c3;margin-top:2px}
+.fee-row .amount{text-align:right;font-size:12px;font-weight:900;color:#e9f1f7;white-space:nowrap}
+.fee-row .amount small{display:block;color:#91a7bb;font-size:9px;font-weight:650}
+.toggle-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.toggle{display:flex;align-items:flex-start;gap:9px;background:#0a1c2d;border:1px solid #304b65;border-radius:10px;padding:10px 11px;min-width:0}
+.toggle input{width:16px;height:16px;margin:2px 0 0;flex:0 0 16px;accent-color:var(--green)}
+.toggle b{display:block;font-size:11px;color:#e6edf4}.toggle small{display:block;font-size:9px;color:#93a9bc;line-height:1.4;margin-top:2px}
+.subfields{margin:9px 0 0;padding:11px;border:1px solid #36516b;border-radius:11px;background:#0a1a29}
+.subfields[hidden]{display:none}
+.result-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.metric{background:#091a2a;border:1px solid #29445d;border-radius:12px;padding:12px;min-width:0}
+.metric small{display:block;font-size:10px;color:#9db0c1}.metric b{display:block;font-size:19px;margin-top:4px;overflow-wrap:anywhere}
+.metric.primary{background:linear-gradient(140deg,#153e37,#102e34);border-color:#2c775d}.metric.primary b{font-size:24px;color:#82e6b7}
+table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;border-bottom:1px solid #29445d;font-size:11px}td:last-child{text-align:right;font-weight:850;font-variant-numeric:tabular-nums}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.btn{border:1px solid #2f8563;background:#1c4d3a;color:#ecfff6;border-radius:10px;padding:10px 16px;font:inherit;font-size:12px;font-weight:850;cursor:pointer}
+.btn.secondary{background:#1b3147;border-color:#3b566f;color:#e4edf4}
+.db-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.db-chip{background:#091b2b;border:1px solid #2b465e;border-radius:10px;padding:10px}.db-chip b{display:block;font-size:17px}.db-chip small{display:block;color:#9db0c1;font-size:9px}
+.sources{font-size:10px;color:#93a8ba;margin-top:10px}.sources a{color:#b1cbe0}
+.hidden{display:none!important}.footer{text-align:center;color:#7f95aa;font-size:10px;padding:18px 0 0}
+@media(max-width:700px){main{padding:15px 11px 40px}.markets{grid-template-columns:repeat(3,minmax(0,1fr))}.market:last-child{grid-column:2}.result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.toggle-list{grid-template-columns:1fr}.status-row{grid-template-columns:1fr}.card{padding:14px}.db-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){.markets{grid-template-columns:repeat(2,minmax(0,1fr))}.market:last-child{grid-column:auto}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><img class="logo" src="./assets/icon.svg" alt="CEK CUAN"><div><small>SELLER TOOLKIT</small><strong>CEK CUAN MARKETPLACE</strong></div></div>
+ <span class="tag">PREVIEW RISET · BELUM PRODUKSI</span>
+</header>
+<section class="hero">
+ <div class="eyebrow">KALKULATOR BIAYA OTOMATIS</div>
+ <h1>Pilih marketplace. <span style="color:var(--gold)">Tarif mengikuti tokomu.</span></h1>
+ <p class="lead">Kategori dan biaya yang tersedia di database akan terisi otomatis. Program tambahan hanya muncul untuk marketplace yang dipilih. Tarif akun khusus tidak akan ditebak.</p>
+</section>
+
+<section class="card">
+ <div class="card-head"><div><div class="section">01 · MARKETPLACE</div><h2>Pilih marketplace</h2></div></div>
+ <div class="markets" id="marketButtons">
+  <button type="button" class="market active" data-market="Shopee"><span>Shopee</span><small>Seller Center</small></button>
+  <button type="button" class="market" data-market="TikTok Shop"><span>TikTok Shop</span><small>Seller Center</small></button>
+  <button type="button" class="market" data-market="Tokopedia"><span>Tokopedia</span><small>Seller Center</small></button>
+  <button type="button" class="market" data-market="Lazada"><span>Lazada</span><small>Seller Center</small></button>
+  <button type="button" class="market" data-market="Blibli"><span>Blibli</span><small>Seller Contract</small></button>
+ </div>
+ <div class="status-row" id="statusFields">
+  <div class="field"><label id="sellerLabel" for="sellerStatus">Status toko</label><select id="sellerStatus"></select></div>
+  <div class="field hidden" id="channelField"><label for="channel">Channel penjualan</label><select id="channel"><option value="Online">Online</option><option value="Instore">Instore</option></select></div>
+ </div>
+ <div class="note" id="marketNote"></div>
+</section>
+
+<section class="card">
+ <div class="card-head"><div><div class="section">02 · KATEGORI PRODUK</div><h2>Pilih kategori dan subkategori</h2></div><span class="badge" id="categoryCount">Memuat data…</span></div>
+ <div class="field full">
+  <label for="categorySearch">Cari nama produk atau subkategori</label>
+  <div class="search-wrap"><input id="categorySearch" type="search" autocomplete="off" placeholder="Misalnya: sneakers, sandal, baju, alat musik…"><div class="search-list" id="categoryResults"></div></div>
+ </div>
+ <div class="chosen hidden" id="selectedCategory"><div><b id="selectedName"></b><small id="selectedPath"></small></div><div class="chosen-rate" id="selectedRate"></div></div>
+ <div class="note" id="categoryNote">Pilih kategori untuk memuat tarif.</div>
+ <div class="sources" id="categorySource"></div>
+</section>
+
+<section class="card" id="requiredCard">
+ <div class="card-head"><div><div class="section">03 · BIAYA UTAMA</div><h2>Biaya wajib marketplace</h2></div><span class="badge ok">Otomatis</span></div>
+ <div class="fee-list" id="requiredFees"><div class="hint">Pilih kategori produk terlebih dahulu.</div></div>
+ <div id="eligibilityArea"></div>
+</section>
+
+<section class="card" id="optionalCard">
+ <div class="card-head"><div><div class="section">04 · PROGRAM TAMBAHAN</div><h2>Hanya pilih yang diikuti toko</h2></div><span class="badge">Opsional</span></div>
+ <div class="toggle-list" id="optionalToggles"></div>
+ <div id="optionalInputs"></div>
+ <div class="note" id="optionalNote">Biaya opsional tidak dihitung sebelum program dipilih.</div>
+</section>
+
+<section class="card">
+ <div class="card-head"><div><div class="section">05 · DATA PRODUK</div><h2>Data untuk menghitung harga jual</h2></div></div>
+ <div class="grid">
+  <div class="field"><label for="hpp">Modal produk / HPP (Rp per unit)</label><input type="number" id="hpp" min="0" value="40000"></div>
+  <div class="field"><label for="discount">Diskon penjual (Rp per unit)</label><input type="number" id="discount" min="0" value="0"></div>
+  <div class="field"><label for="qty">Jumlah unit dalam satu pesanan</label><input type="number" id="qty" min="1" step="1" value="1"></div>
+  <div class="field"><label for="target">Target profit dari HPP (%)</label><input type="number" id="target" min="0" step="0.1" value="30"></div>
+  <div class="field full"><label for="rounding">Pembulatan harga jual</label><select id="rounding"><option value="100">Rp100</option><option value="500">Rp500</option><option value="1000" selected>Rp1.000</option><option value="5000">Rp5.000</option></select></div>
+ </div>
+ <div class="actions"><button class="btn" id="calculate">Hitung harga jual</button><button class="btn secondary" id="reset">Reset data produk</button></div>
+</section>
+
+<section class="card">
+ <div class="card-head"><div><div class="section">06 · HASIL</div><h2>Estimasi uang bersih dan profit</h2></div><span class="badge" id="calcStatus">Belum dihitung</span></div>
+ <div class="result-grid">
+  <div class="metric primary"><small>Harga jual disarankan / unit</small><b id="price">—</b></div>
+  <div class="metric"><small>Profit bersih / seluruh pesanan</small><b id="profit">—</b></div>
+  <div class="metric"><small>Total persentase biaya</small><b id="rate">—</b></div>
+  <div class="metric"><small>Biaya tetap / pesanan</small><b id="fixed">—</b></div>
+ </div>
+ <table><tbody id="resultRows"><tr><td>Rincian biaya akan tampil setelah kategori terpilih.</td><td>—</td></tr></tbody></table>
+ <div class="note" id="calcNote">Hasil akan dihitung setelah kategori dan modal dipilih. Data yang belum memiliki tarif pasti tidak menghasilkan angka perkiraan.</div>
+</section>
+
+<section class="card">
+ <div class="card-head"><div><div class="section">DATABASE TARIF</div><h2>Status cakupan data yang digunakan</h2></div><span class="badge warn">Audit lanjutan</span></div>
+ <div class="db-summary" id="dbSummary"></div>
+ <div class="note warn" id="dbNote">Database masih dalam rekonsiliasi dengan seluruh lampiran resmi. Kategori yang belum memiliki tarif pasti sengaja tidak dihitung.</div>
+ <div class="sources" id="dbSources"></div>
+</section>
+
+<div class="footer">CEK CUAN MARKETPLACE · Preview riset berbasis tautan · Aplikasi utama tidak diubah.</div>
+</main>
+<script>
+(function(){
+"use strict";
+var db=null,market="Shopee",selected=null,required=[],optional=[],rateRows=[],accountFeeRate=null,calcReady=false;
+var $=function(id){return document.getElementById(id);};
+var currency=function(n){return "Rp"+Math.round(n||0).toLocaleString("id-ID");};
+var pct=function(n){return (Number(n)||0).toLocaleString("id-ID",{maximumFractionDigits:2})+"%";};
+var n=function(id){return Math.max(0,Number($(id).value||0));};
+var clean=function(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});};
+var statusSets={
+ "Shopee":["Non-Star","Star","Star+","Shopee Mall"],
+ "TikTok Shop":["Marketplace","Mall"],
+ "Tokopedia":["Marketplace","Mall"],
+ "Lazada":["Marketplace","LazMall"],
+ "Blibli":["Regular","Flagship"]
+};
+function setMarket(m){
+ market=m;selected=null;required=[];optional=[];
+ document.querySelectorAll(".market").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-market")===m);});
+ $("sellerStatus").innerHTML=statusSets[m].map(function(s){return '<option value="'+clean(s)+'">'+clean(s)+'</option>';}).join("");
+ $("channelField").classList.toggle("hidden",m!=="Blibli");
+ $("statusFields").classList.toggle("one",m!=="Blibli");
+ $("sellerLabel").textContent=m==="Blibli"?"Tipe seller":"Status toko";
+ $("categorySearch").value="";$("categoryResults").classList.remove("open");$("selectedCategory").classList.add("hidden");
+ $("categorySource").textContent="";
+ $("categoryNote").className="note";
+ $("categoryNote").textContent="Pilih kategori untuk memuat tarif otomatis.";
+ var notes={
+ "Shopee":"Pilih status Non-Star, Star, Star+, atau Shopee Mall. Kolom Mall, biaya pengecualian Non-Star, dan program hanya tampil jika relevan.",
+ "TikTok Shop":"Marketplace dan Mall menggunakan tarif komisi yang berbeda. Komisi dasar dan komisi dinamis dipisahkan.",
+ "Tokopedia":"Form Tokopedia terpisah dari Blibli. Data tarif mengikuti toko Tokopedia yang sudah terintegrasi dengan sistem Shop.",
+ "Lazada":"Marketplace dan LazMall dipisahkan. Tarif kategori terbaru masih perlu rekonsiliasi; hasil tidak akan dipaksakan dari rentang.",
+ "Blibli":"Channel Online/Instore hanya ditampilkan untuk Blibli. Tipe seller Regular/Flagship menentukan tarif Online."
+ };
+ $("marketNote").textContent=notes[m];
+ $("requiredFees").innerHTML='<div class="hint">Pilih kategori produk terlebih dahulu.</div>';
+ $("optionalToggles").innerHTML="";$("optionalInputs").innerHTML="";
+ $("optionalNote").textContent="Program tambahan hanya muncul sesuai marketplace.";
+ $("eligibilityArea").innerHTML="";
+ clearOutput();
+ renderCategoryCount();
+}
+function rowsForMarket(){
+ if(!db)return [];
+ if(market==="Shopee")return db.shopee.categories;
+ if(market==="TikTok Shop"||market==="Tokopedia")return db.tiktok_shop_tokopedia.categories;
+ if(market==="Lazada")return db.lazada.categories;
+ return db.blibli.categories;
+}
+function rowName(r){return r.subcategory||r.category;}
+function rowRate(r){
+ var s=$("sellerStatus").value;
+ if(market==="Shopee")return s==="Shopee Mall"?r.admin_mall_pct:r.admin_non_mall_pct;
+ if(market==="TikTok Shop"||market==="Tokopedia")return s==="Mall"?r.commission_mall_pct:r.commission_marketplace_pct;
+ if(market==="Lazada")return null;
+ if(market==="Blibli"){
+  if($("channel").value==="Instore")return r.instore;
+  return s==="Flagship"?r.flagship:r.regular;
+ }
+ return null;
+}
+function categoryCount(){
+ return rowsForMarket().length;
+}
+function renderCategoryCount(){
+ $("categoryCount").textContent=categoryCount().toLocaleString("id-ID")+" data kategori";
+}
+function searchCategories(){
+ var q=$("categorySearch").value.trim().toLowerCase(),items=rowsForMarket().filter(function(r){
+  return (String(r.category)+" "+String(rowName(r))).toLowerCase().includes(q);
+ }).slice(0,20),box=$("categoryResults");
+ box.innerHTML="";
+ if(!items.length){box.innerHTML='<div class="search-option"><b>Kategori tidak ditemukan dalam database yang tersedia.</b><small>Data bisa belum diimpor atau kategori perlu pemetaan subkategori.</small></div>';box.classList.add("open");return;}
+ items.forEach(function(r){
+  var rate=rowRate(r),line=document.createElement("div");line.className="search-option";
+  var title=document.createElement("b");title.textContent=rowName(r);
+  var sub=document.createElement("small");sub.textContent=r.category+(r.needsSubcategory?" · Tarif perlu subkategori":"");
+  var val=document.createElement("small");
+  if(market==="Lazada")val.textContent="Tarif kategori: "+(r.commission_range_text||"belum tersedia sebagai angka pasti");
+  else val.textContent="Tarif dasar: "+(rate===null||rate===undefined?"belum tersedia":pct(rate));
+  line.append(title,sub,val);line.addEventListener("click",function(){chooseCategory(r);});
+  box.appendChild(line);
+ });
+ box.classList.add("open");
+}
+function chooseCategory(r){
+ selected=r;$("categorySearch").value=rowName(r);$("categoryResults").classList.remove("open");
+ $("selectedCategory").classList.remove("hidden");$("selectedName").textContent=rowName(r);
+ $("selectedPath").textContent=r.category;
+ var rate=rowRate(r);
+ $("selectedRate").textContent=market==="Lazada"?(r.commission_range_text||"Belum pasti"):(rate===null||rate===undefined?"—":pct(rate));
+ var canRate=rate!==null&&rate!==undefined;
+ if(market==="Lazada"||r.needsSubcategory){
+  $("categoryNote").className="note warn";
+  $("categoryNote").textContent=market==="Lazada"?"Data yang tersedia hanya rentang kategori, bukan tarif pasti subkategori terbaru setelah perubahan Desember. Harga jual otomatis belum diaktifkan untuk kategori ini.":"Tarif parent kategori menunjukkan perlu pilih subkategori. Tarif belum boleh dihitung dari persentase perkiraan.";
+ }else{
+  $("categoryNote").className="note ok";
+  $("categoryNote").textContent="Tarif dasar ditemukan untuk pilihan marketplace, status toko dan kategori ini. Komponen program opsional ditambahkan terpisah.";
+ }
+ $("categorySource").innerHTML='Sumber kategori: <a href="'+clean(r.source_url||sourceForMarket())+'" target="_blank" rel="noopener">lihat data rujukan</a>';
+ renderFees();calculate();
+}
+function sourceForMarket(){
+ return market==="Shopee"?db.metadata.sources.shopee.official_admin:market==="Blibli"?db.metadata.sources.blibli.official_contract:market==="Lazada"?db.metadata.sources.lazada.official_fee_summary:db.metadata.sources.tiktok_tokopedia.official_commission;
+}
+function feeCard(name,detail,amount){
+ return '<div class="fee-row"><div><div class="name">'+clean(name)+'</div><div class="desc">'+clean(detail)+'</div></div><div class="amount">'+clean(amount)+'</div></div>';
+}
+function makeToggle(id,title,desc,fields){
+ return '<label class="toggle"><input type="checkbox" id="'+id+'"><span><b>'+title+'</b><small>'+desc+'</small></span></label>';
+}
+function toggleValue(id){return $(id)&&$(id).checked;}
+function renderFees(){
+ if(!selected){return;}
+ required=[];optional=[];
+ var s=$("sellerStatus").value,r=selected,rate=rowRate(r),q=Math.max(1,Math.floor(n("qty")||1));
+ var reqHtml="",optHtml="",eligHtml="";
+ if(market==="Shopee"){
+  var exemption=s==="Non-Star"&&$("nonStarExempt")&&$("nonStarExempt").checked;
+  reqHtml+=feeCard("Biaya administrasi",exemption?"Pembebasan Non-Star dikonfirmasi pada pilihan":"Tarif sesuai subkategori dan status toko",exemption?"Rp0":pct(rate));
+  reqHtml+=feeCard("Biaya proses pesanan","Rp1.250 per pesanan selesai","Rp1.250");
+  if(s==="Shopee Mall")reqHtml+=feeCard("Biaya pembayaran Shopee Mall","1,8%; maksimum Rp50.000 per kuantitas produk","1,8%");
+  if(s==="Non-Star"){
+   eligHtml='<div class="note"><label class="toggle" style="border:0;background:transparent;padding:0"><input type="checkbox" id="nonStarExempt"><span><b>Akun saya masih memenuhi pembebasan Non-Star</b><small>Hanya jika produk pertama diunggah sebelum 1 Agustus 2026 dan belum melewati 50 pesanan selesai atau 180 hari. Pengecualian batal ketika ikut program Promo XTRA, Promo XTRA+, Live XTRA atau Video XTRA.</small></span></label></div>';
+  }
+  optHtml+=makeToggle("optGox","Gratis Ongkir XTRA","Tarif kategori otomatis; pilih ukuran produk.")+
+   makeToggle("optPromo","Promo XTRA","4,5%; maksimum Rp60.000 per kuantitas.")+
+   makeToggle("optPromoPlus","Promo XTRA+","6,5%; maksimum Rp80.000 per kuantitas.")+
+   makeToggle("optLive","Shopee Live XTRA","3%, atau 2% saat ikut Promo XTRA/XTRA+; maksimum Rp20.000.")+
+   makeToggle("optVideo","Shopee Video XTRA","3%, atau 2% saat ikut Promo XTRA/XTRA+; maksimum Rp20.000.")+
+   makeToggle("optPreorder","Produk Pre-order","3% per kuantitas untuk kategori yang dikenai biaya.")+
+   makeToggle("optShipSavings","Hemat Biaya Kirim","Rp520 per pesanan; hanya jika ikut program.")+
+   makeToggle("optAffiliate","Komisi Affiliate / AMS","Komisi diatur penjual. Tarif akun sendiri diperlukan.");
+  optHtml+='<div class="subfields" id="goxFields" hidden><div class="field"><label for="goxSize">Ukuran produk</label><select id="goxSize"><option value="standard">Ukuran biasa</option><option value="special">Ukuran khusus</option></select></div></div>';
+  optHtml+='<div class="subfields" id="affiliateFields" hidden><div class="field"><label for="affiliateRate">Komisi AMS yang diatur toko (%)</label><input id="affiliateRate" type="number" min="0" max="100" step="0.1" placeholder="Masukkan sesuai Seller Centre"><div class="hint">Hanya satu tarif khusus akun yang perlu dimasukkan. Tidak ada angka default dari marketplace.</div></div></div>';
+ }else if(market==="TikTok Shop"||market==="Tokopedia"){
+  var base=s==="Mall"?r.commission_mall_pct:r.commission_marketplace_pct;
+  reqHtml+=feeCard("Komisi platform", "Sesuai subkategori; dasar harga produk setelah diskon penjual",pct(base));
+  reqHtml+=feeCard("Komisi dinamis", "Sesuai kategori; batas maksimum Rp60.000 per produk",pct(r.dynamic_commission_pct));
+  reqHtml+=feeCard("Biaya pemrosesan pesanan", "Rp1.250 per pesanan yang berhasil dikirim", "Rp1.250");
+  if(s==="Mall")reqHtml+=feeCard("Biaya layanan Mall","1,8%; maksimum Rp50.000 per produk","1,8%");
+  optHtml+=makeToggle("optPreorder","Layanan Pre-order","3% dari harga setelah diskon penjual.")+
+   makeToggle("optAffiliate","Komisi Affiliate kreator","Tarif ditentukan seller pada rencana affiliate akun.");
+  optHtml+='<div class="subfields" id="affiliateFields" hidden><div class="field"><label for="affiliateRate">Komisi affiliate yang ditetapkan toko (%)</label><input id="affiliateRate" type="number" min="0" max="100" step="0.1" placeholder="Sesuai Seller Center"><div class="hint">Tarif ini berbeda tiap rencana affiliate dan akun.</div></div></div>';
+  eligHtml='<div class="note warn">Pengurangan komisi GMV Max dan Growth Xtra bergantung pada kampanye aktif serta rasio belanja iklan toko. Lampiran resmi yang memuat seluruh tarif final belum berhasil diekstrak, sehingga pengurangan belum dihitung di preview ini.</div><div class="note">Biaya logistik bergantung pada layanan, rute, dan berat paket. Data ongkir belum masuk ke database kalkulator ini.</div>';
+ }else if(market==="Lazada"){
+  reqHtml+=feeCard("Biaya transaksi","1,82% menurut ringkasan biaya Marketplace","1,82%");
+  reqHtml+=feeCard("Biaya proses pesanan","Rp1.250 per pesanan untuk toko berusia lebih dari 90 hari","Rp1.250");
+  reqHtml+=feeCard("Komisi kategori","Tabel terbaru pasca 7 Desember belum tersedia sebagai tarif subkategori","Belum pasti");
+  optHtml+=makeToggle("optGox","Free Shipping Max","Tarif kategori 1,5–11%; tarif persis pasca pembaruan perlu data terbaru.")+
+   makeToggle("optVoucher","Voucher Max","Tarif / cap tergantung program dan akun.")+
+   makeToggle("optAffiliate","Affiliate Lazada","Komisi dasar platform dan bonus seller perlu dipisah.");
+  optHtml+='<div class="subfields" id="affiliateFields" hidden><div class="field"><label for="affiliateRate">Bonus komisi seller (%)</label><input id="affiliateRate" type="number" min="0" max="100" step="0.1" placeholder="Jika toko memberikan bonus"></div></div>';
+  eligHtml='<div class="note warn">Database Lazada belum cukup untuk menentukan komisi kategori tepat dan tarif Free Shipping Max terbaru. Kalkulasi harga jual otomatis ditahan agar tidak memakai angka tebak.</div>';
+ }else{
+  var ch=$("channel").value;
+  if(ch==="Instore"){
+   reqHtml+=feeCard("Margin dasar Instore","Tarif kontrak Blibli berdasarkan kategori",pct(r.instore));
+  }else{
+   var onlineRate=s==="Flagship"?r.flagship:r.regular;
+   reqHtml+=feeCard("Margin dasar Online","Tarif sesuai kategori dan tipe seller",onlineRate===null||onlineRate===undefined?"Perlu subkategori":pct(onlineRate));
+   if(s==="Flagship")reqHtml+=feeCard("Flagship Store add-on","1,8%; maksimum Rp50.000","1,8%");
+  }
+  optHtml+=makeToggle("optShipping","Add-on biaya pengiriman","Tarif kategori tersedia untuk sebagian kategori; cap Rp40.000.")+
+   makeToggle("optFbb","Fulfillment by Blibli (FBB)","Biaya tetap per item berdasarkan ukuran volumetrik.")+
+   makeToggle("optPromo","Promo XTRA","4,5%; maksimum Rp65.000 untuk kategori yang tercantum.")+
+   makeToggle("optPayment","Metode pembayaran","Penyesuaian pembayaran berbeda per metode; diskon dapat bernilai negatif.")+
+   makeToggle("optAffiliate","Bonus komisi seller kepada affiliate","Hanya Flagship; tarif ditentukan toko.");
+  optHtml+='<div class="subfields" id="fbbFields" hidden><div class="field"><label for="fbbSize">Ukuran volumetrik</label><select id="fbbSize"><option value="small">Kecil</option><option value="medium">Sedang</option><option value="large">Besar</option><option value="extra_large">Sangat besar</option></select></div></div>';
+  optHtml+='<div class="subfields" id="paymentFields" hidden><div class="field"><label for="paymentType">Metode pembayaran</label><select id="paymentType"><option value="none">Tidak ada penyesuaian</option><option value="kredivo">Kredivo / Home Credit</option><option value="ovo">OVO / BNIVA / Danamon VA / BCA VA / BRIVA</option><option value="blu">Blu Non-Tokenization</option><option value="gks">GKS Kartu Kredit/Debit Cicilan</option></select><div class="hint">Penyesuaian pembayaran tidak disamakan dengan komisi dasar. Nilainya hanya berlaku saat metode yang memenuhi syarat dipakai.</div></div></div>';
+  optHtml+='<div class="subfields" id="affiliateFields" hidden><div class="field"><label for="affiliateRate">Bonus komisi affiliate yang ditetapkan toko (%)</label><input id="affiliateRate" type="number" min="0" max="100" step="0.1" placeholder="Sesuai pengaturan Flagship Store"></div></div>';
+  eligHtml='<div class="note">Blibli membedakan Online/Instore, Regular/Flagship, add-on pengiriman, FBB, pembayaran, dan promo. Rebate seller baru bukan potongan biaya per pesanan, sehingga tidak dimasukkan ke kalkulasi biaya standar.</div>';
+ }
+ $("requiredFees").innerHTML=reqHtml||'<div class="hint">Tidak ada tarif utama untuk pilihan ini.</div>';
+ $("eligibilityArea").innerHTML=eligHtml;
+ $("optionalToggles").innerHTML=optHtml;
+ $("optionalNote").textContent="Centang hanya program yang benar-benar diikuti. Kolom terkait akan terbuka seperlunya.";
+ hookOptionals();applyEligibility();
+}
+function hookOptionals(){
+ var ids=["optGox","optPromo","optPromoPlus","optLive","optVideo","optPreorder","optShipSavings","optAffiliate","optVoucher","optShipping","optFbb","optPayment"];
+ ids.forEach(function(id){
+  if($(id))$(id).addEventListener("change",function(){
+   var map={optGox:"goxFields",optAffiliate:"affiliateFields",optFbb:"fbbFields",optPayment:"paymentFields"};
+   if(map[id]&&$(map[id]))$(map[id]).hidden=!$(id).checked;
+   applyEligibility();calculate();
+  });
+ });
+ ["affiliateRate","goxSize","fbbSize","paymentType"].forEach(function(id){if($(id))$(id).addEventListener("input",calculate);});
+ if($("nonStarExempt"))$("nonStarExempt").addEventListener("change",function(){applyEligibility();calculate();});
+}
+function applyEligibility(){
+ if(market!=="Shopee"||$("sellerStatus").value!=="Non-Star"||!$("nonStarExempt"))return;
+ var blocked=["optPromo","optPromoPlus","optLive","optVideo"].some(toggleValue);
+ if(blocked&&$("nonStarExempt").checked){
+  $("nonStarExempt").checked=false;
+  $("eligibilityArea").insertAdjacentHTML("beforeend",'<div class="note warn">Pembebasan Non-Star tidak bisa digunakan bersamaan dengan program Promo XTRA, Promo XTRA+, Live XTRA, atau Video XTRA.</div>');
+ }
+}
+function addFee(list,name,rate,cap,basis){
+ if(rate===null||rate===undefined||!Number.isFinite(Number(rate)))return;
+ list.push({name:name,rate:Number(rate),cap:cap===undefined?null:cap,basis:basis||"item"});
+}
+function selectedFees(){
+ var fees=[],fixed=0,missing=false,notes=[];
+ if(!selected)return {fees:[],fixed:0,missing:true,notes:["Pilih kategori."]};
+ var s=$("sellerStatus").value,r=selected,base=rowRate(r);
+ if(base===null||base===undefined)missing=true;
+ if(market==="Shopee"){
+  var exempt=s==="Non-Star"&&toggleValue("nonStarExempt");
+  addFee(fees,"Administrasi",exempt?0:base,null,"item");
+  if(!exempt)fixed+=1250;
+  if(s==="Shopee Mall")addFee(fees,"Biaya Pembayaran Mall",1.8,50000,"item");
+  if(toggleValue("optGox")){
+   var goxRate,sp=$("goxSize")?$("goxSize").value:"standard";
+   if(s==="Shopee Mall"){
+    goxRate=(new Date().toISOString().slice(0,10)>="2027-01-01")?(sp==="standard"?r.gox_new_standard_pct:r.gox_new_special_pct):(sp==="standard"?r.gox_old_standard_pct:r.gox_old_special_pct);
+   }else{goxRate=sp==="standard"?r.gox_new_standard_pct:r.gox_new_special_pct;}
+   addFee(fees,"Gratis Ongkir XTRA",goxRate,sp==="standard"?60000:80000,"item");
+   if(goxRate===null||goxRate===undefined)missing=true;
+  }
+  if(toggleValue("optPromo"))addFee(fees,"Promo XTRA",4.5,60000,"item");
+  if(toggleValue("optPromoPlus"))addFee(fees,"Promo XTRA+",6.5,80000,"item");
+  if(toggleValue("optLive"))addFee(fees,"Shopee Live XTRA",(toggleValue("optPromo")||toggleValue("optPromoPlus"))?2:3,20000,"item");
+  if(toggleValue("optVideo"))addFee(fees,"Shopee Video XTRA",(toggleValue("optPromo")||toggleValue("optPromoPlus"))?2:3,20000,"item");
+  if(toggleValue("optPreorder"))addFee(fees,"Layanan Pre-order",3,null,"item");
+  if(toggleValue("optShipSavings"))fixed+=520;
+  if(toggleValue("optAffiliate")){
+   var ar=$("affiliateRate")?Number($("affiliateRate").value):NaN;
+   if(!Number.isFinite(ar)){missing=true;notes.push("Isi komisi AMS yang diatur toko agar biaya affiliate dapat dihitung.");}
+   else addFee(fees,"Komisi affiliate AMS",ar,null,"item");
+  }
+  if(exempt)notes.push("Pembebasan biaya Non-Star dikonfirmasi; periksa syarat akun dan larangan gabung program promosi.");
+ }else if(market==="TikTok Shop"||market==="Tokopedia"){
+  var baseRate=s==="Mall"?r.commission_mall_pct:r.commission_marketplace_pct;
+  addFee(fees,"Komisi platform",baseRate,null,"item");
+  addFee(fees,"Komisi dinamis",r.dynamic_commission_pct,60000,"item");
+  fixed+=1250;
+  if(s==="Mall")addFee(fees,"Biaya layanan Mall",1.8,50000,"item");
+  if(toggleValue("optPreorder"))addFee(fees,"Biaya Pre-order",3,null,"item");
+  if(toggleValue("optAffiliate")){
+   var tkAr=$("affiliateRate")?Number($("affiliateRate").value):NaN;
+   if(!Number.isFinite(tkAr)){missing=true;notes.push("Isi komisi kreator yang diatur pada rencana affiliate toko.");}
+   else addFee(fees,"Komisi affiliate kreator",tkAr,null,"item");
+  }
+  notes.push("Pengurangan GMV Max/Growth Xtra dan biaya logistik belum dihitung; tabel diskon final serta rute/berat belum masuk database.");
+ }else if(market==="Lazada"){
+  missing=true;
+  fixed=toggleValue("lazadaOver90")?1250:0;
+  notes.push("Tarif komisi tepat dan Free Shipping Max setelah pembaruan 7 Desember belum tersedia sebagai tarif subkategori.");
+ }else{
+  var channel=$("channel").value,cat=r.category;
+  if(channel==="Instore")addFee(fees,"Margin dasar Instore",r.instore,null,"item");
+  else{
+   var br=s==="Flagship"?r.flagship:r.regular;
+   addFee(fees,"Margin dasar Online",br,null,"item");
+   if(br===null||br===undefined)missing=true;
+   if(s==="Flagship")addFee(fees,"Flagship Store add-on",1.8,50000,"item");
+  }
+  if(toggleValue("optShipping")){
+   var sr=db.blibli.addOns.shipping.rates_pct[cat];
+   if(sr===undefined){missing=true;notes.push("Tarif add-on pengiriman untuk kategori ini belum tersedia.");}
+   else addFee(fees,"Add-on biaya pengiriman",sr,40000,"item");
+  }
+  if(toggleValue("optFbb")){
+   var size=$("fbbSize")?$("fbbSize").value:"small";
+   var fbb=db.blibli.addOns.fbb.rows.find(function(x){return x.category===cat;});
+   if(!fbb){missing=true;notes.push("Tarif FBB untuk kategori ini tidak ditemukan.");}
+   else if(fbb.pct!==undefined)addFee(fees,"FBB",fbb.pct,fbb.cap_rp,"item");
+   else fixed+=Number(fbb[size]||0);
+  }
+  if(toggleValue("optPromo")){
+   var pa=db.blibli.addOns.promo_xtra;
+   if(pa.categories.indexOf(cat)>=0)addFee(fees,"Promo XTRA Blibli",pa.rate_pct,pa.cap_rp,"item");
+   else{missing=true;notes.push("Promo XTRA untuk kategori ini belum memiliki data tarif.");}
+  }
+  if(toggleValue("optPayment")){
+   var method=$("paymentType")?$("paymentType").value:"none",map=null;
+   var p=db.blibli.addOns.payment_adjustments;
+   if(method==="kredivo")map=p.kredivo_and_home_credit_pct;
+   if(method==="ovo")map=p.ovo_bniva_danamon_va_bca_va_briva_pct;
+   if(method==="blu")map=p.blu_non_tokenization_pct;
+   if(method==="gks")map=p.gks_installments_surcharge_pct;
+   if(map){
+    var found=null;
+    Object.keys(map).some(function(k){if(map[k].indexOf(cat)>=0){found=Number(k.replace("%",""));return true;}return false;});
+    if(found===null){missing=true;notes.push("Penyesuaian pembayaran kategori ini belum terverifikasi.");}
+    else addFee(fees,found<0?"Diskon biaya pembayaran":"Biaya cicilan pembayaran",found,null,"item");
+   }
+  }
+  if(toggleValue("optAffiliate")){
+   if(s!=="Flagship"){notes.push("Bonus komisi seller kepada affiliate pada data kontrak publik hanya tersedia untuk Flagship.");}
+   else{
+    var ba=$("affiliateRate")?Number($("affiliateRate").value):NaN;
+    if(!Number.isFinite(ba)){missing=true;notes.push("Isi bonus komisi seller yang diatur di Flagship Store.");}
+    else addFee(fees,"Bonus komisi affiliate seller",ba,null,"item");
+   }
+  }
+ }
+ return {fees:fees,fixed:fixed,missing:missing,notes:notes};
+}
+function feeAmounts(price){
+ var selection=selectedFees(),base=Math.max(0,price-n("discount")),qty=Math.max(1,Math.floor(n("qty")||1));
+ var lines=[],perItem=0,totalPercent=0;
+ selection.fees.forEach(function(f){
+  var amount=Math.max(-999999,base*f.rate/100);
+  if(f.cap!==null&&f.cap!==undefined&&f.rate>0)amount=Math.min(amount,f.cap);
+  perItem+=amount;totalPercent+=f.rate;
+  lines.push({name:f.name,rate:f.rate,amount:amount*qty});
+ });
+ var total=perItem*qty+selection.fixed;
+ return {selection:selection,lines:lines,perItem:perItem,total:total,fixed:selection.fixed,net:price*qty-total,totalPercent:totalPercent};
+}
+function computePrice(){
+ var hpp=n("hpp"),discount=n("discount"),qty=Math.max(1,Math.floor(n("qty")||1)),target=hpp*n("target")/100,step=Math.max(1,n("rounding"));
+ var p=Math.max(0,hpp-discount+target);
+ for(var i=0;i<120;i++){
+  var f=feeAmounts(p),next=hpp-discount+target+f.perItem+f.fixed/qty;
+  if(Math.abs(next-p)<.005){p=next;break;}p=next;
+ }
+ p=Math.ceil(p/step)*step;
+ return {price:p,fees:feeAmounts(p),profit:feeAmounts(p).net-(hpp-discount)*qty};
+}
+function calculate(){
+ if(!selected){clearOutput();return;}
+ var out=computePrice(),fs=out.fees.selection,can= !fs.missing && !Number.isNaN(out.price) && out.fees.totalPercent<100;
+ if(!can){
+  $("price").textContent="Belum tersedia";$("profit").textContent="—";$("rate").textContent="—";$("fixed").textContent=currency(fs.fixed);
+  $("calcStatus").textContent="Data belum lengkap";$("calcStatus").className="badge warn";
+  $("resultRows").innerHTML="";
+  out.fees.lines.forEach(function(line){$("resultRows").innerHTML+="<tr><td>"+clean(line.name)+" ("+pct(line.rate)+")</td><td>"+currency(line.amount)+"</td></tr>";});
+  $("calcNote").className="note warn";
+  $("calcNote").textContent=(fs.notes.join(" ")||"Tarif kategori / status ini belum memiliki angka pasti.")+" Harga jual tidak ditampilkan agar tidak menyesatkan.";
+  return;
+ }
+ $("calcStatus").textContent="Estimasi tersedia";$("calcStatus").className="badge ok";
+ $("price").textContent=currency(out.price);$("profit").textContent=currency(out.profit);$("rate").textContent=pct(out.fees.totalPercent);$("fixed").textContent=currency(fs.fixed);
+ var rows="";
+ out.fees.lines.forEach(function(line){rows+="<tr><td>"+clean(line.name)+" · "+pct(line.rate)+"</td><td>"+currency(line.amount)+"</td></tr>";});
+ rows+="<tr><td>Biaya tetap pesanan</td><td>"+currency(fs.fixed)+"</td></tr>";
+ rows+="<tr><td><b>Total potongan</b></td><td><b>"+currency(out.fees.total)+"</b></td></tr>";
+ rows+="<tr><td><b>Uang bersih diterima</b></td><td><b>"+currency(out.fees.net)+"</b></td></tr>";
+ $("resultRows").innerHTML=rows;
+ $("calcNote").className="note";
+ $("calcNote").textContent="Harga jual dihitung per unit; potongan dan profit dihitung untuk "+Math.max(1,Math.floor(n("qty")||1))+" unit dalam satu pesanan. Diskon seller sudah dipisahkan dari komisi platform. "+(fs.notes.join(" "));
+}
+function clearOutput(){
+ $("price").textContent="—";$("profit").textContent="—";$("rate").textContent="—";$("fixed").textContent="—";$("calcStatus").textContent="Belum dihitung";$("calcStatus").className="badge";
+ $("resultRows").innerHTML='<tr><td>Rincian biaya akan tampil setelah kategori terpilih.</td><td>—</td></tr>';
+ $("calcNote").className="note";$("calcNote").textContent="Hasil akan dihitung setelah kategori dan modal dipilih.";
+}
+function renderCoverage(){
+ var c=db.metadata.coverage;
+ $("dbSummary").innerHTML='<div class="db-chip"><b>'+c.shopee_public_category_rows+'</b><small>baris Shopee publik</small></div><div class="db-chip"><b>'+c.tiktok_tokopedia_public_category_rows+'</b><small>baris TikTok/Tokopedia publik · target resmi 1.105</small></div><div class="db-chip"><b>'+c.lazada_public_category_bands+'</b><small>rentang kategori Lazada</small></div><div class="db-chip"><b>'+c.blibli_categories+'</b><small>kategori induk Blibli</small></div>';
+ $("dbNote").textContent="Dataset riset masih belum lengkap: Shopee perlu rekonsiliasi 334 baris terhadap tabel resmi; TikTok/Tokopedia masih kurang 447 baris dari lampiran 1.105; Lazada belum ada tarif subkategori pasca pembaruan Desember; Blibli memiliki kategori Online yang perlu subkategori. Kategori yang tidak pasti tidak akan menghasilkan harga jual.";
+ $("dbSources").innerHTML='Sumber: <a href="'+db.metadata.sources.shopee.official_admin+'" target="_blank">Shopee</a> · <a href="'+db.metadata.sources.tiktok_tokopedia.official_commission+'" target="_blank">TikTok Shop/Tokopedia</a> · <a href="'+db.metadata.sources.lazada.official_fee_summary+'" target="_blank">Lazada</a> · <a href="'+db.metadata.sources.blibli.official_contract+'" target="_blank">Blibli</a>';
+}
+function renderCategoryCount(){$("categoryCount").textContent=categoryCount().toLocaleString("id-ID")+" entri data";}
+document.querySelectorAll(".market").forEach(function(b){b.addEventListener("click",function(){setMarket(b.getAttribute("data-market"));});});
+$("sellerStatus").addEventListener("change",function(){if(selected)chooseCategory(selected);});
+$("channel").addEventListener("change",function(){if(selected)chooseCategory(selected);});
+$("categorySearch").addEventListener("input",searchCategories);
+$("categorySearch").addEventListener("focus",searchCategories);
+$("calculate").addEventListener("click",calculate);
+["hpp","discount","qty","target","rounding"].forEach(function(id){$(id).addEventListener("input",calculate);});
+$("reset").addEventListener("click",function(){$("hpp").value=40000;$("discount").value=0;$("qty").value=1;$("target").value=30;$("rounding").value=1000;calculate();});
+document.addEventListener("click",function(e){if(!e.target.closest(".search-wrap"))$("categoryResults").classList.remove("open");});
+fetch("./fee-database-research.json").then(function(res){if(!res.ok)throw new Error("DB HTTP "+res.status);return res.json();}).then(function(data){db=data;renderCoverage();setMarket("Shopee");}).catch(function(err){$("marketNote").className="note warn";$("marketNote").textContent="Database tarif belum berhasil dimuat: "+err.message+". Silakan coba muat ulang halaman.";});
+})();
+</script>
+</body>
+</html>
