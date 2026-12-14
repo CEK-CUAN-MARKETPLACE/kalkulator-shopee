@@ -206,3 +206,109 @@ test("kalkulator menolak tanggal transaksi yang kosong sebelum memakai tarif ber
   vm.runInNewContext(helper + "\n" + collector + "; globalThis.issuesForTest = collectIssues();", context);
   assert.equal(context.issuesForTest.includes("Tanggal transaksi wajib diisi dengan tanggal yang valid."), false);
 });
+
+
+function evaluateShopeeEligibility() {
+  const helperNames = [
+    "isValidISODate",
+    "addCalendarMonthsISO",
+    "getShopeeNonStarEligibility"
+  ];
+  const source = helperNames.map(name => extractFunction(page, name)).join("\\n");
+  const context = {};
+  vm.runInNewContext(source + "\\n;globalThis.eligibilityForTest = getShopeeNonStarEligibility; globalThis.addMonthsForTest = addCalendarMonthsISO;", context);
+  return context;
+}
+
+test("penjual Non-Star sebelum 1 Agustus 2026 dapat biaya proses gratis untuk pesanan ke-50", () => {
+  const context = evaluateShopeeEligibility();
+  const result = context.eligibilityForTest({
+    firstUploadDate: "2026-07-01",
+    completedOrdersBefore: "49",
+    transactionDate: "2026-12-15",
+    sellerStatus: "Non-Star",
+    adminFeeConfirmed: true
+  });
+  assert.equal(result.valid, true);
+  assert.equal(result.currentOrderNumber, 50);
+  assert.equal(result.processFeeFree, true);
+  assert.equal(result.adminFeeFree, true);
+  assert.equal(result.adminFreeThrough, "2027-01-01");
+});
+
+test("pembebasan admin 0% perlu konfirmasi Seller Centre, tetapi pembebasan biaya proses dihitung terpisah", () => {
+  const context = evaluateShopeeEligibility();
+  const result = context.eligibilityForTest({
+    firstUploadDate: "2026-07-01",
+    completedOrdersBefore: "10",
+    transactionDate: "2026-12-15",
+    sellerStatus: "Non-Star",
+    adminFeeConfirmed: false
+  });
+  assert.equal(result.eligibleForAdminFeeFree, true);
+  assert.equal(result.adminFeeFree, false);
+  assert.equal(result.processFeeFree, true);
+});
+
+test("pesanan ke-51 sudah tidak mendapat pembebasan biaya proses maupun admin", () => {
+  const context = evaluateShopeeEligibility();
+  const result = context.eligibilityForTest({
+    firstUploadDate: "2026-07-01",
+    completedOrdersBefore: "50",
+    transactionDate: "2026-12-15",
+    sellerStatus: "Non-Star",
+    adminFeeConfirmed: true
+  });
+  assert.equal(result.currentOrderNumber, 51);
+  assert.equal(result.processFeeFree, false);
+  assert.equal(result.adminFeeFree, false);
+});
+
+test("masa admin 6 bulan dapat berakhir lebih dulu meskipun pesanan belum mencapai 50", () => {
+  const context = evaluateShopeeEligibility();
+  const result = context.eligibilityForTest({
+    firstUploadDate: "2026-07-01",
+    completedOrdersBefore: "10",
+    transactionDate: "2027-01-02",
+    sellerStatus: "Non-Star",
+    adminFeeConfirmed: true
+  });
+  assert.equal(result.processFeeFree, true);
+  assert.equal(result.eligibleForAdminFeeFree, false);
+  assert.equal(result.adminFeeFree, false);
+});
+
+test("penjual dengan upload pertama pada atau setelah 1 Agustus 2026 tidak mendapat pengecualian baru-seller", () => {
+  const context = evaluateShopeeEligibility();
+  const result = context.eligibilityForTest({
+    firstUploadDate: "2026-08-01",
+    completedOrdersBefore: "0",
+    transactionDate: "2026-12-15",
+    sellerStatus: "Non-Star",
+    adminFeeConfirmed: true
+  });
+  assert.equal(result.processFeeFree, false);
+  assert.equal(result.adminFeeFree, false);
+});
+
+test("pengecualian baru-seller hanya berlaku untuk status Non-Star", () => {
+  const context = evaluateShopeeEligibility();
+  const result = context.eligibilityForTest({
+    firstUploadDate: "2026-07-01",
+    completedOrdersBefore: "0",
+    transactionDate: "2026-07-15",
+    sellerStatus: "Shopee Mall",
+    adminFeeConfirmed: true
+  });
+  assert.equal(result.processFeeFree, false);
+  assert.equal(result.adminFeeFree, false);
+});
+
+test("UI Shopee menyediakan input tanggal upload pertama, jumlah pesanan, konfirmasi admin, dan override XTRA", () => {
+  assert.match(page, /id="shopeeFirstUpload"/);
+  assert.match(page, /id="shopeeCompletedBefore"/);
+  assert.match(page, /id="shopeeAdminExemptionConfirmed"/);
+  assert.match(page, /id="shopeeXtraRateManual"/);
+  assert.match(page, /currentShopeeNonStarEligibility\(\)/);
+  assert.match(page, /eligibleForProcessFeeFree/);
+});
