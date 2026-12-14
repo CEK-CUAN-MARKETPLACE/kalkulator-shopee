@@ -17,8 +17,9 @@ GitHub Pages lama bukan tautan penjualan. Kalkulator lama diarsipkan sebagai `le
 1. Pilih marketplace, status penjual, tanggal transaksi, serta channel Blibli bila diperlukan.
 2. Cari kategori/subkategori produk di database.
 3. Pakai tarif referensi bila tersedia dan masih sesuai periode. Isi manual dari Seller Centre/Seller Center bila kategori, akun, atau tanggal transaksi memerlukan tarif lain.
-4. Aktifkan program dan biaya tambahan yang benar-benar berlaku.
-5. Masukkan HPP, diskon penjual, kuantitas satu SKU, target profit, dan pembulatan.
+4. Untuk Shopee Non-Star, masukkan tanggal upload produk pertama dan jumlah pesanan selesai sebelum transaksi bila perlu menghitung pengecualian 50 pesanan pertama.
+5. Aktifkan program dan biaya tambahan yang benar-benar berlaku. Admin 0% hanya diterapkan setelah dikonfirmasi di Seller Centre; tarif XTRA dapat di-override.
+6. Masukkan HPP, diskon penjual, kuantitas satu SKU, target profit, dan pembulatan.
 6. Hitung harga jual rekomendasi, rincian biaya, uang bersih masuk, dan profit operasional.
 7. Aplikasi menghitung satu SKU per simulasi. Kuantitas adalah jumlah unit dari SKU yang sama dalam satu pesanan.
 
