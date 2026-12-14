@@ -258,7 +258,7 @@ Sumber AMS resmi untuk dasar nilai bersih dan PPN:
 - DJP, PPN PMSE: tarif nominal 12% pada dasar pengenaan pajak 11/12: https://pajak.go.id/id/tentang-pajak/digital
 
 
-QA build terbaru setelah revisi aturan Shopee: **67 tes otomatis lulus, 0 gagal**. Cakupan mencakup AMS net-purchase base, pengurang tambahan, PPN komisi, dan tes regresi yang memastikan tanggal upload/jumlah pesanan tidak lagi membuat pengecualian Non-Star.
+QA build terbaru setelah revisi aturan Shopee dan pagar tanggal 22 Desember: **74 tes otomatis lulus, 0 gagal**. Cakupan mencakup AMS net-purchase base, pengurang tambahan, PPN komisi, penghapusan pengecualian Non-Star lama, dan validasi tarif TikTok Shop/Tokopedia untuk transaksi mulai 22 Desember 2026.
 
 ## QA tampilan bagian 03 — 14 Desember 2026
 
@@ -271,4 +271,13 @@ Perbaikan:
 - Label biaya generik tidak lagi diubah ketika marketplace Shopee dipilih.
 - Catatan Shopee di bagian 03 tidak lagi menyatakan seluruh komponen dihitung dengan satu basis yang sama.
 
-Validasi CI pada commit `7252374c210013678ccb5b28abd32e469d0a0fc6`: `npm run build` berhasil, `npm test` berhasil, **67 tes lulus, 0 gagal**. Pengujian visual lintas browser/HP, PWA/offline, dan rekonsiliasi settlement transaksi riil tetap diperlukan sebelum rilis produksi.
+Validasi CI pada commit `364da38f27d986f42a43beed6a8bd2da3ecadef5`: `npm run build` berhasil, `npm test` berhasil, **74 tes lulus, 0 gagal**. Implementasi meminta konfirmasi Seller Center untuk tiga komponen tarif baru dan memeriksa tanggal berlaku, tanggal pemeriksaan, serta sumbernya. Pengujian visual lintas browser/HP, PWA/offline, dan rekonsiliasi settlement transaksi riil tetap diperlukan sebelum rilis produksi.
+
+
+## Pagar tarif TikTok Shop/Tokopedia mulai 22 Desember 2026 — 14 Desember 2026
+
+- Tiga komponen diumumkan disesuaikan: Komisi Platform, Komisi Dinamis, dan Diskon Komisi Platform. Tarif baru belum tersedia secara terbuka dalam pemeriksaan ini; jangan mengisi preset atau menebak tarif baru.
+- Aplikasi memiliki tanggal transaksi terpisah untuk marketplace selain Shopee. Untuk TikTok Shop/Tokopedia, transaksi mulai 22 Desember 2026 ditolak sampai pengguna mengonfirmasi tarif baru di profil.
+- Konfirmasi mensyaratkan checkbox profil, tanggal berlaku tarif 22 Desember atau sesudahnya, tanggal pemeriksaan tidak lebih awal dari 22 Desember dan tidak melewati tanggal transaksi, serta sumber tarif yang diisi.
+- Tarif persentase marketplace harus dimasukkan manual dari Seller Center. Komisi Platform dimasukkan sebagai tarif efektif setelah Diskon Komisi Platform akun; Komisi Dinamis diinput terpisah. Basis biaya umum masih disederhanakan dan tetap perlu dicocokkan dengan settlement.
+- Tes regresi menutup tanggal 21 Desember (tarif berjalan) dan 22 Desember (wajib konfirmasi), tanggal sumber tidak valid, source kosong, dan bypass untuk marketplace lain.
