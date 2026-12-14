@@ -6,10 +6,11 @@ Kalkulator biaya marketplace, harga jual, dan profit seller. Aplikasi produksi m
 
 - **Preview teknis sementara (GitHub Pages):** https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/
 - **Panduan preview:** https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/panduan.html
-- **Hosting komersial final:** belum dipublikasikan. Target hosting adalah Netlify Free; ikuti [panduan deploy Netlify](./DEPLOY-NETLIFY.md).
-- **Jangan gunakan GitHub Pages sebagai tautan penjualan komersial.** Gunakan URL Netlify setelah deploy dan pengujian selesai.
+- **Hosting aktif:** Cloudflare Workers — https://cek-cuan-marketplace.ridwanpangestu0706.workers.dev/
+- **Panduan pengguna:** https://cek-cuan-marketplace.ridwanpangestu0706.workers.dev/panduan (Cloudflare clean URL dapat mengarahkan dari `panduan.html`).
+- Gunakan URL Cloudflare Workers sebagai tautan aplikasi setelah uji manual selesai.
 
-GitHub Pages dipertahankan sementara agar preview lama tidak putus sebelum hosting pengganti aktif. Kalkulator lama diarsipkan sebagai `legacy-calculator-v1.html` dan tidak masuk paket produksi.
+GitHub Pages lama bukan tautan penjualan. Kalkulator lama diarsipkan sebagai `legacy-calculator-v1.html` dan tidak masuk paket produksi.
 
 ## Fungsi V2
 
@@ -19,13 +20,13 @@ GitHub Pages dipertahankan sementara agar preview lama tidak putus sebelum hosti
 4. Aktifkan program dan biaya tambahan yang benar-benar berlaku.
 5. Masukkan HPP, diskon penjual, kuantitas satu SKU, target profit, dan pembulatan.
 6. Hitung harga jual rekomendasi, rincian biaya, uang bersih masuk, dan profit operasional.
-7. Mode pesanan multi-produk juga tersedia; tarif per SKU harus diperiksa dan dimasukkan sesuai kondisi akun.
+7. Aplikasi menghitung satu SKU per simulasi. Kuantitas adalah jumlah unit dari SKU yang sama dalam satu pesanan.
 
-Profil toko disimpan lokal di browser/perangkat pengguna; tidak tersinkron antarperangkat.
+Aplikasi tidak memiliki daftar profil toko tersimpan atau sinkronisasi akun. Input diproses di browser.
 
 ## Paket produksi
 
-Workflow GitHub Actions **Build and package CEK CUAN MARKETPLACE web** membangun folder `dist/`, menjalankan `npm test`, lalu mengunggah artifact siap deploy. Konfigurasi Netlify ada pada `netlify.toml`:
+Workflow GitHub Actions **Build and package CEK CUAN MARKETPLACE web** membangun folder `dist/`, menjalankan `npm test`, lalu mengunggah artifact siap deploy. Konfigurasi Netlify lama tersimpan pada `netlify.toml`; hosting aktif sekarang menggunakan Cloudflare Workers:
 
 - Build command: `npm run build && npm test`
 - Publish directory: `dist`
@@ -55,7 +56,7 @@ npm test
 
 ## Status untuk dijual
 
-Aplikasi V2 dan panduannya sudah dibangun serta lulus tes otomatis. **Hosting Netlify final dan listing Lynk.id belum dipublikasikan.** Pembayaran, login pembeli, kode aktivasi, lisensi lifetime, dan pembatasan akses belum tersedia. URL aplikasi yang ada bersifat publik sehingga siapa pun yang memiliki tautan dapat membuka aplikasi. Jangan menjualnya sebagai akses privat/eksklusif per pembeli atau mengklaim proteksi anti-sharing.
+Aplikasi dan panduannya sudah terbit di Cloudflare Workers dan lulus tes otomatis. Listing Lynk.id belum diterbitkan. Pembayaran, login pembeli, kode aktivasi, lisensi lifetime, dan pembatasan akses belum tersedia. URL aplikasi yang ada bersifat publik sehingga siapa pun yang memiliki tautan dapat membuka aplikasi. Jangan menjualnya sebagai akses privat/eksklusif per pembeli atau mengklaim proteksi anti-sharing.
 
 Input diproses di browser. Tidak ada sinkronisasi profil atau data antarperangkat. QA otomatis tidak menggantikan uji manual di HP/browser, PWA offline, dan pencocokan hasil dengan settlement toko nyata.
 
