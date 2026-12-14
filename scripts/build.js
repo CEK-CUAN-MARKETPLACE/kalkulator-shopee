@@ -8,6 +8,7 @@ const output = path.join(root, "dist");
 const appFiles = [
   "index.html",
   "preview-v2.html",
+  "panduan.html",
   "manifest.webmanifest",
   "sw.js",
   "assets/icon.svg",
