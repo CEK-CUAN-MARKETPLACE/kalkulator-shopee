@@ -303,7 +303,8 @@ function renderFees(){
   reqHtml+=feeCard("Biaya transaksi","1,82% menurut ringkasan biaya Marketplace","1,82%");
   reqHtml+=feeCard("Biaya proses pesanan","Rp1.250 per pesanan untuk toko berusia lebih dari 90 hari","Rp1.250");
   reqHtml+=feeCard("Komisi kategori","Tabel terbaru pasca 7 Desember belum tersedia sebagai tarif subkategori","Belum pasti");
-  optHtml+=makeToggle("optGox","Free Shipping Max","Tarif kategori 1,5–11%; tarif persis pasca pembaruan perlu data terbaru.")+
+  optHtml+=makeToggle("lazadaOver90","Toko sudah bergabung lebih dari 90 hari","Biaya proses Rp1.250 per pesanan mulai berlaku setelah 90 hari.")+
+   makeToggle("optGox","Free Shipping Max","Tarif kategori 1,5–11%; tarif persis pasca pembaruan perlu data terbaru.")+
    makeToggle("optVoucher","Voucher Max","Tarif / cap tergantung program dan akun.")+
    makeToggle("optAffiliate","Affiliate Lazada","Komisi dasar platform dan bonus seller perlu dipisah.");
   optHtml+='<div class="subfields" id="affiliateFields" hidden><div class="field"><label for="affiliateRate">Bonus komisi seller (%)</label><input id="affiliateRate" type="number" min="0" max="100" step="0.1" placeholder="Jika toko memberikan bonus"></div></div>';
@@ -362,7 +363,7 @@ function addFee(list,name,rate,cap,basis){
  list.push({name:name,rate:Number(rate),cap:cap===undefined?null:cap,basis:basis||"item"});
 }
 function selectedFees(){
- var fees=[],fixed=0,missing=false,notes=[];
+ var fees=[],fixed=0,itemFixed=0,missing=false,notes=[];
  if(!selected)return {fees:[],fixed:0,missing:true,notes:["Pilih kategori."]};
  var s=$("sellerStatus").value,r=selected,base=rowRate(r);
  if(base===null||base===undefined)missing=true;
@@ -429,7 +430,7 @@ function selectedFees(){
    var fbb=db.blibli.addOns.fbb.rows.find(function(x){return x.category===cat;});
    if(!fbb){missing=true;notes.push("Tarif FBB untuk kategori ini tidak ditemukan.");}
    else if(fbb.pct!==undefined)addFee(fees,"FBB",fbb.pct,fbb.cap_rp,"item");
-   else fixed+=Number(fbb[size]||0);
+   else itemFixed+=Number(fbb[size]||0);
   }
   if(toggleValue("optPromo")){
    var pa=db.blibli.addOns.promo_xtra;
@@ -459,7 +460,7 @@ function selectedFees(){
    }
   }
  }
- return {fees:fees,fixed:fixed,missing:missing,notes:notes};
+ return {fees:fees,fixed:fixed,itemFixed:itemFixed,missing:missing,notes:notes};
 }
 function feeAmounts(price){
  var selection=selectedFees(),base=Math.max(0,price-n("discount")),qty=Math.max(1,Math.floor(n("qty")||1));
@@ -470,6 +471,7 @@ function feeAmounts(price){
   perItem+=amount;totalPercent+=f.rate;
   lines.push({name:f.name,rate:f.rate,amount:amount*qty});
  });
+ if(selection.itemFixed>0){perItem+=selection.itemFixed;lines.push({name:"FBB (nominal per item)",rate:null,amount:selection.itemFixed*qty});}
  var total=perItem*qty+selection.fixed;
  var net=Math.max(0,price-n("discount"))*qty-total;
  return {selection:selection,lines:lines,perItem:perItem,total:total,fixed:selection.fixed,net:net,totalPercent:totalPercent};
