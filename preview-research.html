@@ -317,14 +317,18 @@ function renderFees(){
    reqHtml+=feeCard("Margin dasar Online","Tarif sesuai kategori dan tipe seller",onlineRate===null||onlineRate===undefined?"Perlu subkategori":pct(onlineRate));
    if(s==="Flagship")reqHtml+=feeCard("Flagship Store add-on","1,8%; maksimum Rp50.000","1,8%");
   }
-  optHtml+=makeToggle("optShipping","Add-on biaya pengiriman","Tarif kategori tersedia untuk sebagian kategori; cap Rp40.000.")+
-   makeToggle("optFbb","Fulfillment by Blibli (FBB)","Biaya tetap per item berdasarkan ukuran volumetrik.")+
-   makeToggle("optPromo","Promo XTRA","4,5%; maksimum Rp65.000 untuk kategori yang tercantum.")+
-   makeToggle("optPayment","Metode pembayaran","Penyesuaian pembayaran berbeda per metode; diskon dapat bernilai negatif.")+
-   makeToggle("optAffiliate","Bonus komisi seller kepada affiliate","Hanya Flagship; tarif ditentukan toko.");
-  optHtml+='<div class="subfields" id="fbbFields" hidden><div class="field"><label for="fbbSize">Ukuran volumetrik</label><select id="fbbSize"><option value="small">Kecil</option><option value="medium">Sedang</option><option value="large">Besar</option><option value="extra_large">Sangat besar</option></select></div></div>';
-  optHtml+='<div class="subfields" id="paymentFields" hidden><div class="field"><label for="paymentType">Metode pembayaran</label><select id="paymentType"><option value="none">Tidak ada penyesuaian</option><option value="kredivo">Kredivo / Home Credit</option><option value="ovo">OVO / BNIVA / Danamon VA / BCA VA / BRIVA</option><option value="blu">Blu Non-Tokenization</option><option value="gks">GKS Kartu Kredit/Debit Cicilan</option></select><div class="hint">Penyesuaian pembayaran tidak disamakan dengan komisi dasar. Nilainya hanya berlaku saat metode yang memenuhi syarat dipakai.</div></div></div>';
-  optHtml+='<div class="subfields" id="affiliateFields" hidden><div class="field"><label for="affiliateRate">Bonus komisi affiliate yang ditetapkan toko (%)</label><input id="affiliateRate" type="number" min="0" max="100" step="0.1" placeholder="Sesuai pengaturan Flagship Store"></div></div>';
+  if(ch==="Online"){
+   optHtml+=makeToggle("optShipping","Add-on biaya pengiriman","Tarif kategori tersedia untuk sebagian kategori; cap Rp40.000.")+
+    makeToggle("optFbb","Fulfillment by Blibli (FBB)","Biaya per item berdasarkan ukuran volumetrik.")+
+    makeToggle("optPromo","Promo XTRA","4,5%; maksimum Rp65.000 untuk kategori yang tercantum.")+
+    makeToggle("optPayment","Metode pembayaran","Penyesuaian pembayaran berbeda per metode; diskon dapat bernilai negatif.");
+   if(s==="Flagship")optHtml+=makeToggle("optAffiliate","Bonus komisi seller kepada affiliate","Tarif bonus ditetapkan oleh toko Flagship.");
+   optHtml+='<div class="subfields" id="fbbFields" hidden><div class="field"><label for="fbbSize">Ukuran volumetrik</label><select id="fbbSize"><option value="small">Kecil</option><option value="medium">Sedang</option><option value="large">Besar</option><option value="extra_large">Sangat besar</option></select></div></div>';
+   optHtml+='<div class="subfields" id="paymentFields" hidden><div class="field"><label for="paymentType">Metode pembayaran</label><select id="paymentType"><option value="none">Tidak ada penyesuaian</option><option value="kredivo">Kredivo / Home Credit</option><option value="ovo">OVO / BNIVA / Danamon VA / BCA VA / BRIVA</option><option value="blu">Blu Non-Tokenization</option><option value="gks">GKS Kartu Kredit/Debit Cicilan</option></select><div class="hint">Penyesuaian pembayaran tidak disamakan dengan komisi dasar. Nilainya hanya berlaku saat metode yang memenuhi syarat dipakai.</div></div></div>';
+   if(s==="Flagship")optHtml+='<div class="subfields" id="affiliateFields" hidden><div class="field"><label for="affiliateRate">Bonus komisi affiliate yang ditetapkan toko (%)</label><input id="affiliateRate" type="number" min="0" max="100" step="0.1" placeholder="Sesuai pengaturan Flagship Store"></div></div>';
+  }else{
+   optHtml+='<div class="note">Channel Instore tidak menampilkan biaya pengiriman, FBB, Promo XTRA, atau bonus affiliate Online.</div>';
+  }
   eligHtml='<div class="note">Blibli membedakan Online/Instore, Regular/Flagship, add-on pengiriman, FBB, pembayaran, dan promo. Rebate seller baru bukan potongan biaya per pesanan, sehingga tidak dimasukkan ke kalkulasi biaya standar.</div>';
  }
  $("requiredFees").innerHTML=reqHtml||'<div class="hint">Tidak ada tarif utama untuk pilihan ini.</div>';
@@ -403,6 +407,8 @@ function selectedFees(){
  }else if(market==="Lazada"){
   missing=true;
   fixed=toggleValue("lazadaOver90")?1250:0;
+  if(toggleValue("optGox"))notes.push("Free Shipping Max dipilih, tetapi tarif pasti kategori dan ukuran produk belum tersedia.");
+  if(toggleValue("optVoucher"))notes.push("Voucher Max dipilih, tetapi tarif final akun dan ketentuan cap belum diverifikasi.");
   notes.push("Tarif komisi tepat dan Free Shipping Max setelah pembaruan 7 Desember belum tersedia sebagai tarif subkategori.");
  }else{
   var channel=$("channel").value,cat=r.category;
@@ -465,17 +471,18 @@ function feeAmounts(price){
   lines.push({name:f.name,rate:f.rate,amount:amount*qty});
  });
  var total=perItem*qty+selection.fixed;
- return {selection:selection,lines:lines,perItem:perItem,total:total,fixed:selection.fixed,net:price*qty-total,totalPercent:totalPercent};
+ var net=Math.max(0,price-n("discount"))*qty-total;
+ return {selection:selection,lines:lines,perItem:perItem,total:total,fixed:selection.fixed,net:net,totalPercent:totalPercent};
 }
 function computePrice(){
  var hpp=n("hpp"),discount=n("discount"),qty=Math.max(1,Math.floor(n("qty")||1)),target=hpp*n("target")/100,step=Math.max(1,n("rounding"));
- var p=Math.max(0,hpp-discount+target);
+ var p=Math.max(0,hpp+discount+target);
  for(var i=0;i<120;i++){
-  var f=feeAmounts(p),next=hpp-discount+target+f.perItem+f.fixed/qty;
+  var f=feeAmounts(p),next=hpp+discount+target+f.perItem+f.fixed/qty;
   if(Math.abs(next-p)<.005){p=next;break;}p=next;
  }
  p=Math.ceil(p/step)*step;
- return {price:p,fees:feeAmounts(p),profit:feeAmounts(p).net-(hpp-discount)*qty};
+ return {price:p,fees:feeAmounts(p),profit:feeAmounts(p).net-hpp*qty};
 }
 function calculate(){
  if(!selected){clearOutput();return;}
