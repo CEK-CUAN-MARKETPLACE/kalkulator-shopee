@@ -24,7 +24,9 @@ Sering bingung menentukan harga jual karena potongan marketplace berbeda-beda?
 ✅ Atur komponen program, affiliate, logistik, biaya tambahan, dan pajak sesuai kondisi akun.  
 ✅ Hitung rekomendasi harga jual berdasarkan HPP, diskon penjual, kuantitas SKU, target profit, dan pembulatan.  
 ✅ Lihat rincian biaya, uang bersih masuk, serta profit operasional per pesanan.  
-✅ Hitung satu SKU per simulasi; kuantitas dipakai untuk jumlah unit SKU yang sama dalam satu pesanan.
+✅ Hitung satu SKU per simulasi; kuantitas dipakai untuk jumlah unit SKU yang sama dalam satu pesanan.  
+✅ Untuk Non-Star, masukkan tanggal upload produk pertama dan jumlah pesanan selesai sebelumnya untuk menghitung pembebasan biaya proses 50 pesanan pertama. Pembebasan admin 0% hanya diterapkan setelah dikonfirmasi di Seller Centre.  
+✅ Masukkan override tarif Gratis Ongkir XTRA dari Seller Centre, termasuk 0% bila akun memang mendapat masa bebas program.
 
 ### Apa yang didapat pembeli?
 
@@ -50,7 +52,7 @@ Sering bingung menentukan harga jual karena potongan marketplace berbeda-beda?
 
 ### Cakupan data tarif
 
-- **Shopee:** 312 baris kategori dari kompilasi sumber sekunder dan 112 label tambahan untuk pencarian saja. Label tambahan tidak mengisi tarif otomatis; tarif wajib dicocokkan dengan Seller Centre.
+- **Shopee:** 312 baris kategori dari kompilasi sumber sekunder dan 112 label tambahan untuk pencarian saja. Label tambahan tidak mengisi tarif otomatis; tarif wajib dicocokkan dengan Seller Centre. Ketentuan resmi Non-Star juga membedakan masa bebas admin 0% hingga 50 pesanan/6 bulan untuk upload pertama sebelum 1 Agustus 2026 serta pembebasan biaya proses untuk 50 pesanan pertama.
 - **TikTok Shop/Tokopedia:** 1.105 tarif dasar dari PDF publik Seller University untuk periode 18 Mei–21 Desember 2026, serta dataset 30 kelompok Komisi Dinamis yang diperiksa 16 September 2026. Perubahan tarif mulai 22 Desember 2026 perlu diisi manual setelah diverifikasi dari Seller Center.
 - **Lazada:** daftar kategori membantu pencarian; tarif kategori berjalan perlu dimasukkan manual.
 - **Blibli:** kategori memiliki referensi tarif menurut tipe seller/channel jika tersedia; cek kontrak akun dan isi manual jika belum tersedia.
@@ -60,6 +62,8 @@ Sering bingung menentukan harga jual karena potongan marketplace berbeda-beda?
 Aplikasi ini merupakan alat bantu simulasi dan bukan aplikasi resmi Shopee, TikTok Shop, Tokopedia, Lazada, atau Blibli. Tarif dapat berubah dan bisa berbeda menurut kategori, status, kontrak, program, dan akun. Pengguna wajib memeriksa tarif melalui Seller Centre/Seller Center, kontrak, atau rincian settlement.
 
 Aplikasi menghitung **satu produk/SKU per simulasi**. Kuantitas berarti jumlah unit SKU yang sama dalam satu pesanan. Belum tersedia simulasi gabungan beberapa SKU dalam satu checkout.
+
+Untuk Shopee Non-Star, pembebasan biaya proses 50 pesanan pertama dihitung dari tanggal upload produk pertama dan jumlah pesanan selesai sebelum transaksi. Pembebasan admin 0% hanya digunakan setelah pengguna mengonfirmasi Seller Centre. Tarif Gratis Ongkir XTRA dapat di-override manual mengikuti Seller Centre.
 
 Versi saat ini **belum memiliki login, kode aktivasi, lisensi per pembeli, atau pembatasan akses**. Tautan bersifat publik dan dapat dibuka siapa pun yang memilikinya. Jangan menjanjikan akses eksklusif atau proteksi lisensi per pembeli sebelum sistem tersebut benar-benar tersedia.
 
