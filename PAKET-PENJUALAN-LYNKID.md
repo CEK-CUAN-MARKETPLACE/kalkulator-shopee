@@ -78,6 +78,7 @@ Input dihitung di browser. Tidak ada sinkronisasi profil antarperangkat. Hasil m
 - **Tautan aplikasi:** https://cek-cuan-marketplace.ridwanpangestu0706.workers.dev/
 - **Jangan gunakan GitHub Pages sebagai tautan penjualan komersial.** URL GitHub Pages yang ada hanya preview teknis sementara.
 - **Hosting aktif:** Cloudflare Workers Free pada subdomain `workers.dev`. Tidak perlu domain berbayar. Penggunaan mengikuti batas akun Cloudflare Free.
+- **Status rilis:** versi publik yang saat ini terverifikasi masih v6; fitur Non-Star v7 belum boleh dipasarkan sebelum Cloudflare Deployments menunjukkan versi terbaru dan `/sw.js` memuat `cek-cuan-marketplace-v7`.
 - **Paket Lynk.id:** pilih Basic/Free (Rp0/bulan), bukan Pro. Pricing resmi saat diperiksa 15 Desember 2026 mencantumkan biaya transaksi Basic 5% dan biaya penarikan Rp5.000. Periksa ulang harga dan ketentuan sebelum listing diterbitkan: https://check-status.lynk.id/pricing
 - **Harga:** isi harga jual dan harga promo yang diputuskan sebelum menerbitkan. Jangan biarkan placeholder tampil.
 - **Preview:** uji halaman produk dan kedua tautan dari mode incognito sebelum dibagikan.
@@ -95,7 +96,7 @@ Gunakan isi file `PESAN-PENGIRIMAN-PEMBELI.txt`. Pastikan tautan aplikasi dan pa
 - Pastikan pesan pengiriman menyertakan kedua tautan dan cara mulai pakai yang benar.
 - Jangan menulis “tarif otomatis update”, “semua marketplace full otomatis”, atau “simulasi multi-SKU”. Jelaskan bahwa satu simulasi menghitung satu SKU dengan kuantitas beberapa unit. Jangan mengklaim “profil tersimpan permanen” atau “kode aktivasi”.
 - Jangan mengklaim akses eksklusif/lifetime per pembeli selama URL publik belum dilindungi lisensi atau autentikasi.
-- Terbitkan produk hanya setelah URL Cloudflare Workers aktif dan kedua tautan sudah diuji, semua tes manual selesai, harga sudah ditetapkan, dan alur pembelian/pengiriman diuji dari sisi calon pembeli.
+- Tunda penerbitan sampai rilis v7 benar-benar tampil di Worker publik (cache `cek-cuan-marketplace-v7` dan input Non-Star terlihat), kedua tautan diuji, seluruh tes manual selesai, harga ditetapkan, dan alur pembelian/pengiriman diuji dari sisi calon pembeli.
 
 ## Catatan untuk penjual
 
