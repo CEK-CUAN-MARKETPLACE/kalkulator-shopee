@@ -137,10 +137,10 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <section class="card">
  <div class="section">Cakupan database</div><h2>Transparansi data tarif</h2>
  <div id="coverage" class="help">Memuat database kategori…</div>
- <div class="note warn">Cakupan data berbeda per marketplace. TikTok Shop/Tokopedia memakai 1.105 baris tarif dasar dari PDF resmi Seller University untuk periode 18 Mei–21 Desember 2026; perubahan berikutnya diumumkan mulai 22 Desember 2026 dan tarif baru belum diverifikasi pada pemeriksaan 14 Desember. Komisi Dinamis memakai tabel resmi 30 kelompok yang diperbarui 16 September 2026. Lima kolom skenario penghematan pada PDF tetap menjadi referensi dan tidak dipilih otomatis. Shopee memakai 312 baris referensi utama; 112 label tambahan dari sumber sekunder hanya untuk pencarian dan wajib diisi tarifnya dari Seller Centre. Angka 356 adalah inventaris opsi produk/widget, bukan jumlah tarif otomatis terverifikasi. Hasil tetap harus dicocokkan dengan Seller Centre dan rincian settlement.</div>
+ <div class="note warn">Cakupan data berbeda per marketplace. TikTok Shop/Tokopedia memakai 1.105 baris tarif dasar dari PDF resmi Seller University untuk periode 18 Mei–21 Desember 2026; perubahan berikutnya diumumkan mulai 22 Desember 2026 dan tarif baru belum diverifikasi pada pemeriksaan 14 Desember. Komisi Dinamis memakai tabel resmi 30 kelompok yang diperbarui 16 September 2026. Lima kolom skenario penghematan pada PDF tetap menjadi referensi dan tidak dipilih otomatis. Shopee memakai 312 baris referensi kategori dari sumber sekunder (estimasi, bukan tabel resmi) dan 112 label tambahan sekunder untuk pencarian saja. Tarif Shopee wajib dicocokkan dengan Seller Centre. Angka 356 adalah inventaris opsi produk/widget, bukan jumlah tarif resmi yang terverifikasi. Hasil tetap harus dicocokkan dengan Seller Centre dan rincian settlement.</div>
  <div class="source">
   Sumber perbandingan Shopee: <a href="https://kaliolab.com/tabel-tarif/" target="_blank" rel="noopener">Kaliolab — Tabel Tarif</a> dan <a href="https://takarlaba.com/tarif/shopee" target="_blank" rel="noopener">TakarLaba</a> (sekunder; label tambahan manual-only).
-  Sumber resmi: <a href="https://seller.shopee.co.id/edu/article/15965" target="_blank" rel="noopener">Shopee Seller Education</a> ·
+  Sumber resmi: <a href="https://help.shopee.co.id/portal/4/article/71187" target="_blank" rel="noopener">Syarat Layanan Shopee (diubah 15 Nov 2026)</a> · <a href="https://seller.shopee.co.id/edu/article/15965" target="_blank" rel="noopener">Rincian kategori Shopee</a> ·
   <a href="https://seller-id.tokopedia.com/university/essay?knowledge_id=5411650459305729" target="_blank" rel="noopener">Platform Commission Fee</a> ·
   <a href="https://seller-id.tokopedia.com/university/essay?knowledge_id=6385751723132688" target="_blank" rel="noopener">Dynamic Commission Fee</a> ·
   <a href="https://seller.blibli.com/contract?parentCategoryCode=JE-1000056&tab=BASE" target="_blank" rel="noopener">Blibli Seller Contract</a>.
@@ -266,7 +266,7 @@ function updateMarket(){
 function renderMarketNote(){
  const m=val("market"),d=val("dateUsed");
  let msg="";
- if(m==="Shopee")msg="Shopee: tarif admin mengikuti subkategori. Biaya Pembayaran 1,8% hanya untuk Shopee Mall. Biaya program muncul hanya ketika toko ikut program.";
+ if(m==="Shopee")msg="Shopee: tarif admin mengikuti subkategori dan status toko. Teks Syarat Layanan terbaru menyebut tarif Non-Star berlaku untuk semua pesanan; biaya proses Rp1.250 per transaksi selesai. Tarif per kategori dalam database utama masih referensi sekunder dan wajib dicocokkan dengan Seller Centre.";
  if(m==="TikTok Shop"||m==="Tokopedia"){
   msg="TikTok Shop/Tokopedia menggunakan rumpun tarif komisi kategori Seller University. Biaya Komisi Dinamis dan biaya proses dihitung terpisah. Biaya logistik berubah menurut layanan, rute, dan berat sehingga harus dimasukkan sesuai order.";
   if(d>="2026-12-22")msg+=" PENTING: perubahan tarif berlaku 22 Desember 2026. Data lama dikunci; isi tarif Komisi Platform dan Komisi Dinamis terbaru dari Seller Center.";
@@ -280,15 +280,7 @@ function renderPrograms(){
  let h="";
  if(m==="Shopee"){
   h+='<div class="note warn">Program ini opsional. Aktifkan hanya jika toko benar-benar terdaftar. Komisi affiliate/AMS adalah tarif yang Anda tetapkan sendiri per produk atau kampanye.</div>';
-  h+='<details><summary>Aturan bebas biaya Non-Star (buka hanya bila status Non-Star)</summary>';
-  if(s==="Non-Star"){
-   h+='<div class="grid" style="margin-top:12px"><div class="field"><label for="shopeeFirstUpload">Tanggal upload produk pertama</label><input type="date" id="shopeeFirstUpload"></div><div class="field"><label for="shopeeCompletedOrders">Pesanan selesai sejak bergabung</label><input type="number" id="shopeeCompletedOrders" min="0" step="1" value="0"></div></div>';
-   h+='<label class="toggle" style="display:flex;gap:9px;align-items:flex-start;margin-top:10px"><input type="checkbox" id="shopeeOtherProgram"><span>Saya ikut Promo XTRA, Promo XTRA+, Live XTRA, atau Video XTRA</span></label>';
-   h+='<p class="inlineInfo">Pembebasan hanya berlaku bila memenuhi syarat tanggal upload, jumlah pesanan, dan masa 180 hari. Jika data syarat tidak diisi, biaya admin dan proses tetap dihitung normal.</p>';
-  }else{
-   h+='<p class="inlineInfo">Tidak ada pengecualian biaya Non-Star untuk status '+s+'.</p>';
-  }
-  h+='</details>';
+  h+='<div class="note">Ketentuan resmi terbaru pada Syarat Layanan Shopee (terakhir diubah 15 November 2026): biaya administrasi Non-Star berlaku untuk semua pesanan selesai sesuai kategori. Biaya proses pesanan Rp1.250 per transaksi selesai. Kalkulator tidak lagi menerapkan pengecualian lama yang tidak tercantum pada teks terbaru yang terverifikasi.</div>';
   h+='<div class="programGrid" style="margin-top:12px">';
   h+='<div class="program"><label class="toggle"><input type="checkbox" id="shopeeXtraOn"> Gratis Ongkir XTRA</label><div class="subfields"><div class="field"><label for="shopeeXtraSize">Ukuran produk</label><select id="shopeeXtraSize"><option value="regular">Biasa</option><option value="special">Khusus</option></select></div><div class="field"><label>Tarif referensi</label><div id="shopeeXtraRate" class="pill">Pilih kategori dulu</div></div></div><div class="inlineInfo">Tarif XTRA otomatis per kategori, ukuran, status toko dan tanggal transaksi. Batas per produk juga berubah pada tanggal efektif.</div></div>';
   h+='<div class="program"><div class="field"><label for="shopeePromoType">Promo XTRA</label><select id="shopeePromoType"><option value="none">Tidak ikut</option><option value="promo">Promo XTRA · 4,5%</option><option value="plus">Promo XTRA+ · 6,5%</option></select></div><div class="inlineInfo">Angka referensi 4,5% / 6,5%; batas per produk Rp60.000 / Rp80.000. Cocokkan kontrak akun.</div></div>';
@@ -474,7 +466,7 @@ function renderSelected(){
  $("categoryNote").className=requires?"note warn":"note good";
  $("categoryNote").textContent=requires?
   (m==="Lazada"?"Tarif kategori Lazada berubah 7 Desember 2026. Tarif lama tidak akan digunakan. Isi tarif baru dari Seller Center.":dateRateExpired()?"Perubahan tarif TikTok Shop/Tokopedia berlaku 22 Desember 2026. Isi tarif pasca-perubahan dari Seller Center.":"Kategori ini belum memiliki tarif pasti untuk kombinasi toko/channel yang dipilih. Isi manual dari kontrak atau Seller Center.")
-  :(m==="TikTok Shop"||m==="Tokopedia"?"Tarif dasar resmi dari PDF Seller University. Jadwal ini hanya untuk transaksi sampai 21 Desember 2026; perubahan diumumkan mulai 22 Desember 2026.":"Tarif kategori terisi otomatis dari snapshot referensi. Cocokkan dengan Seller Centre sebelum transaksi.");
+  :(m==="TikTok Shop"||m==="Tokopedia"?"Tarif dasar resmi dari PDF Seller University. Jadwal ini hanya untuk transaksi sampai 21 Desember 2026; perubahan diumumkan mulai 22 Desember 2026.":"Estimasi tarif kategori dari snapshot referensi sekunder (bukan tabel resmi). Cocokkan dengan Seller Centre sebelum menghitung.");
  if(m==="Shopee"&&chosen.categorySourceStatus==="secondary_reference_unverified"){
   $("categorySource").innerHTML='Daftar kategori tambahan dari <a href="https://takarlaba.com/tarif/shopee" target="_blank" rel="noopener">TakarLaba</a> (sumber sekunder). Tarif tidak diisi otomatis; wajib verifikasi Seller Centre.';
  }else if(m==="Shopee"){
@@ -485,14 +477,6 @@ function renderSelected(){
   $("categorySource").innerHTML='Sumber tabel kategori: <a href="https://kaliolab.com/tabel-tarif/" target="_blank" rel="noopener">Kaliolab · diperiksa 25 Nov 2026</a>. Tarif akun dapat berbeda.';
  }
  if(m==="Blibli")$("categorySource").innerHTML='Rujukan kategori: <a href="https://seller.blibli.com/contract?parentCategoryCode=JE-1000066&tab=BASE" target="_blank" rel="noopener">Blibli Seller Contract</a>. Cek tab biaya tambahan untuk kontrak toko.';
-}
-function shopeeExempt(){
- if(val("market")!=="Shopee"||val("seller")!=="Non-Star")return false;
- const d=val("shopeeFirstUpload"),orders=Number(val("shopeeCompletedOrders"));
- if(!d||!Number.isFinite(orders)||orders>=50||d>="2026-08-01"||checked("shopeeOtherProgram"))return false;
- const start=new Date(d+"T00:00:00"),tx=new Date(val("dateUsed")+"T00:00:00");
- const days=Math.floor((tx-start)/(86400000));
- return days>=0&&days<180;
 }
 function shopeeXtra(){
  if(!chosen||!DB)return {rate:null,cap:null};
@@ -556,8 +540,7 @@ function feeBreakdown(price){
  function add(name,amount,note){if(amount>0)rows.push({name:name,amount:amount,note:note||""});}
  let adminRate=baseRate(),processFee=0,tax=0,extraProfitFees=0;
  if(m==="Shopee"){
-  const exempt=shopeeExempt(),effectiveAdmin=exempt?0:adminRate;
-  add("Biaya administrasi",sales*effectiveAdmin/100,exempt?"Bebas biaya Non-Star berdasarkan tanggal/order yang diisi":pct(effectiveAdmin));
+  add("Biaya administrasi",sales*adminRate/100,pct(adminRate));
   if(s==="Shopee Mall")add("Biaya Pembayaran Mall",Math.min(unit*.018,50000)*qty,"1,8% · maks. Rp50.000 per produk");
   if(checked("shopeeXtraOn")){
    const x=shopeeXtra();add("Gratis Ongkir XTRA",Math.min(unit*x.rate/100,x.cap)*qty,pct(x.rate)+" · maks. "+money(x.cap)+"/produk");
@@ -567,7 +550,7 @@ function feeBreakdown(price){
   if(promo==="plus")add("Promo XTRA+",Math.min(unit*.065,80000)*qty,"6,5% · maks. Rp80.000/produk");
   if(checked("shopeeLiveOn")){const r=promo==="promo"?2:3;add("Shopee Live XTRA",Math.min(unit*r/100,20000)*qty,pct(r)+" · maks. Rp20.000/produk");}
   if(checked("shopeePreorderOn"))add("Layanan Pre-order",sales*.03,"3% · hanya kategori yang memenuhi syarat");
-  processFee=exempt?0:1250;add("Biaya proses pesanan",processFee,exempt?"Bebas sesuai syarat Non-Star":"Rp1.250 per pesanan");
+  processFee=1250;add("Biaya proses pesanan",processFee,"Rp1.250 per transaksi selesai");
  }
  if(m==="TikTok Shop"||m==="Tokopedia"){
   const saving=Math.min(100,Math.max(0,num("commissionSaving")));
