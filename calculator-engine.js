@@ -260,6 +260,50 @@
     return date;
   }
 
+  function validateMarketplaceFeeSchedule(input) {
+    if (!input || typeof input !== "object") {
+      throw new TypeError("Data pemeriksaan tarif marketplace tidak valid.");
+    }
+    const platform = String(input.platform || "");
+    if (platform !== "TikTok Shop" && platform !== "Tokopedia") {
+      return { required: false, platform, effectiveFrom: null };
+    }
+
+    const transactionDate = parseISODate(input.transactionDate, "Tanggal transaksi");
+    if (!transactionDate) {
+      throw new RangeError("Tanggal transaksi wajib diisi.");
+    }
+    const changeDateText = "2026-12-22";
+    const changeDate = new Date(changeDateText + "T00:00:00");
+    if (transactionDate < changeDate) {
+      return { required: false, platform, effectiveFrom: changeDateText };
+    }
+
+    if (!input.newScheduleConfirmed) {
+      throw new RangeError("Untuk transaksi mulai 22 Desember 2026, konfirmasi bahwa tarif baru Komisi Platform, Komisi Dinamis, dan Diskon Komisi Platform sudah diperbarui dari Seller Center.");
+    }
+
+    const effectiveDate = parseISODate(input.rateEffectiveDate, "Tanggal berlaku tarif");
+    const checkedDate = parseISODate(input.rateCheckedDate, "Tanggal pemeriksaan tarif");
+    if (!effectiveDate || effectiveDate < changeDate || effectiveDate > transactionDate) {
+      throw new RangeError("Isi tanggal berlaku tarif baru mulai 22 Desember 2026 dan tidak melewati tanggal transaksi.");
+    }
+    if (!checkedDate || checkedDate < changeDate || checkedDate > transactionDate) {
+      throw new RangeError("Tanggal pemeriksaan tarif baru harus 22 Desember 2026 atau sesudahnya, dan tidak boleh melewati tanggal transaksi.");
+    }
+    if (!String(input.rateSource || "").trim()) {
+      throw new RangeError("Isi sumber tarif baru, misalnya Seller Center atau pemberitahuan resmi akun.");
+    }
+
+    return {
+      required: true,
+      platform,
+      effectiveFrom: changeDateText,
+      effectiveDate: String(input.rateEffectiveDate),
+      checkedDate: String(input.rateCheckedDate)
+    };
+  }
+
   function getShopeeXtraRule(input) {
     const transactionDate = parseISODate(input.transactionDate, "Tanggal transaksi");
     if (!transactionDate) {
@@ -566,5 +610,5 @@
   }
 
 
-  return { calculateSingleProduct, calculateShopeeSingleProduct, calculateShopeeAtPrice, getShopeeXtraRule, allocateOrderFee, calculateMultiProductOrder };
+  return { calculateSingleProduct, calculateShopeeSingleProduct, calculateShopeeAtPrice, getShopeeXtraRule, validateMarketplaceFeeSchedule, allocateOrderFee, calculateMultiProductOrder };
 });
