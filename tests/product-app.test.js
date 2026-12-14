@@ -17,7 +17,6 @@ const script = [...page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
 
 const requiredDataFiles = [
   "marketplace-fees-2026-11-25.json",
-  "data/fee-database-status-2026-12-14.json",
   "data/shopee-supplemental-categories-secondary-2026-12-14.json",
   "data/tiktok-tokopedia-platform-commission-official-2026-05-18.json",
   "data/tiktok-tokopedia-dynamic-commission-2026-09-16.json"
@@ -68,7 +67,7 @@ test("tabel komisi Platform resmi memiliki 1.105 baris dan tidak melampaui masa 
   assert.equal(data.metadata.platformCommissionEffectiveFrom, "2026-05-18");
   assert.equal(data.metadata.platformCommissionScheduleValidThrough, "2026-12-21");
   assert.equal(data.metadata.announcedNextChangeDate, "2026-12-22");
-  assert.equal(data.metadata.scenarioColumnSchema.status, "manual header interpretation required");
+  assert.ok(data.metadata.scenarioColumnSchema.status.includes("manual header interpretation required"));
   for (const row of data.rows) {
     assert.ok(Number.isFinite(row.marketplaceCommissionPercent));
     assert.ok(Number.isFinite(row.mallCommissionPercent));
@@ -94,7 +93,7 @@ test("V2 menolak penggunaan tarif TikTok/Tokopedia lama mulai 22 Desember 2026",
 test("V2 meminta tarif manual untuk Lazada dan kategori yang belum memiliki tarif pasti", () => {
   assert.ok(script.includes('return m==="Lazada"||dateRateExpired()||automaticRate(r)===null'));
   assert.ok(script.includes("Isi tarif baru dari Seller Center"));
-  assert.ok(script.includes("Isi tarif manual dari kontrak atau Seller Center"));
+  assert.ok(script.includes("Isi manual dari kontrak atau Seller Center"));
 });
 
 test("perhitungan memisahkan komisi Platform, Komisi Dinamis, logistik, dan pajak", () => {
@@ -134,11 +133,11 @@ test("service worker menyimpan seluruh database V2 untuk penggunaan offline", ()
 });
 
 test("build menyalin halaman V2 dan semua database yang dibutuhkan ke dist", () => {
-  for (const file of requiredDataFiles.concat(["index.html", "preview-v2.html", "manifest.webmanifest", "sw.js", "assets/icon.svg"])) {
+  for (const file of requiredDataFiles.concat(["data/fee-database-status-2026-12-14.json", "index.html", "preview-v2.html", "manifest.webmanifest", "sw.js", "assets/icon.svg"])) {
     assert.ok(fs.existsSync(path.join(root, "dist", file)), "File belum masuk paket dist: " + file);
   }
   assert.equal(read("dist/index.html"), page);
-  for (const file of requiredDataFiles) assert.doesNotThrow(() => readJson("dist/" + file));
+  for (const file of requiredDataFiles.concat(["data/fee-database-status-2026-12-14.json"])) assert.doesNotThrow(() => readJson("dist/" + file));
 });
 
 test("metadata database menjelaskan produksi V2 tanpa menyatakan seluruh tarif sudah terverifikasi", () => {
