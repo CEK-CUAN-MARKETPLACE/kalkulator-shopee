@@ -12,9 +12,6 @@ permissions:
 jobs:
   package:
     runs-on: ubuntu-latest
-    env:
-      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-      NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -43,11 +40,3 @@ jobs:
           path: CEK-CUAN-MARKETPLACE-WEB-V1.0.0.zip
           if-no-files-found: error
           retention-days: 30
-
-      - name: Optional Netlify production deploy
-        if: ${{ env.NETLIFY_AUTH_TOKEN != '' && env.NETLIFY_SITE_ID != '' }}
-        run: npx --yes netlify-cli@latest deploy --prod --dir=dist --site="$NETLIFY_SITE_ID" --auth="$NETLIFY_AUTH_TOKEN"
-
-      - name: Explain skipped Netlify deploy
-        if: ${{ env.NETLIFY_AUTH_TOKEN == '' || env.NETLIFY_SITE_ID == '' }}
-        run: echo "Netlify deploy skipped: configure NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID after creating the free Netlify site."
