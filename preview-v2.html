@@ -649,7 +649,7 @@ function feeBreakdown(price){
   if(s==="Shopee Mall")add("Biaya Pembayaran Mall",Math.min(unit*.018,50000)*qty,"1,8% · maks. Rp50.000 per produk");
   if(checked("shopeeXtraOn")){
    const x=shopeeXtra();
-   if(x.rate===0)rows.push({name:"Gratis Ongkir XTRA",amount:0,note:"Tarif 0% dari override Seller Centre."});
+   if(x.rate===0)rows.push({name:"Gratis Ongkir XTRA",amount:0,note:val("shopeeXtraRateManual").trim()!==""?"Tarif 0% dari override Seller Centre.":"Tarif referensi 0%; tetap cocokkan dengan Seller Centre."});
    else add("Gratis Ongkir XTRA",Math.min(unit*x.rate/100,x.cap)*qty,pct(x.rate)+" · maks. "+money(x.cap)+"/produk");
   }
   const promo=val("shopeePromoType");
@@ -743,6 +743,7 @@ function calculate(){
   else if(val("shopeeFirstUpload")<"2026-08-01"&&val("shopeeCompletedBefore").trim()!==""){
    if(e.processFeeFree)notes.push("Biaya proses Rp1.250 dibebaskan untuk pesanan ke-"+e.currentOrderNumber+" dari 50 pesanan pertama.");
    if(e.eligibleForAdminFeeFree&&!e.adminFeeFree)notes.push("Syarat tanggal dan jumlah pesanan menunjukkan kemungkinan masa bebas admin; centang konfirmasi hanya jika Seller Centre benar-benar menampilkan tarif 0%.");
+   if(checked("shopeeAdminExemptionConfirmed")&&!e.adminFeeFree&&!e.eligibleForAdminFeeFree)notes.push("Admin 0% tidak diterapkan karena ambang 50 pesanan/6 bulan tidak terpenuhi atau tanggal upload tidak memenuhi syarat.");
    if(e.adminFeeFree)notes.push("Admin 0% diterapkan berdasarkan konfirmasi pengguna dan syarat tanggal/jumlah pesanan.");
    if(!e.processFeeFree)notes.push("Ambang 50 pesanan pertama telah terlewati; biaya proses Rp1.250 dikenakan.");
   }
