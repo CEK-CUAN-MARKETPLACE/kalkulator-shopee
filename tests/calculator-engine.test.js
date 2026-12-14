@@ -591,3 +591,41 @@ test("Cloudflare Worker config matches CEK CUAN project name and serves dist ass
   assert.equal(config.compatibility_date, "2026-12-14");
   assert.equal(fs.existsSync(path.join(root, "scripts/build.js")), true);
 });
+
+
+test("panduan pengguna yang dipaketkan menjelaskan alur V2, bukan fitur profil dan multi-SKU V1", () => {
+  const guide = fs.readFileSync(path.join(__dirname, "../panduan.html"), "utf8");
+  assert.ok(guide.includes("PANDUAN PENGGUNA V2"));
+  assert.ok(guide.includes("Kategori/subkategori"));
+  assert.ok(guide.includes("satu produk/SKU per simulasi"));
+  assert.ok(guide.includes("112 label tambahan"));
+  assert.ok(guide.includes("22 Desember 2026"));
+  assert.equal(guide.includes("Simpan beberapa profil toko"), false);
+  assert.equal(guide.includes("simulasi beberapa SKU dalam satu pesanan"), false);
+});
+
+test("build produksi menyertakan panduan V2 dan tidak menyertakan arsip kalkulator V1", () => {
+  const root = path.join(__dirname, "..");
+  const dist = path.join(root, "dist");
+  const buildScript = fs.readFileSync(path.join(root, "scripts/build.js"), "utf8");
+  assert.ok(buildScript.includes('"panduan.html"'));
+  assert.equal(fs.existsSync(path.join(dist, "panduan.html")), true);
+  assert.equal(fs.existsSync(path.join(dist, "legacy-calculator-v1.html")), false);
+});
+
+test("service worker menyimpan panduan V2 untuk akses offline", () => {
+  const sw = fs.readFileSync(path.join(__dirname, "../sw.js"), "utf8");
+  assert.ok(sw.includes('"./panduan.html"'));
+});
+
+test("materi penjualan dan pesan pembeli tidak menjanjikan fitur V1 yang tidak ada di V2", () => {
+  const root = path.join(__dirname, "..");
+  const sale = fs.readFileSync(path.join(root, "PAKET-PENJUALAN-LYNKID.md"), "utf8");
+  const message = fs.readFileSync(path.join(root, "PESAN-PENGIRIMAN-PEMBELI.txt"), "utf8");
+  for (const text of [sale, message]) {
+    assert.ok(text.includes("satu SKU") || text.includes("satu produk"));
+    assert.ok(text.includes("tautan publik") || text.includes("bersifat publik"));
+    assert.equal(text.includes("profil tersimpan permanen"), false);
+    assert.equal(text.includes("simulasi multi-SKU"), false);
+  }
+});
