@@ -96,7 +96,7 @@ test("Shopee preview models conditional Non-Star admin and first-50 order-fee ex
   assert.match(html, /id="shopeeCompletedBefore"/);
   assert.match(html, /id="shopeeAdminExemptionConfirmed"/);
   assert.match(html, /processFee=\(shopeeEligibility&&shopeeEligibility\.processFeeFree\)\?0:1250/);
-  assert.match(html, /adminFeeFree\)?0:baseRate\(\)/);
+  assert.match(html, /adminFeeFree\)\?0:baseRate\(\)/);
   assert.match(html, /Seller Centre/);
   assert.match(html, /Gratis untuk 50 pesanan selesai pertama/);
 });
