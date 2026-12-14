@@ -9,17 +9,13 @@ Status: referensi untuk pengembangan; **bukan tabel tarif lengkap untuk otomatis
 
 Syarat Layanan Shopee menampilkan rumus berdasarkan harga original produk dikurangi potongan/voucher penjual. Untuk Star/Star+ dan Non-Star, daftar persentase yang ditampilkan adalah 10,00%, 9,50%, 9,00%, 8,25%, 6,75%, 6,50%, 5,25%, 4,25%, dan 2,50%, bergantung pada kategori produk.
 
-Untuk Non-Star, ketentuan juga membedakan tanggal upload produk pertama:
-- Upload pertama sebelum 1 Agustus 2026: tabel resmi memuat kondisi jumlah pesanan selesai dan lamanya sejak upload pertama, termasuk tarif 0% pada kondisi yang disebutkan di dokumen.
-- Upload pertama setelah 1 Agustus 2026: tabel menyebut semua pesanan dikenakan persentase sesuai kategori.
+Untuk Non-Star, tabel pada Syarat Layanan yang berlaku saat pemeriksaan ini secara eksplisit menampilkan **“Semua pesanan”** pada kolom jumlah pesanan selesai. Tabel tersebut tidak menampilkan pembebasan berdasarkan tanggal upload produk pertama, hitungan 50 pesanan, atau masa enam bulan. Kalkulator karena itu menerapkan tarif kategori Non-Star untuk semua pesanan dan tidak lagi memodelkan pengecualian lama tersebut.
 
 **Catatan:** halaman syarat layanan menautkan tabel kategori/subkategori ke Seller Education Hub, tetapi tabel tersebut tidak terbaca melalui akses publik yang tersedia pada pemeriksaan ini. Jangan mengarang mapping kategori ke persentase.
 
 ### Biaya proses pesanan
 
-Syarat Layanan Shopee menyatakan biaya proses pesanan sebesar Rp1.250 per transaksi selesai, berlaku sejak 20 Juli 2025. Dokumen tersebut juga menyebut pembebasan biaya untuk 50 pesanan pertama seumur hidup bagi Penjual Non-Star yang meng-upload produk pertama sebelum 1 Agustus 2026, kecuali disepakati lain.
-
-Karena itu, nilai Rp1.250 tidak boleh selalu dipaksakan ke semua profil. Pengguna harus dapat memasukkan Rp0 atau nilai yang sesuai dengan status/kelayakan akunnya.
+Syarat Layanan Shopee menyatakan biaya proses pesanan sebesar Rp1.250 per transaksi selesai sejak 20 Juli 2025. Teks yang tersedia saat pemeriksaan ini tidak memuat pengecualian 50 pesanan pertama. Ketentuan menyebut “kecuali disepakati lain antara Shopee dan Penjual”, sehingga nominal berbeda hanya boleh digunakan bila memang ada kesepakatan atau ketentuan akun yang dapat dibuktikan. Kalkulator memakai default Rp1.250 dan tetap mengizinkan input manual sesuai dokumen akun.
 
 ### Gratis Ongkir XTRA
 
@@ -63,9 +59,9 @@ Persentase kategori dan aturan ukuran harus diambil dari tabel terbaru yang dapa
 
 | Komponen | Dasar / aturan dalam mesin | Yang harus diperiksa pengguna |
 |---|---|---|
-| Administrasi Non-Star / Star / Star+ | Tarif input manual × nilai produk setelah potongan/voucher penjual; pengecualian Non-Star dimodelkan berdasarkan first upload, order count sebelum pesanan, dan 6 bulan | Pilih tarif subkategori yang tepat dan centang konfirmasi Seller Centre |
+| Administrasi Non-Star / Star / Star+ | Tarif input manual × nilai produk setelah potongan/voucher penjual; Non-Star mengikuti tarif kategori untuk semua pesanan pada tabel Syarat Layanan yang diperiksa | Pilih tarif subkategori yang tepat dan centang konfirmasi Seller Centre |
 | Administrasi Shopee Mall | Tarif Mall dimasukkan manual | Jangan gunakan tarif Star/Star+ untuk Mall |
-| Biaya proses pesanan | Rp1.250 sekali per transaksi selesai | Pastikan tidak ada pengecualian akun |
+| Biaya proses pesanan | Rp1.250 per transaksi selesai | Gunakan nilai berbeda hanya bila ada kesepakatan atau instruksi akun yang dapat dibuktikan |
 | Biaya Pembayaran Mall | 1,8%, maksimal Rp50.000 per kuantitas produk | Nilai persentase dan cap dibuat dapat diubah pada pengembangan berikutnya bila ketentuan berubah |
 | Gratis Ongkir XTRA | Persentase kelas A–H × harga setelah potongan, cap per kuantitas dan tanggal efektif ukuran | Periksa kelas dan ukuran; tarif override disediakan karena tabel kelas/subkategori belum terbaca penuh |
 | Pre-order | 3% bila produk memenuhi kriteria | Centang hanya jika subkategori produk termasuk daftar berbayar |
@@ -81,7 +77,7 @@ Persentase kategori dan aturan ukuran harus diambil dari tabel terbaru yang dapa
 
 - Promo XTRA dan Promo XTRA+ dipilih salah satu; aplikasi menolak perhitungan jika keduanya dinyalakan sekaligus.
 - Status Shopee `Custom` tidak dihitung sebagai Non-Star. Gunakan status Shopee yang benar; jangan memaksa skema yang belum dikenali.
-- Tarif administrasi harus dikonfirmasi sudah dicek di Seller Centre. Nilai 0% hanya digunakan bila tarif akun memang 0% atau pengecualian resmi berlaku.
+- Tarif administrasi harus dikonfirmasi sudah dicek di Seller Centre. Nilai 0% hanya digunakan bila tarif akun memang 0% atau ada kesepakatan berbeda yang dapat dibuktikan; kalkulator tidak menerapkan pembebasan Non-Star berdasarkan first upload/50 pesanan.
 - Program Live, Video, SPayLater, affiliate dan Hemat Biaya Kirim tidak dipukul rata untuk semua pesanan. Pengguna harus memilih pesanan yang memenuhi syarat.
 - Nilai Promo XTRA/XTRA+, tarif kelas A–H XTRA, dan beberapa program layanan berasal dari kombinasi syarat resmi dan referensi sekunder; periksa kembali nominal aktual akun karena program dapat berubah.
 - Semua hasil adalah estimasi. Settlement/income details Shopee merupakan rujukan akhir.
@@ -109,7 +105,7 @@ Publikasi sekunder yang merangkum pemberitahuan Seller Education menyebut:
 - Rujukan sekunder untuk ringkasan program: https://risetika.com/rincian-biaya-admin-shopee/
 
 ### Pengamanan input dan profil
-- Tarif administrasi harus dicentang sudah diperiksa di Seller Centre sebelum perhitungan berjalan, kecuali mesin mengenali pengecualian Non-Star yang memenuhi syarat.
+- Tarif administrasi harus dicentang sudah diperiksa di Seller Centre sebelum perhitungan berjalan untuk semua status toko.
 - Kelas XTRA A–H dan ukuran biasa/khusus wajib dipilih secara eksplisit; tidak ada auto-pilihan A/ukuran biasa.
 - Tarif XTRA khusus akun dapat diisi sebagai override dan hasil menampilkan label override, berbeda dari tarif kelas standar.
 - Tarif/cap Promo XTRA dan XTRA+ dapat disesuaikan, disimpan pada profil toko, dan dimasukkan ke mesin hitung.
