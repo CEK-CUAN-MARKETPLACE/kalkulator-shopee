@@ -304,7 +304,7 @@ function renderFees(){
   eligHtml='<div class="grid"><label class="toggle"><input type="checkbox" id="ttFirst50"><span><b>Seller baru: 50 pesanan pertama</b><small>Rebate biaya proses diberikan di akhir bulan; pilih hanya bila masih memenuhi syarat.</small></span></label><div class="field"><label for="ttLogisticsService">Layanan pengiriman</label><select id="ttLogisticsService"><option value="">Pilih layanan</option>'+logServiceOptions+'</select></div><div class="field"><label for="ttLogisticsRoute">Rute pengiriman</label><select id="ttLogisticsRoute" disabled><option value="">Pilih rute</option></select></div><div class="field" id="ttWeightWrap"><label for="ttLogisticsWeight">Berat paket yang dikenakan</label><select id="ttLogisticsWeight" disabled><option value="">Pilih berat</option>'+weightOptions+'</select></div></div><div class="note warn">Biaya logistik dalam preview memakai rate card referensi publik untuk estimasi. Nilai settlement aktual mengikuti ukuran dan rute aktual dari penyedia logistik.</div><div class="note">Biaya proses dan komisi dinamis dikenakan pada pesanan yang berhasil dikirim. Komisi dinamis tetap dipungut bila pesanan berhasil dikirim lalu kemudian diretur/refund.</div>';
   optHtml+=makeToggle("optPreorder","Layanan Pre-order","3% dari harga item setelah diskon seller.")+
    makeToggle("optGrowthXtra","Growth Xtra","Regular sesuai tarif program; Super 2%, maksimum Rp20.000/item.")+
-   makeToggle("optLiveSpecial","Live Specials","2%, maksimum Rp20.000/SKU order; hanya untuk seller Growth Xtra.")+
+   '<div id="liveSpecialWrap" class="hidden">'+makeToggle("optLiveSpecial","Live Specials","2%, maksimum Rp20.000/SKU order; hanya untuk seller Growth Xtra.")+'</div>'+
    makeToggle("optAffiliate","Komisi Affiliate kreator","Rate ditentukan seller pada Open/Target Collaboration.");
   optHtml+='<div class="subfields" id="gxpFields" hidden><div class="grid"><div class="field"><label for="gxpType">Jenis Growth Xtra</label><select id="gxpType"><option value="Regular">Regular</option><option value="Super">Super</option></select></div><div class="field" id="gxpRateWrap"><label for="gxpRate">Tarif GXP Regular (%)</label><input id="gxpRate" type="number" min="0" max="100" step="0.1" placeholder="Sesuai program seller"></div></div><div class="hint">Super dikenakan 2% dengan batas Rp20.000 per produk. Regular mengikuti rate program pada akun Seller Center.</div></div>';
   optHtml+='<div class="subfields" id="affiliateFields" hidden><div class="field"><label for="affiliateRate">Komisi affiliate yang ditetapkan toko (%)</label><input id="affiliateRate" type="number" min="0" max="100" step="0.1" placeholder="Sesuai rencana affiliate Seller Center"><div class="hint">Tidak ada satu tarif default untuk semua toko.</div></div></div>';
@@ -362,6 +362,10 @@ function hookOptionals(){
    var map={optGox:"goxFields",optPreorder:"preorderFields",optAffiliate:"affiliateFields",optFbb:"fbbFields",optPayment:"paymentFields",optGrowthXtra:"gxpFields",optSAP:"sapFields",optPayLater:"payLaterFields",optCofunded:"cofundFields"};
    if(map[id]&&$(map[id]))$(map[id]).hidden=!$(id).checked;
    if(id==="optGrowthXtra"&&$("gxpFields"))$("gxpFields").hidden=!$(id).checked;
+   if(id==="optGrowthXtra"&&$("liveSpecialWrap")){
+    $("liveSpecialWrap").classList.toggle("hidden",!$(id).checked);
+    if(!$(id).checked&&$("optLiveSpecial"))$("optLiveSpecial").checked=false;
+   }
    applyEligibility();calculate();
   });
  });
@@ -403,7 +407,7 @@ function selectedFees(){
   if(toggleValue("optGox")){
    var goxRate,sp=$("goxSize")?$("goxSize").value:"standard";
    if(s==="Shopee Mall"){
-    goxRate=(new Date().toISOString().slice(0,10)>="2027-01-01")?(sp==="standard"?r.gox_new_standard_pct:r.gox_new_special_pct):(sp==="standard"?r.gox_old_standard_pct:r.gox_old_special_pct);
+    goxRate=(new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Jakarta"})>="2027-01-01")?(sp==="standard"?r.gox_new_standard_pct:r.gox_new_special_pct):(sp==="standard"?r.gox_old_standard_pct:r.gox_old_special_pct);
    }else{goxRate=sp==="standard"?r.gox_new_standard_pct:r.gox_new_special_pct;}
    addFee(fees,"Gratis Ongkir XTRA",goxRate,sp==="standard"?60000:80000,"item");
    if(goxRate===null||goxRate===undefined)missing=true;
