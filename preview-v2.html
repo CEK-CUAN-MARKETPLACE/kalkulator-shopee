@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10243a">
-<title>CEK CUAN MARKETPLACE — Preview V2</title>
+<meta name="description" content="Kalkulator potongan marketplace, pencarian kategori, biaya program, harga jual, dan profit seller.">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>CEK CUAN MARKETPLACE</title>
 <style>
 :root{--navy:#10243a;--navy2:#173755;--deep:#091827;--line:#38536d;--ink:#f3f7fb;--muted:#b9cad9;--gold:#f2bd52;--green:#42d59a;--red:#ff9d8d;--blue:#8fc9ff}
 *{box-sizing:border-box}
@@ -67,7 +69,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <main>
 <header>
  <div class="brand"><img class="logo" src="./assets/icon.svg" alt="Logo CEK CUAN"><div><div class="eyebrow">Seller Toolkit</div><b>CEK CUAN MARKETPLACE</b></div></div>
- <span class="badge">PREVIEW V2 · REVIEW ONLY</span>
+ <span class="badge">APLIKASI SELLER · VERSI 1.0</span>
 </header>
 <div class="eyebrow">Kalkulator potongan & harga jual</div>
 <h1>Hitung biaya toko dengan <span style="color:var(--gold)">lebih jelas.</span></h1>
@@ -146,7 +148,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
   <a href="https://seller.blibli.com/contract?parentCategoryCode=JE-1000056&tab=BASE" target="_blank" rel="noopener">Blibli Seller Contract</a>.
  </div>
 </section>
-<div class="footer">CEK CUAN MARKETPLACE · Preview V2 · Tidak mengubah aplikasi utama.</div>
+<div class="footer">CEK CUAN MARKETPLACE · Aplikasi web · Versi 1.0</div>
 </main>
 
 <script>
@@ -185,6 +187,11 @@ const pct=function(n){return Number(n||0).toLocaleString("id-ID",{maximumFractio
 const num=function(id){const x=parseFloat($(id)?.value);return Number.isFinite(x)?x:0};
 const val=function(id){return $(id)?.value??""};
 const checked=function(id){return !!$(id)?.checked};
+function localDateValue(){
+ const now=new Date();
+ const y=now.getFullYear(),m=String(now.getMonth()+1).padStart(2,"0"),d=String(now.getDate()).padStart(2,"0");
+ return y+"-"+m+"-"+d;
+}
 let DB=null,chosen=null,programStateByMarket={},activeMarketKey="Shopee";
 const statuses={
  "Shopee":["Non-Star","Star","Star+","Shopee Mall"],
@@ -678,7 +685,7 @@ async function boot(){
    console.warn("Official dynamic commission dataset unavailable; unresolved category rows require manual rate entry.",officialErr);
   }
   $("coverage").innerHTML="";
-  $("dateUsed").value=new Date().toISOString().slice(0,10);
+  $("dateUsed").value=localDateValue();
   activeMarketKey=val("market");
   readAllProductEvents();updateMarket();drawCoverage();
   $("categoryNote").textContent="Pilih kategori untuk mengambil tarif dari database.";
@@ -689,6 +696,13 @@ async function boot(){
  }
 }
 boot();
+if("serviceWorker" in navigator){
+ window.addEventListener("load",function(){
+  navigator.serviceWorker.register("./sw.js").catch(function(error){
+   console.warn("Pendaftaran mode offline tidak tersedia pada browser ini.",error);
+  });
+ });
+}
 </script>
 </body>
 </html>
