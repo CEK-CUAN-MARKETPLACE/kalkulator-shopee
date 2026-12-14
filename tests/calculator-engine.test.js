@@ -519,15 +519,17 @@ test("Live XTRA, Video XTRA, SPayLater, affiliate dan Hemat Biaya Kirim memakai 
   );
 });
 
-test("Pengecualian Non-Star tidak boleh aktif untuk tanggal transaksi sebelum produk pertama di-upload", () => {
-  const result = getShopeeExemptions({
-    sellerStatus: "Non-Star",
+test("tanggal upload pertama dan jumlah pesanan lama tidak membebaskan biaya Non-Star", () => {
+  const result = calculateShopeeAtPrice({
+    hpp: 10000, quantity: 1, sellerStatus: "Non-Star",
+    transactionDate: "2026-07-01",
     firstProductUploadDate: "2026-07-15",
     completedOrders: 10,
-    transactionDate: "2026-07-01"
-  });
-  assert.equal(result.withinSixMonths, false);
-  assert.equal(result.nonStarAdminExempt, false);
+    adminPercent: 9, adminRateConfirmed: true, orderFee: 1250,
+    xtraJoined: false, preorderEligible: false
+  }, 20000);
+  assert.equal(result.adminFee, 1800);
+  assert.equal(result.orderProcessingFee, 1250);
 });
 
 test("XTRA class dan ukuran harus dipilih secara eksplisit, tidak boleh default ke A/ukuran biasa", () => {
