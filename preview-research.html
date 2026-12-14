@@ -157,7 +157,7 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
 <script>
 (function(){
 "use strict";
-var db=null,market="Shopee",selected=null,required=[],optional=[],rateRows=[],accountFeeRate=null,calcReady=false;
+var db=null,market="Shopee",selected=null,required=[],optional=[],rateRows=[],accountFeeRate=null,calcReady=false,nonStarEligible=false;
 var $=function(id){return document.getElementById(id);};
 var currency=function(n){return "Rp"+Math.round(n||0).toLocaleString("id-ID");};
 var pct=function(n){return (Number(n)||0).toLocaleString("id-ID",{maximumFractionDigits:2})+"%";};
@@ -171,7 +171,7 @@ var statusSets={
  "Blibli":["Regular","Flagship"]
 };
 function setMarket(m){
- market=m;selected=null;required=[];optional=[];
+ market=m;selected=null;required=[];optional=[];nonStarEligible=false;
  document.querySelectorAll(".market").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-market")===m);});
  $("sellerStatus").innerHTML=statusSets[m].map(function(s){return '<option value="'+clean(s)+'">'+clean(s)+'</option>';}).join("");
  $("channelField").classList.toggle("hidden",m!=="Blibli");
@@ -272,12 +272,12 @@ function renderFees(){
  var s=$("sellerStatus").value,r=selected,rate=rowRate(r),q=Math.max(1,Math.floor(n("qty")||1));
  var reqHtml="",optHtml="",eligHtml="";
  if(market==="Shopee"){
-  var exemption=s==="Non-Star"&&$("nonStarExempt")&&$("nonStarExempt").checked;
+  var exemption=s==="Non-Star"&&nonStarEligible;
   reqHtml+=feeCard("Biaya administrasi",exemption?"Pembebasan Non-Star dikonfirmasi pada pilihan":"Tarif sesuai subkategori dan status toko",exemption?"Rp0":pct(rate));
   reqHtml+=feeCard("Biaya proses pesanan","Rp1.250 per pesanan selesai","Rp1.250");
   if(s==="Shopee Mall")reqHtml+=feeCard("Biaya pembayaran Shopee Mall","1,8%; maksimum Rp50.000 per kuantitas produk","1,8%");
   if(s==="Non-Star"){
-   eligHtml='<div class="note"><label class="toggle" style="border:0;background:transparent;padding:0"><input type="checkbox" id="nonStarExempt"><span><b>Akun saya masih memenuhi pembebasan Non-Star</b><small>Hanya jika produk pertama diunggah sebelum 1 Agustus 2026 dan belum melewati 50 pesanan selesai atau 180 hari. Pengecualian batal ketika ikut program Promo XTRA, Promo XTRA+, Live XTRA atau Video XTRA.</small></span></label></div>';
+   eligHtml='<div class="note"><label class="toggle" style="border:0;background:transparent;padding:0"><input type="checkbox" id="nonStarExempt" '+(nonStarEligible?"checked":"")+'><span><b>Akun saya masih memenuhi pembebasan Non-Star</b><small>Hanya jika produk pertama diunggah sebelum 1 Agustus 2026 dan belum melewati 50 pesanan selesai atau 180 hari. Pengecualian batal ketika ikut program Promo XTRA, Promo XTRA+, Live XTRA atau Video XTRA.</small></span></label></div>';
   }
   optHtml+=makeToggle("optGox","Gratis Ongkir XTRA","Tarif kategori otomatis; pilih ukuran produk.")+
    makeToggle("optPromo","Promo XTRA","4,5%; maksimum Rp60.000 per kuantitas.")+
@@ -349,13 +349,13 @@ function hookOptionals(){
   });
  });
  ["affiliateRate","goxSize","fbbSize","paymentType","preorderCategoryConfirmed","lazadaOver90"].forEach(function(id){if($(id))$(id).addEventListener("input",calculate);});
- if($("nonStarExempt"))$("nonStarExempt").addEventListener("change",function(){applyEligibility();calculate();});
+ if($("nonStarExempt"))$("nonStarExempt").addEventListener("change",function(){nonStarEligible=$("nonStarExempt").checked;applyEligibility();calculate();});
 }
 function applyEligibility(){
  if(market!=="Shopee"||$("sellerStatus").value!=="Non-Star"||!$("nonStarExempt"))return;
  var blocked=["optPromo","optPromoPlus","optLive","optVideo"].some(toggleValue);
  if(blocked&&$("nonStarExempt").checked){
-  $("nonStarExempt").checked=false;
+  $("nonStarExempt").checked=false;nonStarEligible=false;
   $("eligibilityArea").insertAdjacentHTML("beforeend",'<div class="note warn">Pembebasan Non-Star tidak bisa digunakan bersamaan dengan program Promo XTRA, Promo XTRA+, Live XTRA, atau Video XTRA.</div>');
  }
 }
@@ -526,7 +526,7 @@ function renderCoverage(){
 }
 function renderCategoryCount(){$("categoryCount").textContent=categoryCount().toLocaleString("id-ID")+" entri data";}
 document.querySelectorAll(".market").forEach(function(b){b.addEventListener("click",function(){setMarket(b.getAttribute("data-market"));});});
-$("sellerStatus").addEventListener("change",function(){if(selected)chooseCategory(selected);});
+$("sellerStatus").addEventListener("change",function(){nonStarEligible=false;if(selected)chooseCategory(selected);});
 $("channel").addEventListener("change",function(){if(selected)chooseCategory(selected);});
 $("categorySearch").addEventListener("input",searchCategories);
 $("categorySearch").addEventListener("focus",searchCategories);
