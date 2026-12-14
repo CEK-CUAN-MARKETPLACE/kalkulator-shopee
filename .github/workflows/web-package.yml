@@ -27,16 +27,10 @@ jobs:
       - name: Run automated tests
         run: npm test
 
-      - name: Create deploy-ready ZIP
-        run: |
-          cd dist
-          zip -r ../CEK-CUAN-MARKETPLACE-WEB-V1.0.0.zip .
-          cd ..
-
-      - name: Upload deploy-ready ZIP
+      - name: Upload deploy-ready website files
         uses: actions/upload-artifact@v4
         with:
           name: CEK-CUAN-MARKETPLACE-WEB-V1.0.0
-          path: CEK-CUAN-MARKETPLACE-WEB-V1.0.0.zip
+          path: dist/
           if-no-files-found: error
           retention-days: 30
