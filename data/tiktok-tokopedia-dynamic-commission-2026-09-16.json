@@ -1,0 +1,244 @@
+{
+  "metadata": {
+    "dataset_name": "CEK CUAN MARKETPLACE — Official Dynamic Commission Fee",
+    "version": "2026-12-14-verified-1",
+    "status": "official_source_verified",
+    "marketplace_scope": [
+      "TikTok Shop by Tokopedia",
+      "Tokopedia sellers integrated with TikTok Shop Seller Center"
+    ],
+    "source_title": "Dynamic Commission Fee",
+    "source_updated_date": "2026-09-16",
+    "verified_on": "2026-12-14",
+    "source_url": "https://seller-id.tokopedia.com/university/essay?knowledge_id=6385751723132688",
+    "coverage_count": 30,
+    "fee_rule": {
+      "formula": "(item_price - seller_discount) * dynamic_commission_percent",
+      "cap_idr_per_item": 60000,
+      "cap_scope": "per item",
+      "tax_inclusive": true,
+      "excludes_shipping_fee": true,
+      "excludes_platform_sponsored_discount": true,
+      "charged_on": "successfully delivered order",
+      "refund_after_delivery": "not refunded if an already-delivered order is later returned or refunded"
+    },
+    "implementation_notes": [
+      "Dynamic Commission Fee is separate from Platform Commission Fee, Mall Service Fee, and Order Processing Fee.",
+      "The fee cap is Rp60,000 per item, not per order.",
+      "Use the category Level 1 cluster supplied by Seller University; do not infer an exact L3 rate from a different marketplace.",
+      "The rate is an official public reference and must be checked again against the Seller Center for any later policy change."
+    ]
+  },
+  "rates": [
+    {
+      "category_l1_official": "Phones & Electronics",
+      "category_l1_local": "Telepon & Elektronik",
+      "dynamic_commission_percent": 3,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Computers & Office Equipment",
+      "category_l1_local": "Komputer & Peralatan Kantor",
+      "dynamic_commission_percent": 4,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Automotive & Motorcycle",
+      "category_l1_local": "Otomotif & Sepeda Motor",
+      "dynamic_commission_percent": 7.5,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Household Appliances",
+      "category_l1_local": "Peralatan Rumah Tangga",
+      "dynamic_commission_percent": 6,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Home Improvement",
+      "category_l1_local": "Perbaikan Rumah",
+      "dynamic_commission_percent": 7.5,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Food & Beverages",
+      "category_l1_local": "Makanan & Minuman",
+      "dynamic_commission_percent": 6.5,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Tools & Hardware",
+      "category_l1_local": "Perkakas & Perangkat Keras",
+      "dynamic_commission_percent": 7,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Health",
+      "category_l1_local": "Kesehatan",
+      "dynamic_commission_percent": 6.5,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Sports & Outdoor",
+      "category_l1_local": "Olahraga & Aktivitas Luar Ruangan",
+      "dynamic_commission_percent": 6.5,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Home Supplies",
+      "category_l1_local": "Perlengkapan Rumah Tangga",
+      "dynamic_commission_percent": 8,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Beauty & Personal Care",
+      "category_l1_local": "Kecantikan & Perawatan Pribadi",
+      "dynamic_commission_percent": 7,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Pet Supplies",
+      "category_l1_local": "Perlengkapan Hewan Peliharaan",
+      "dynamic_commission_percent": 8,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Toys & Hobbies",
+      "category_l1_local": "Mainan & Hobi",
+      "dynamic_commission_percent": 8,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Kitchenware",
+      "category_l1_local": "Peralatan Dapur",
+      "dynamic_commission_percent": 8,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Furniture",
+      "category_l1_local": "Furnitur",
+      "dynamic_commission_percent": 6.5,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Menswear & Underwear",
+      "category_l1_local": "Pakaian Pria & Pakaian Dalam",
+      "dynamic_commission_percent": 8,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Jewelry Accessories & Derivatives",
+      "category_l1_local": "Aksesoris Perhiasan & Turunannya",
+      "dynamic_commission_percent": 4.5,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Fashion Accessories",
+      "category_l1_local": "Aksesoris Fesyen",
+      "dynamic_commission_percent": 7.5,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Luggage & Bags",
+      "category_l1_local": "Koper & Tas",
+      "dynamic_commission_percent": 8,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Baby & Maternity",
+      "category_l1_local": "Bayi & Ibu Hamil",
+      "dynamic_commission_percent": 7,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Shoes",
+      "category_l1_local": "Sepatu",
+      "dynamic_commission_percent": 8,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Bookings & Vouchers",
+      "category_l1_local": "Pemesanan & Voucher",
+      "dynamic_commission_percent": 6,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Womenswear & Underwear",
+      "category_l1_local": "Pakaian Wanita & Pakaian Dalam",
+      "dynamic_commission_percent": 8,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Textiles & Soft Furnishings",
+      "category_l1_local": "Tekstil & Perabot Rumah Tangga",
+      "dynamic_commission_percent": 8,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Books, Magazines & Audio",
+      "category_l1_local": "Buku, Majalah & Audio",
+      "dynamic_commission_percent": 8,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Collectibles",
+      "category_l1_local": "Barang Koleksi",
+      "dynamic_commission_percent": 8,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Muslim Fashion",
+      "category_l1_local": "Busana Muslim",
+      "dynamic_commission_percent": 8,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Kids' Fashion",
+      "category_l1_local": "Busana Anak-Anak",
+      "dynamic_commission_percent": 7.5,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Virtual Products",
+      "category_l1_local": "Produk Virtual",
+      "dynamic_commission_percent": 6,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    },
+    {
+      "category_l1_official": "Office Equipment and Supplies",
+      "category_l1_local": "Peralatan dan Perlengkapan Kantor",
+      "dynamic_commission_percent": 8,
+      "cap_idr_per_item": 60000,
+      "tax_inclusive": true
+    }
+  ]
+}
