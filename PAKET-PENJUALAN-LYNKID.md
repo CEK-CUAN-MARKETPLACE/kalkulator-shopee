@@ -23,7 +23,8 @@ Sering bingung menentukan harga jual karena potongan marketplace berbeda-beda?
 ✅ Tarif referensi terisi otomatis jika data tersedia dan masih berlaku. Kategori atau periode yang belum terverifikasi meminta input tarif manual.  
 ✅ Atur komponen program, affiliate, logistik, biaya tambahan, dan pajak sesuai kondisi akun.  
 ✅ Hitung rekomendasi harga jual berdasarkan HPP, diskon penjual, kuantitas SKU, target profit, dan pembulatan.  
-✅ Lihat rincian biaya, uang bersih masuk, serta profit operasional per pesanan.
+✅ Lihat rincian biaya, uang bersih masuk, serta profit operasional per pesanan.  
+✅ Gunakan mode Harga Jual untuk rekomendasi harga satu SKU atau mode Simulasi Pesanan untuk merangkum beberapa SKU dalam satu pesanan.
 
 ### Apa yang didapat pembeli?
 
@@ -58,7 +59,7 @@ Sering bingung menentukan harga jual karena potongan marketplace berbeda-beda?
 
 Aplikasi ini merupakan alat bantu simulasi dan bukan aplikasi resmi Shopee, TikTok Shop, Tokopedia, Lazada, atau Blibli. Tarif dapat berubah dan bisa berbeda menurut kategori, status, kontrak, program, dan akun. Pengguna wajib memeriksa tarif melalui Seller Centre/Seller Center, kontrak, atau rincian settlement.
 
-Aplikasi menghitung **satu produk/SKU per simulasi**. Kuantitas berarti jumlah unit SKU yang sama dalam satu pesanan; belum ada simulasi gabungan beberapa SKU.
+**Ada dua mode perhitungan:** mode Harga Jual menghitung satu SKU dan memberi rekomendasi harga berdasarkan target profit; mode Simulasi Pesanan dapat menggabungkan beberapa SKU. Pada mode Simulasi Pesanan, harga jual dan tarif persentase setiap SKU diisi oleh pengguna, lalu biaya proses tingkat pesanan dialokasikan proporsional. Mode ini belum mencari harga jual optimal otomatis untuk seluruh SKU sekaligus.
 
 Versi saat ini **belum memiliki login, kode aktivasi, lisensi per pembeli, atau pembatasan akses**. Tautan bersifat publik dan dapat dibuka siapa pun yang memilikinya. Jangan menjanjikan akses eksklusif atau proteksi lisensi per pembeli sebelum sistem tersebut benar-benar tersedia.
 
@@ -88,7 +89,7 @@ Gunakan isi file `PESAN-PENGIRIMAN-PEMBELI.txt`. Pastikan tautan aplikasi dan pa
 - Unggah cover produk 1:1 dengan mockup V2.
 - Coba tautan aplikasi dan panduan melalui mode incognito.
 - Pastikan pesan pengiriman menyertakan kedua tautan dan cara mulai pakai yang benar.
-- Jangan menulis “tarif otomatis update”, “semua marketplace full otomatis”, “simulasi multi-SKU”, “profil tersimpan permanen”, atau “kode aktivasi”.
+- Jangan menulis “tarif otomatis update” atau “semua marketplace full otomatis”. Jelaskan bahwa simulasi beberapa SKU tersedia tetapi harga jual dan tarif persentase tiap SKU perlu diisi manual. Jangan mengklaim “profil tersimpan permanen” atau “kode aktivasi”.
 - Jangan mengklaim akses eksklusif/lifetime per pembeli selama URL publik belum dilindungi lisensi atau autentikasi.
 - Terbitkan produk hanya setelah URL Netlify final sudah aktif, semua tes manual selesai, harga sudah ditetapkan, dan alur pembelian/pengiriman diuji dari sisi calon pembeli.
 
