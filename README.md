@@ -44,6 +44,7 @@ GitHub Actions menjalankan build dan tes otomatis ketika ada perubahan di branch
 - Pembagian biaya proses pesanan secara proporsional berdasarkan nilai bersih produk.
 - Profil tarif toko lokal di browser/perangkat dengan status khusus per marketplace (Shopee, TikTok Shop, Tokopedia, Lazada, Blibli).
 - Peringatan jika tanggal pemeriksaan tarif lebih dari 30 hari.
+- Pagar tanggal efektif untuk perubahan tarif TikTok Shop/Tokopedia mulai 22 Desember 2026: transaksi pasca-tanggal tersebut menolak perhitungan sampai tarif baru dari Seller Center dikonfirmasi pada profil.
 - Fondasi PWA: manifest, ikon, dan service worker dengan cache offline.
 
 ## Batasan sebelum dijual
@@ -71,7 +72,7 @@ Mesin Shopee sudah memisahkan biaya administrasi Non-Star untuk semua pesanan, b
 
 **Penting:** nilai tabel kategori/subkategori lengkap tidak diisi otomatis. Tarif administrasi harus dikonfirmasi manual; program yang bersifat per pesanan hanya dihitung jika pengguna menandai pesanan yang benar-benar memenuhi syarat. Nilai Promo XTRA/XTRA+, Live/Video, dan Hemat Biaya Kirim bisa berbeda menurut akun atau ketentuan aktif dan perlu diverifikasi.
 
-QA otomatis terbaru pada branch ini: build dan 67 tes lulus. Ini belum menggantikan QA browser/HP, pengujian PWA/offline, atau pencocokan settlement transaksi riil.
+QA otomatis terbaru pada branch ini: build dan 74 tes lulus. Pagar tarif TikTok Shop/Tokopedia mulai 22 Desember 2026 wajib dikonfirmasi melalui tanggal transaksi, tanggal berlaku/pemeriksaan, sumber, dan checkbox profil. Ini belum menggantikan QA browser/HP, pengujian PWA/offline, atau pencocokan settlement transaksi riil.
 
 
 ### Detail penting mesin Shopee
