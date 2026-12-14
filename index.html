@@ -14,6 +14,9 @@ body{margin:0;background:linear-gradient(155deg,#0c1e30,#07111d 68%);color:var(-
 main{max-width:1040px;margin:auto;padding:22px 16px 48px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
 .brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;object-fit:contain}
+.headerActions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.guideLink{display:inline-flex;align-items:center;justify-content:center;border:1px solid #56748e;border-radius:999px;padding:7px 11px;color:#edf5fc;background:#16324b;font-size:11px;font-weight:800;text-decoration:none}
+.guideLink:hover,.guideLink:focus{border-color:var(--gold);color:var(--gold);outline:none}
 .eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:900;color:var(--gold)}
 .brand b{font-size:15px;letter-spacing:.02em}.badge{border:1px solid #718aa2;border-radius:999px;padding:6px 10px;font-size:10px;color:#dbe9f5;background:#1b354d}
 h1{font-size:clamp(27px,4vw,39px);line-height:1.12;letter-spacing:-.04em;margin:8px 0 10px}
@@ -69,7 +72,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <main>
 <header>
  <div class="brand"><img class="logo" src="./assets/icon.svg" alt="Logo CEK CUAN"><div><div class="eyebrow">Seller Toolkit</div><b>CEK CUAN MARKETPLACE</b></div></div>
- <span class="badge">APLIKASI SELLER · VERSI 1.0</span>
+ <div class="headerActions"><a class="guideLink" href="./panduan.html">Panduan Pengguna ↗</a><span class="badge">APLIKASI SELLER · VERSI 1.0</span></div>
 </header>
 <div class="eyebrow">Kalkulator potongan & harga jual</div>
 <h1>Hitung biaya toko dengan <span style="color:var(--gold)">lebih jelas.</span></h1>
@@ -510,8 +513,24 @@ function getAffiliate(){
  return {rate:commission,vatRate:vatRate};
 }
 function rateNumber(s){const n=Number(s);return Number.isFinite(n)&&n>=0&&n<100?n:null;}
-function collectIssues(){
+function collectNumericInputIssues(){
  const issues=[];
+ document.querySelectorAll('input[type="number"]').forEach(function(field){
+  if(field.disabled)return;
+  const raw=String(field.value??"").trim();
+  if(raw==="")return;
+  const value=Number(raw);
+  const label=(field.labels&&field.labels.length?field.labels[0].textContent.trim():field.id)||"Angka";
+  if(!Number.isFinite(value)){issues.push(label+" harus berupa angka yang valid.");return;}
+  const minimum=field.getAttribute("min"),maximum=field.getAttribute("max");
+  if(minimum!==null&&minimum!==""&&value<Number(minimum))issues.push(label+" tidak boleh kurang dari "+minimum+".");
+  if(maximum!==null&&maximum!==""&&value>Number(maximum))issues.push(label+" tidak boleh lebih dari "+maximum+".");
+ });
+ return issues;
+}
+function collectIssues(){
+ const issues=collectNumericInputIssues();
+ if(!val("dateUsed")||!/^\\d{4}-\\d{2}-\\d{2}$/.test(val("dateUsed")))issues.push("Tanggal transaksi wajib diisi dengan tanggal yang valid.");
  if(!chosen)issues.push("Pilih kategori produk.");
  if(chosen&&baseRate()===null)issues.push("Isi tarif komisi/admin dari Seller Center.");
  const m=val("market");
@@ -613,7 +632,12 @@ function calculate(){
  const hpp=num("hpp"),qty=Math.floor(num("qty")),target=hpp*qty*num("target")/100,step=Math.max(1,num("rounding"));
  let low=0,high=Math.max(hpp+num("discount")+5000,10000),guard=0;
  while(feeBreakdown(high).profit<target&&guard<50){high*=2;guard++;}
- if(guard>=50){$("calcNote").textContent="Total tarif terlalu besar atau belum valid. Periksa input biaya.";return;}
+ if(guard>=50){
+  $("suggestedPrice").textContent="—";$("profit").textContent="—";$("cashNet").textContent="—";
+  $("feeRows").innerHTML="<tr><td>Perlu periksa total biaya</td><td>—</td></tr>";
+  $("calcNote").className="note bad";$("calcNote").textContent="Total tarif terlalu besar atau belum valid. Periksa input biaya.";
+  return;
+ }
  for(let i=0;i<100;i++){const mid=(low+high)/2;if(feeBreakdown(mid).profit>=target)high=mid;else low=mid;}
  const price=Math.ceil(high/step)*step,res=feeBreakdown(price);
  $("suggestedPrice").textContent=money(price);
