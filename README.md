@@ -1,90 +1,58 @@
 # CEK CUAN MARKETPLACE
 
-Kalkulator potongan marketplace, harga jual, dan profit seller.
+Kalkulator biaya marketplace, harga jual, dan profit seller. **Aplikasi utama menggunakan desain dan alur Preview V2 yang sudah direview.**
 
-## Branch pengembangan
+## Aplikasi online
 
-Urutan antarmuka aplikasi: 01 Pengaturan Toko → 02 Data Produk → 03 Biaya Marketplace → 04 Hasil Perhitungan → 05 Simulasi Pesanan.\n\nGunakan branch `ce-cuan-marketplace-redesign` untuk deployment awal. Branch `main` masih menyimpan versi lama dan tidak perlu diubah sampai versi baru lolos QA dan disetujui.
+- Halaman utama: https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/
+- Alias URL lama Preview V2: https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/preview-v2.html
 
-## Deploy gratis ke Netlify
+Kedua URL menampilkan aplikasi V2 yang sama. Halaman kalkulator lama disimpan sebagai arsip pengembangan dan tidak dimasukkan ke paket produksi.
 
-**Kode sudah siap untuk Netlify, tetapi project Netlify belum dibuat karena membutuhkan otorisasi akun Netlify milik pemilik repository.**
+## Apa yang tersedia di aplikasi V2
 
-1. Buka https://app.netlify.com/start dan masuk menggunakan akun Netlify.
-2. Pilih **Add new project** → **Import an existing project**.
-3. Pilih GitHub dan izinkan Netlify mengakses repository ini.
-4. Pilih repository `ridwanpangestu0706-prog/kalkulator-shopee`.
-5. Pilih `ce-cuan-marketplace-redesign` sebagai **production branch**. Ini membuat website baru terpisah dari situs GitHub Pages lama.
-6. Netlify akan membaca `netlify.toml`. Konfigurasi yang disiapkan:
-   - Build command: `npm run build && npm test`
-   - Publish directory: `dist`
-   - Node version: `22`
-7. Klik **Deploy**. Setelah berhasil, buka **Domain management** dan ubah nama site menjadi `cekcuanmarketplace` jika nama tersebut tersedia. Alamat akhirnya menjadi `https://cekcuanmarketplace.netlify.app` hanya apabila slug itu tersedia.
+- Pilih marketplace dan status toko.
+- Cari kategori/subkategori melalui database.
+- Isi tarif otomatis jika referensi tersedia dan masih berlaku; kategori/tarif yang belum terverifikasi wajib diisi manual dari Seller Center.
+- Pengaturan program, affiliate, logistik, dan pajak terpisah.
+- Kalkulasi harga jual untuk mencapai target profit.
+- Rincian uang masuk, biaya seller, potongan pajak, dan profit.
+- PWA dengan ikon, manifest, serta cache database untuk penggunaan offline setelah aset berhasil tersimpan.
 
-Panduan resmi: https://docs.netlify.com/start/quickstarts/deploy-from-repository/
+## Isi paket produksi
 
-## Build dan tes lokal
+Build menyalin halaman V2, panduan, manifest, service worker, ikon, dan empat file database yang dipakai aplikasi:
+1. `marketplace-fees-2026-11-25.json`
+2. `data/shopee-supplemental-categories-secondary-2026-12-14.json`
+3. `data/tiktok-tokopedia-platform-commission-official-2026-05-18.json`
+4. `data/tiktok-tokopedia-dynamic-commission-2026-09-16.json`
 
-Memerlukan Node.js 22 atau lebih baru.
+Jalankan dengan Node.js 22 atau lebih baru:
 
 ```bash
 npm run build
 npm test
 ```
 
-Build menghasilkan folder `dist` yang hanya berisi file web aplikasi. File audit dan source tes tidak ikut diterbitkan.
+Hasil publikasi ada di folder `dist/`. Tes memeriksa halaman V2, kesamaan halaman utama dengan alias V2, keberadaan seluruh database, serta konfigurasi cache PWA.
 
-GitHub Actions menjalankan build dan tes otomatis ketika ada perubahan di branch pengembangan maupun pull request ke `main`.
+## Status tarif dan batas akurasi
 
-## Fitur di branch pengembangan
+- Shopee: tarif dasar pada 312 baris database adalah referensi sekunder, bukan tabel resmi. Tambahan 112 label hanya untuk pencarian dan tidak mengisi tarif otomatis. Cocokkan angka dengan Seller Centre.
+- TikTok Shop/Tokopedia: 1.105 baris tarif dasar berasal dari PDF Seller University untuk periode 18 Mei–21 Desember 2026. Tarif baru yang diumumkan mulai 22 Desember 2026 perlu diperiksa dan dimasukkan dari Seller Center. Komisi Dinamis tersedia pada dataset 30 kelompok yang diperiksa 16 September 2026; perubahan periode baru tetap harus diverifikasi.
+- Lazada: tarif kategori wajib dimasukkan manual dari Seller Center karena data tarif yang dapat diverifikasi belum lengkap untuk periode berjalan.
+- Blibli: tarif kategori/channel yang tersedia masih perlu dicocokkan dengan kontrak akun. Biaya tambahan dapat berbeda antar seller.
+- Logistik, program opsional, affiliate, biaya akun, dan potongan pajak harus sesuai status serta settlement masing-masing toko. Kalkulator adalah alat estimasi, bukan pengganti laporan settlement marketplace.
 
-- Kalkulator harga jual rekomendasi untuk produk dengan kuantitas pesanan.
-- Biaya proses dikenakan sekali per pesanan dalam kalkulator satu produk.
-- Simulasi profit pesanan multi-SKU.
-- Pembagian biaya proses pesanan secara proporsional berdasarkan nilai bersih produk.
-- Profil tarif toko lokal di browser/perangkat dengan status khusus per marketplace (Shopee, TikTok Shop, Tokopedia, Lazada, Blibli).
-- Peringatan jika tanggal pemeriksaan tarif lebih dari 30 hari.
-- Fondasi PWA: manifest, ikon, dan service worker dengan cache offline.
+## Status produk untuk dijual
 
-## Batasan sebelum dijual
+Aplikasi V2 sudah menjadi halaman utama publik dan database ikut dalam paket build. Namun, **mekanisme pembayaran, lisensi lifetime, aktivasi kode pembeli, dan pembatasan akses belum dibuat**. Saat ini URL bersifat publik dan siapa pun yang memiliki link dapat membukanya. Jangan menjualnya sebagai produk berlisensi/akses eksklusif sebelum sistem distribusi dan lisensi ditentukan.
 
-- Tarif kategori/subkategori Shopee dan komponen seller-specific tetap perlu dikonfirmasi atau diisi manual dari Seller Centre; belum ada sinkronisasi tarif resmi otomatis. Label field dan pilihan status menyesuaikan marketplace.
-- Perhitungan multi-produk menghitung profit dari harga jual yang dimasukkan, belum mencari harga jual optimal untuk semua SKU sekaligus.
-- Batas maksimum biaya per kategori/produk dan seluruh aturan program khusus belum dimodelkan.
-- PWA, mode offline, serta tampilan di browser dan perangkat nyata masih perlu diuji.
-- Deployment dan ketersediaan alamat Netlify belum dikonfirmasi sampai project dihubungkan melalui akun pemilik.
+Pengujian build dan tes otomatis tidak menggantikan QA manual pada HP/browser, pengujian PWA offline, serta pencocokan hasil terhadap beberapa settlement toko nyata.
 
+## Referensi pengembangan
 
-## Catatan paket gratis dan publikasi
-
-Netlify Free adalah US$0/selamanya dan mendukung proyek publik, dengan batas 300 credits/bulan. Jika batas tercapai, site dijeda hingga siklus berikutnya; paket Free memiliki hard limit dan tidak menimbulkan tagihan melewati batas. Subdomain bawaan `.netlify.app` dapat digunakan tanpa membeli domain. Jangan memilih Upgrade, paket berbayar, atau domain custom berbayar jika ingin tetap Rp0.
-
-Referensi: https://www.netlify.com/pricing/ dan https://docs.netlify.com/manage/security/secure-access-to-sites/project-visibility/
-
-
-Riset lengkap status seller dan struktur biaya tiap marketplace ada di [RISET-PROFIL-DAN-BIAYA-MARKETPLACE.md](./RISET-PROFIL-DAN-BIAYA-MARKETPLACE.md). Mesin hitung belum menerapkan seluruh basis hitung khusus, batas maksimum, dan biaya logistik semua marketplace; hasil tetap simulasi sampai modul biaya per platform selesai.
-
-
-## Cakupan kalkulator Shopee saat ini
-
-Mesin Shopee sudah memisahkan biaya administrasi Non-Star untuk semua pesanan, biaya proses per transaksi selesai, biaya Mall, Gratis Ongkir XTRA, Pre-order, Promo XTRA/XTRA+, Live/Video XTRA, SPayLater, affiliate/AMS, Hemat Biaya Kirim, dan biaya manual. Lihat `REFERENSI-TARIF-SHOPEE.md` untuk aturan, batas sumber tarif, dan hal yang tetap harus dicocokkan di Seller Centre.
-
-**Penting:** nilai tabel kategori/subkategori lengkap tidak diisi otomatis. Tarif administrasi harus dikonfirmasi manual; program yang bersifat per pesanan hanya dihitung jika pengguna menandai pesanan yang benar-benar memenuhi syarat. Nilai Promo XTRA/XTRA+, Live/Video, dan Hemat Biaya Kirim bisa berbeda menurut akun atau ketentuan aktif dan perlu diverifikasi.
-
-QA otomatis terbaru pada branch ini: build dan 67 tes lulus. Ini belum menggantikan QA browser/HP, pengujian PWA/offline, atau pencocokan settlement transaksi riil.
-
-
-### Detail penting mesin Shopee
-
-- Tarif administrasi tetap dimasukkan manual per subkategori dan memerlukan konfirmasi Seller Centre.
-- Mall payment fee 1,8% dengan cap Rp50.000/unit dipisahkan dari administrasi.
-- Gratis Ongkir XTRA menggunakan tanggal transaksi, tipe ukuran, kelas A–H, batas per kuantitas, dan opsi override tarif akun.
-- Promo XTRA/XTRA+ bisa disesuaikan tarif dan cap akun; hanya satu program dapat aktif pada satu waktu.
-- Live/Video, SPayLater, affiliate/AMS dan Hemat Biaya Kirim hanya dihitung saat pesanan memenuhi syarat dan nilai akun sudah diisi.
-- Pre-order 3% adalah estimasi untuk kategori yang memenuhi syarat; basis hitung harus dicocokkan dengan Seller Centre.
-- Nilai kelas XTRA A–H serta beberapa program Live/Video berasal dari referensi yang perlu dikonfirmasi di Seller Centre. Aplikasi tidak menjanjikan tarif universal yang selalu terbaru.
-
-
-### Affiliate / AMS
-
-Dasar komisi AMS adalah Nilai Pembelian Selesai Bersih: nilai pembelian selesai dikurangi diskon, ongkir, voucher, dan pengurang lain seperti Koin Shopee. Komisi penjual belum termasuk PPN. Di kalkulator, pengurang tambahan per pesanan dan tarif PPN dapat diedit, lalu hasil komisi dan PPN ditampilkan terpisah. Nilai PPN awal 11% adalah referensi efektif dan harus dicocokkan dengan invoice/bukti pungut akun.
+- [Riset profil dan biaya marketplace](./RISET-PROFIL-DAN-BIAYA-MARKETPLACE.md)
+- [Referensi tarif Shopee](./REFERENSI-TARIF-SHOPEE.md)
+- [Audit teknis](./AUDIT-TEKNIS.md)
+- [Panduan pengguna](./panduan.html)
