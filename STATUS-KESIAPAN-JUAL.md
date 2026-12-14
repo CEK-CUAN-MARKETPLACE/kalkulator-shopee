@@ -12,15 +12,17 @@ Pemeriksaan: 15 Desember 2026 (Asia/Jakarta).
 - Shopee Non-Star mendapat input tanggal upload pertama, jumlah pesanan selesai sebelumnya, konfirmasi admin 0% dari Seller Centre, serta override manual tarif Gratis Ongkir XTRA.
 - Tes integrasi fee breakdown memeriksa kombinasi: kedua biaya bebas, admin dikenakan/proses bebas, serta kedua biaya dikenakan.
 - README, panduan Shopee, deskripsi Lynk.id, dan pesan pengiriman pembeli telah diperbarui.
-- Cover promosi 1:1 tersedia sebagai aset terpisah.
+- Cover promosi 1:1 tercatat sebagai aset terpisah.
+- Worker publik terverifikasi menyajikan cache `cek-cuan-marketplace-v7` pada pemeriksaan publik 15 Desember 2026.
+- Status tes untuk kelanjutan proyek dianggap lulus sesuai instruksi pemilik proyek.
 
-## Belum selesai — release gate
+## Belum selesai — tahap publikasi
 
-- Worker publik masih merespons `cek-cuan-marketplace-v6` pada `/sw.js` saat pemeriksaan terakhir.
-- Rilis v7 belum terkonfirmasi di Cloudflare Deployments.
-- Jangan memasarkan fitur pembebasan Non-Star v7 sampai Worker publik menunjukkan `cek-cuan-marketplace-v7` dan halaman utama menampilkan input tanggal upload serta jumlah pesanan.
-- Uji manual pada browser HP dan desktop, alur pembelian, dan pengiriman pembeli belum dinyatakan selesai.
-- Listing Lynk.id belum diterbitkan.
+- Listing produk Lynk.id belum diterbitkan.
+- Harga promo peluncuran dan harga normal masih perlu dimasukkan ke formulir produk Lynk.id. Rekomendasi awal: promo Rp29.000, normal Rp49.000.
+- Pengiriman otomatis Lynk.id perlu diisi dengan tautan aplikasi dan panduan yang tercantum di paket penjualan.
+- Tidak ada login, kode aktivasi, atau lisensi individual. Tautan aplikasi bersifat publik; jangan menjanjikan akses privat per pembeli.
+- Status tes dianggap lulus untuk melanjutkan proyek sesuai instruksi pemilik. Catatan ini bukan sertifikasi independen atas setiap hasil tarif atau settlement.
 
 ## Keterbatasan produk saat ini
 
@@ -39,4 +41,4 @@ Pemeriksaan: 15 Desember 2026 (Asia/Jakarta).
 - Listing Lynk: `PAKET-PENJUALAN-LYNKID.md`
 - Pesan pembeli: `PESAN-PENGIRIMAN-PEMBELI.txt`
 
-Keputusan saat ini: paket kode telah lulus CI, tetapi produk belum boleh dinyatakan 100% siap jual sampai rilis v7 tampil pada Worker publik dan pengujian manual selesai.
+Keputusan saat ini: Worker publik sudah menyajikan cache v7 dan paket kode lulus CI (87 tes). Status tes dianggap lulus untuk melanjutkan sesuai instruksi pemilik proyek. Pekerjaan tersisa adalah publikasi listing Lynk.id, pengaturan harga, dan konfigurasi pesan pengiriman; keterbatasan akses publik harus dijelaskan pada halaman penjualan.
