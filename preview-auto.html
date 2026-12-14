@@ -181,15 +181,31 @@ function at(price,rate){
 }
 function calculate(){
  if(!chosen||activeRate(chosen)===null||activeRate(chosen)===undefined){clearOut();return;}
- const rate=activeRate(chosen),hpp=n("hpp"),discount=n("discount"),target=hpp*n("target")/100,step=Math.max(1,n("rounding"));
- let p=Math.max(hpp-discount+target,0);
- for(let k=0;k<80;k++){const c=at(p,rate);const next=(hpp-discount+target+c.process+c.mall+c.transaction)/(1-rate/100);if(Math.abs(next-p)<.01){p=next;break;}p=next;}
- p=roundUp(p,step);const c=at(p,rate);const q=Math.max(1,n("qty")),net=p-c.total;
- $("price").textContent=rp(p);$("profit").textContent=rp(net-(hpp-discount));
- $("rate").textContent=pc(rate+(c.transaction?1.82:0));$("fixed").textContent=rp(c.process);
- $("admin").textContent=rp(c.admin);$("mall").textContent=rp(c.mall);$("mallRow").hidden=c.mall<=0;
- $("transaction").textContent=rp(c.transaction);$("transRow").hidden=c.transaction<=0;$("process").textContent=rp(c.process);$("net").textContent=rp(net);
- $("calcNote").textContent="Hasil ini memakai tarif kategori yang dipilih. Program opsional (Gratis Ongkir XTRA, Promo XTRA, Affiliate, Growth Xtra, dan layanan khusus) belum dihitung bila syarat atau tarif spesifik akun belum tersedia.";
+ const rate=activeRate(chosen),hpp=n("hpp"),discount=n("discount"),target=hpp*n("target")/100,step=Math.max(1,n("rounding")),qty=Math.max(1,Math.floor(n("qty")||1));
+ const targetPerUnit=hpp-discount+target;
+ let p=Math.max(targetPerUnit,0);
+ // Solve iteratively so percentage fees, caps, and one-per-order fixed fees are handled correctly.
+ for(let k=0;k<100;k++){
+  const c=at(p,rate);
+  const next=targetPerUnit+c.admin+c.mall+c.transaction+c.process/qty;
+  if(Math.abs(next-p)<0.001){p=next;break;}
+  p=next;
+ }
+ p=roundUp(p,step);
+ const c=at(p,rate);
+ const grossOrder=p*qty;
+ const adminOrder=c.admin*qty,mallOrder=c.mall*qty,transactionOrder=c.transaction*qty;
+ const netOrder=(p-c.admin-c.mall-c.transaction)*qty-c.process;
+ const profitOrder=netOrder-(hpp-discount)*qty;
+ $("price").textContent=rp(p);
+ $("profit").textContent=rp(profitOrder);
+ $("rate").textContent=pc(rate+(c.transaction?1.82:0)+(c.mall?1.8:0));
+ $("fixed").textContent=rp(c.process);
+ $("admin").textContent=rp(adminOrder);
+ $("mall").textContent=rp(mallOrder);$("mallRow").hidden=mallOrder<=0;
+ $("transaction").textContent=rp(transactionOrder);$("transRow").hidden=transactionOrder<=0;
+ $("process").textContent=rp(c.process);$("net").textContent=rp(netOrder);
+ $("calcNote").textContent="Harga jual ditampilkan per unit; uang bersih dan profit dihitung untuk "+qty+" unit dalam satu pesanan, termasuk biaya tetap satu kali per pesanan.";
 }
 function clearOut(){
  ["price","profit","rate","fixed","admin","mall","transaction","process","net"].forEach(id=>$(id).textContent="—");
