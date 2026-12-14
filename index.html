@@ -106,6 +106,11 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
 <div class="section-tag">03 — Biaya marketplace</div>
 <h2 id="feeCardHeading">Biaya marketplace</h2>
 <div class="fields" id="genericFeeFields">
+ <div class="field full" id="marketplaceTransactionDateField">
+  <label for="marketplaceTransactionDate">Tanggal transaksi yang dihitung</label>
+  <input id="marketplaceTransactionDate" type="date">
+  <p class="hint">Tanggal ini menentukan periode biaya. Untuk TikTok Shop/Tokopedia mulai 22 Desember 2026, tarif periode baru wajib diperiksa dan dimasukkan dari Seller Center.</p>
+ </div>
  <div class="field"><label for="admin">Biaya administrasi / komisi (%)</label><input id="admin" type="number" min="0" max="99.99" step="0.1" value="0"></div>
  <div class="field"><label for="shipping">Biaya layanan / gratis ongkir (%)</label><input id="shipping" type="number" min="0" max="99.99" step="0.1" value="0"></div>
  <div class="field"><label for="promo">Biaya promo / program (%)</label><input id="promo" type="number" min="0" max="99.99" step="0.1" value="0"></div>
@@ -314,7 +319,7 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 0;borde
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const ids=['capital','quantity','discount','target','rounding','admin','shipping','promo','other','orderFee'];
+const ids=['capital','quantity','discount','target','rounding','admin','shipping','promo','other','orderFee','marketplaceTransactionDate'];
 const money=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
 const pct=n=>n.toLocaleString('id-ID',{maximumFractionDigits:2})+'%';
 let current=null;
@@ -324,6 +329,9 @@ function localDateValue(){
  const now=new Date();
  const y=now.getFullYear(),m=String(now.getMonth()+1).padStart(2,'0'),d=String(now.getDate()).padStart(2,'0');
  return y+'-'+m+'-'+d;
+}
+if($('marketplaceTransactionDate')&&!$('marketplaceTransactionDate').value){
+ $('marketplaceTransactionDate').value=localDateValue();
 }
 function updateShopeeXtraRateInfo(){
  const info=$('shopeeXtraRateInfo');
@@ -480,6 +488,18 @@ function calculate(){
     :'Target profit belum tercapai. Periksa input.'
    )+(notes.length?' '+notes.join(' '):'')+' Komponen program lain hanya masuk jika nominalnya diisi.';
   }else{
+   let scheduleCheck={required:false};
+   if(platform==='TikTok Shop'||platform==='Tokopedia'){
+    const confirmKey=platform==='TikTok Shop'?'tiktokNewScheduleConfirmed':'tokopediaNewScheduleConfirmed';
+    scheduleCheck=window.CekCuanCalculator.validateMarketplaceFeeSchedule({
+     platform,
+     transactionDate:$('marketplaceTransactionDate').value,
+     newScheduleConfirmed:Boolean($('extra-'+confirmKey)?.checked),
+     rateEffectiveDate:$('profileEffectiveDate').value,
+     rateCheckedDate:$('profileCheckedDate').value,
+     rateSource:$('profileSource').value
+    });
+   }
    const generic=window.CekCuanCalculator.calculateSingleProduct({
     hpp:value('capital'),
     quantity:value('quantity'),
@@ -514,7 +534,7 @@ function calculate(){
    $('status').textContent=(result.targetAchieved
     ?'Target profit tercapai berdasarkan tarif yang dimasukkan.'
     :'Target profit belum tercapai. Periksa input.'
-   )+discountWarning;
+   )+discountWarning+(scheduleCheck.required?' Tarif periode 22 Desember 2026 sudah ditandai telah diperbarui dari Seller Center.':'');
   }
   copyPriceButton.disabled=false;
   copySummaryButton.disabled=false;
@@ -756,8 +776,9 @@ function setupProfiles(){
     ['Mall','Mall'],
     ['Custom','Status khusus / lainnya']
    ],
-   note:'TikTok Shop Indonesia dan Tokopedia terhubung dalam Seller Center dengan struktur biaya inti yang sama. Komponen meliputi Komisi Platform per subkategori, Komisi Dinamis (3–8%, maksimum Rp60.000/item berdasarkan ketentuan yang diumumkan untuk periode ini), biaya pemrosesan Rp1.250 per pesanan terkirim, dan biaya layanan logistik. Mall juga memiliki Mall Service Fee 1,8% dengan batas Rp50.000/produk. Growth Xtra dan Pre-order 3% merupakan komponen terpisah. Tarif komisi Platform, Komisi Dinamis, serta diskon komisi diberitahukan akan berubah mulai 22 Desember 2026; cek tarif aktual sebelum tanggal itu dan sesudahnya.',
+   note:'TikTok Shop Indonesia dan Tokopedia terhubung dalam Seller Center dengan struktur biaya inti yang sama. Komponen meliputi Komisi Platform per subkategori, Komisi Dinamis, biaya pemrosesan Rp1.250 per pesanan terkirim, dan biaya layanan logistik. Mall juga memiliki Mall Service Fee 1,8% dengan batas Rp50.000/produk. Growth Xtra dan Pre-order merupakan komponen terpisah. Penyesuaian Komisi Platform, Komisi Dinamis, dan Diskon Komisi Platform mulai 22 Desember 2026; tarif barunya belum dapat diisi berdasarkan tabel publik. Untuk transaksi tanggal tersebut atau sesudahnya, masukkan tarif terbaru dari Seller Center, isi tanggal berlaku/pemeriksaan dan sumber tarif, lalu centang konfirmasi di bawah.',
    fields:[
+    {key:'tiktokNewScheduleConfirmed',label:'Saya sudah memperbarui Komisi Platform (setelah diskon akun), Komisi Dinamis, dan Diskon Komisi Platform sesuai Seller Center untuk periode 22 Desember 2026 atau sesudahnya',type:'checkbox',full:true},
     {key:'tiktokGMVMax',label:'Toko menggunakan GMV Max / iklan yang memperoleh pengurangan komisi platform',type:'checkbox'},
     {key:'tiktokGrowthXtra',label:'Status program Growth Xtra',type:'select',options:[['Tidak ikut','Tidak ikut'],['Growth Xtra','Growth Xtra'],['Growth Xtra — perlu cek level','Growth Xtra — cek detail level di Seller Center']]},
     {key:'tiktokPreorder',label:'Menjual produk Pre-order (biaya layanan dapat berlaku)',type:'checkbox'},
@@ -771,8 +792,9 @@ function setupProfiles(){
     ['Mall','Mall'],
     ['Custom','Status khusus / akun belum terintegrasi']
    ],
-   note:'Untuk akun Tokopedia yang sudah terintegrasi dengan TikTok Shop, tipe penjual dan struktur biaya inti mengikuti skema Marketplace (Non-Mall) atau Mall yang sama di Seller Center. Status lama seperti Regular Merchant / Power Merchant jangan dipakai otomatis untuk semua akun; bila akun belum terintegrasi atau masih menampilkan skema lama, gunakan Custom dan salin tarif dari Seller Center akun tersebut. Mall Service Fee: 1,8%, maksimum Rp50.000/produk. Biaya pemrosesan Rp1.250/pesanan terkirim dan layanan logistik merupakan biaya terpisah. Tiga komponen komisi dijadwalkan berubah 22 Desember 2026.',
+   note:'Untuk akun Tokopedia yang sudah terintegrasi dengan TikTok Shop, tipe penjual dan struktur biaya inti mengikuti skema Marketplace (Non-Mall) atau Mall yang sama di Seller Center. Status lama seperti Regular Merchant / Power Merchant jangan dipakai otomatis untuk semua akun; bila akun belum terintegrasi atau masih menampilkan skema lama, gunakan Custom dan salin tarif dari Seller Center akun tersebut. Mall Service Fee 1,8%, maksimum Rp50.000/produk; biaya pemrosesan Rp1.250/pesanan terkirim dan layanan logistik merupakan biaya terpisah. Komisi Platform, Komisi Dinamis, dan Diskon Komisi Platform disesuaikan mulai 22 Desember 2026; tarif barunya belum dapat diisi berdasarkan tabel publik. Untuk transaksi pada tanggal itu atau sesudahnya, masukkan tarif Seller Center, tanggal berlaku/pemeriksaan dan sumber tarif, lalu centang konfirmasi di bawah.',
    fields:[
+    {key:'tokopediaNewScheduleConfirmed',label:'Saya sudah memperbarui Komisi Platform (setelah diskon akun), Komisi Dinamis, dan Diskon Komisi Platform sesuai Seller Center untuk periode 22 Desember 2026 atau sesudahnya',type:'checkbox',full:true},
     {key:'tokopediaIntegration',label:'Status integrasi akun Tokopedia',type:'select',options:[['Terintegrasi dengan TikTok Shop Seller Center','Terintegrasi dengan TikTok Shop Seller Center'],['Belum terintegrasi / masih skema lama','Belum terintegrasi / masih skema lama'],['Tidak tahu — perlu cek Seller Center','Tidak tahu — perlu cek Seller Center']],full:true},
     {key:'tokopediaGMVMax',label:'Menggunakan GMV Max / pengurangan komisi platform',type:'checkbox'},
     {key:'tokopediaGrowthXtra',label:'Status program Growth Xtra',type:'select',options:[['Tidak ikut','Tidak ikut'],['Growth Xtra','Growth Xtra'],['Perlu cek level di Seller Center','Perlu cek level di Seller Center']]},
