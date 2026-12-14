@@ -1,0 +1,150 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const root = path.join(__dirname, "..");
+const read = (relativePath) => fs.readFileSync(path.join(root, relativePath), "utf8");
+const readJson = (relativePath) => JSON.parse(read(relativePath));
+const page = read("index.html");
+const script = [...page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
+  .map(match => match[1])
+  .filter(source => source.trim().length > 0)
+  .join("\n");
+
+const requiredDataFiles = [
+  "marketplace-fees-2026-11-25.json",
+  "data/shopee-supplemental-categories-secondary-2026-12-14.json",
+  "data/tiktok-tokopedia-platform-commission-official-2026-05-18.json",
+  "data/tiktok-tokopedia-dynamic-commission-2026-09-16.json"
+];
+
+test("halaman utama adalah produk V2 yang sama dengan URL V2 lama, bukan halaman kalkulator lama", () => {
+  assert.equal(page, read("preview-v2.html"));
+  assert.match(page, /<title>CEK CUAN MARKETPLACE<\/title>/);
+  assert.match(page, /APLIKASI SELLER · VERSI 1\.0/);
+  assert.doesNotMatch(page, /PREVIEW V2|REVIEW ONLY|Tidak mengubah aplikasi utama/);
+});
+
+test("skrip kalkulator V2 memiliki sintaks JavaScript valid", () => {
+  assert.ok(script.length > 10000, "Logika kalkulator utama harus ada di halaman produk");
+  new vm.Script(script);
+});
+
+test("halaman V2 memuat database kategori yang digunakan saat boot", () => {
+  for (const file of requiredDataFiles) {
+    assert.ok(page.includes("./" + file), "Referensi database hilang: " + file);
+    assert.ok(fs.existsSync(path.join(root, file)), "File database tidak ada: " + file);
+    assert.doesNotThrow(() => readJson(file), "JSON harus valid: " + file);
+  }
+});
+
+test("database Shopee utama tetap diberi status sumber sekunder, tidak diklaim resmi", () => {
+  const data = readJson("marketplace-fees-2026-11-25.json");
+  assert.equal(data.metadata.status, "secondary_reference_snapshot");
+  assert.equal(data.shopee.length, 312);
+  assert.equal(data.metadata.counts.shopee, 312);
+});
+
+test("112 kategori tambahan Shopee hanya untuk pencarian dan wajib tarif manual", () => {
+  const data = readJson("data/shopee-supplemental-categories-secondary-2026-12-14.json");
+  assert.equal(data.rows.length, 112);
+  for (const row of data.rows) {
+    assert.equal(row.autoFillAllowed, false);
+    assert.equal(row.manualRateRequired, true);
+    assert.equal(row.adminPercent, null);
+    assert.equal(row.mallAdminPercent, null);
+  }
+});
+
+test("tabel komisi Platform resmi memiliki 1.105 baris dan tidak melampaui masa berlakunya", () => {
+  const data = readJson("data/tiktok-tokopedia-platform-commission-official-2026-05-18.json");
+  assert.equal(data.rows.length, 1105);
+  assert.equal(data.metadata.categoryRowCount, 1105);
+  assert.equal(data.metadata.platformCommissionEffectiveFrom, "2026-05-18");
+  assert.equal(data.metadata.platformCommissionScheduleValidThrough, "2026-12-21");
+  assert.equal(data.metadata.announcedNextChangeDate, "2026-12-22");
+  assert.ok(data.metadata.scenarioColumnSchema.status.includes("manual header interpretation required"));
+  for (const row of data.rows) {
+    assert.ok(Number.isFinite(row.marketplaceCommissionPercent));
+    assert.ok(Number.isFinite(row.mallCommissionPercent));
+    assert.equal(row.platformCommissionEffectiveUntil, "2026-12-21");
+  }
+});
+
+test("komisi Dinamis resmi memiliki 30 kelompok dengan batas Rp60.000 per item", () => {
+  const data = readJson("data/tiktok-tokopedia-dynamic-commission-2026-09-16.json");
+  assert.equal(data.rates.length, 30);
+  assert.equal(data.metadata.coverage_count, 30);
+  assert.ok(data.rates.every(row => row.cap_idr_per_item === 60000));
+  assert.ok(data.rates.every(row => Number.isFinite(row.dynamic_commission_percent)));
+});
+
+test("V2 menolak penggunaan tarif TikTok/Tokopedia lama mulai 22 Desember 2026", () => {
+  assert.ok(script.includes('function dateRateExpired()'));
+  assert.ok(script.includes('d>="2026-12-22"'));
+  assert.ok(script.includes("Tarif lama tidak dipakai setelah 21 Desember 2026"));
+  assert.ok(script.includes("Isi Komisi Platform, Komisi Dinamis, dan batas dinamis sesuai tarif baru Seller Center"));
+});
+
+test("V2 meminta tarif manual untuk Lazada dan kategori yang belum memiliki tarif pasti", () => {
+  assert.ok(script.includes('return m==="Lazada"||dateRateExpired()||automaticRate(r)===null'));
+  assert.ok(script.includes("Isi tarif baru dari Seller Center"));
+  assert.ok(script.includes("Isi manual dari kontrak atau Seller Center"));
+});
+
+test("perhitungan memisahkan komisi Platform, Komisi Dinamis, logistik, dan pajak", () => {
+  assert.ok(script.includes('add("Komisi Platform"'));
+  assert.ok(script.includes('add("Komisi Dinamis"'));
+  assert.ok(script.includes('add("Biaya layanan logistik"'));
+  assert.ok(script.includes('const taxOn=checked("pph22On")'));
+  assert.ok(script.includes("operatingProfit=sales-feeTotal-(hpp*qty)"));
+});
+
+test("perhitungan Shopee V2 memisahkan admin, XTRA, promo, Live, pre-order, dan biaya pesanan", () => {
+  for (const component of [
+    "Biaya administrasi",
+    "Biaya Pembayaran Mall",
+    "Gratis Ongkir XTRA",
+    "Promo XTRA",
+    "Promo XTRA+",
+    "Shopee Live XTRA",
+    "Layanan Pre-order",
+    "Biaya proses pesanan"
+  ]) assert.ok(script.includes(component), "Komponen Shopee hilang: " + component);
+});
+
+test("halaman produk mendaftar manifest dan service worker, serta menggunakan tanggal lokal perangkat", () => {
+  assert.ok(page.includes('rel="manifest" href="./manifest.webmanifest"'));
+  assert.ok(page.includes('navigator.serviceWorker.register("./sw.js")'));
+  assert.ok(script.includes("function localDateValue()"));
+  assert.ok(script.includes("value=localDateValue()"));
+  assert.equal(script.includes("new Date().toISOString().slice(0,10)"), false);
+});
+
+test("service worker menyimpan seluruh database V2 untuk penggunaan offline", () => {
+  const worker = read("sw.js");
+  new vm.Script(worker);
+  assert.match(worker, /cek-cuan-marketplace-v5/);
+  for (const file of requiredDataFiles) assert.ok(worker.includes('"./' + file + '"'));
+});
+
+test("build menyalin halaman V2 dan semua database yang dibutuhkan ke dist", () => {
+  for (const file of requiredDataFiles.concat(["data/fee-database-status-2026-12-14.json", "index.html", "preview-v2.html", "manifest.webmanifest", "sw.js", "assets/icon.svg"])) {
+    assert.ok(fs.existsSync(path.join(root, "dist", file)), "File belum masuk paket dist: " + file);
+  }
+  assert.equal(read("dist/index.html"), page);
+  for (const file of requiredDataFiles.concat(["data/fee-database-status-2026-12-14.json"])) assert.doesNotThrow(() => readJson("dist/" + file));
+});
+
+test("metadata database menjelaskan produksi V2 tanpa menyatakan seluruh tarif sudah terverifikasi", () => {
+  const status = readJson("data/fee-database-status-2026-12-14.json");
+  assert.equal(status.production_touched, true);
+  assert.equal(status.environment, "production-web-v1");
+  assert.match(status.marketplaces.Shopee.status, /secondary estimates/);
+  assert.match(status.marketplaces.Lazada.status, /partial/);
+  assert.match(status.marketplaces.Blibli.status, /pending/);
+});
