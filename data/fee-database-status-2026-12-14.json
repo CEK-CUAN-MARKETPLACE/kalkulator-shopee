@@ -1,23 +1,30 @@
 {
-  "dataset_version": "2026-12-14-review-2",
-  "environment": "preview-only",
+  "dataset_version": "2026-12-14-review-3",
+  "environment": "development-preview-only",
   "production_touched": false,
   "marketplaces": {
     "Shopee": {
       "category_subcategory_count_publicly_listed": 356,
       "category_rows_imported": 0,
-      "status": "source-found; data-import-pending",
-      "notes": "Do not present sample or incomplete category mappings as full coverage.",
+      "status": "partial category coverage; official Seller Centre mapping remains unverified",
+      "notes": "The 356 figure is the public widget inventory of product-type choices, not a confirmed count of unique fee-rate rows. Existing 312 rows include grouped product-type labels and overlapping category/subcategory paths. 112 additional category names are available in preview as search-only supplemental references from a secondary source. They have null auto-fill rates and always require a Seller Centre rate to be entered. Do not claim complete Shopee coverage or auto-fill any supplemental rate until verified from an official source.",
       "sources": [
         "https://help.shopee.co.id/portal/4/article/71187",
         "https://help.shopee.co.id/portal/4/article/71196-1",
         "https://kalkulatorku.com/biaya-marketplace/shopee"
-      ]
+      ],
+      "category_rate_rows_in_main_dataset": 312,
+      "unique_category_subcategory_paths_in_main_dataset": 276,
+      "supplemental_search_only_rows": 112,
+      "supplemental_status": "imported into preview category search; manual tariff input required",
+      "supplemental_source": "https://takarlaba.com/tarif/shopee",
+      "supplemental_dataset_path": "data/shopee-supplemental-categories-secondary-2026-12-14.json",
+      "public_widget_product_type_inventory": 356
     },
     "TikTok Shop and Tokopedia": {
       "category_subcategory_count_official_document": 1105,
-      "category_rows_imported": 0,
-      "status": "official-file-found; data-import-pending",
+      "category_rows_imported": 1105,
+      "status": "official 1,105-row category schedule extracted and loaded into preview",
       "upcoming_change_date": "2026-12-22",
       "sources": [
         "https://seller-id.tokopedia.com/university/essay?knowledge_id=5411650459305729",
@@ -25,7 +32,7 @@
       ],
       "dynamic_commission_fee": {
         "category_l1_rows_imported": 30,
-        "status": "official public Seller University rate table extracted and verified",
+        "status": "official public Seller University rate table extracted and connected in preview",
         "source_title": "Dynamic Commission Fee",
         "source_updated_date": "2026-09-16",
         "verified_on": "2026-12-14",
@@ -47,7 +54,18 @@
         "published_schedule_from": "2026-05-18",
         "source_article": "https://seller-id.tokopedia.com/university/essay?knowledge_id=5411650459305729",
         "notes": "Platform commission formula excludes shipping and platform-sponsored discounts; uses item price less seller discount. Savings depend on GMV Max and Growth Xtra eligibility. An announced change is scheduled for 2026-12-22."
-      }
+      },
+      "official_platform_commission_schedule": {
+        "source": "https://seller-id.tokopedia.com/university/essay?knowledge_id=5411650459305729",
+        "source_document": "TikTok Shop & Tokopedia - Platform Commission Fee Savings from 18th May 2026.pdf",
+        "dataset_path": "data/tiktok-tokopedia-platform-commission-official-2026-05-18.json",
+        "rows": 1105,
+        "effective_from": "2026-05-18",
+        "valid_through": "2026-12-21",
+        "next_announced_change": "2026-12-22",
+        "notes": "Default Marketplace and Mall rates are imported from the official PDF. Five savings/final-rate scenarios are retained as positional columns only and are not auto-selected. Existing legacy secondary rates had one mismatch: Baby & Maternity > Formula Milk & Baby Food > Beverages Marketplace was 5.75% in the secondary snapshot, while the official PDF states 5.25%; the official rate is used."
+      },
+      "preview_integration": "preview-v2.html loads the official 1,105-row schedule and the separate official 30-category Dynamic Commission Fee table. GMV Max/Growth Xtra fee savings remain manual."
     },
     "Lazada": {
       "category_rows_imported": 0,
@@ -69,5 +87,5 @@
       "source": "https://seller.blibli.com/contract?parentCategoryCode=JE-1000056&tab=BASE"
     }
   },
-  "implementation_rule": "A rate may be auto-filled only when the exact marketplace, seller status, channel (when applicable), full category path, effective date, and source are present and verified."
+  "implementation_rule": "A rate may be auto-filled only when the exact marketplace, seller status, full category path, effective date and source are present and verified. Secondary Shopee supplement rows remain search-only with null default rates. TikTok/Tokopedia commission scenarios are not auto-selected; seller eligibility must be confirmed in Seller Centre."
 }
