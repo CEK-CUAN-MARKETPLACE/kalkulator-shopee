@@ -216,7 +216,7 @@ function evaluateShopeeEligibility() {
   ];
   const source = helperNames.map(name => extractFunction(page, name)).join("\n");
   const context = {};
-  vm.runInNewContext(source + "\\n;globalThis.eligibilityForTest = getShopeeNonStarEligibility; globalThis.addMonthsForTest = addCalendarMonthsISO;", context);
+  vm.runInNewContext(source + ";globalThis.eligibilityForTest = getShopeeNonStarEligibility; globalThis.addMonthsForTest = addCalendarMonthsISO;", context);
   return context;
 }
 
