@@ -20,8 +20,8 @@ PENTING:
 - Tarif Shopee dalam database kategori adalah referensi sekunder; label tambahan hanya untuk pencarian dan wajib diisi manual.
 - Dataset tarif TikTok Shop/Tokopedia berlaku untuk periode 18 Mei–21 Desember 2026. Tarif mulai 22 Desember 2026 harus diperiksa dan dimasukkan dari Seller Center.
 - Lazada memakai tarif kategori manual. Blibli perlu dicocokkan dengan channel dan kontrak akun.
-- Tersedia simulasi produk dan pesanan; periksa penjelasan panduan untuk memahami cakupan tiap mode.
+- Mode harga jual utama menghitung satu SKU per simulasi. Mode pesanan juga tersedia untuk menyusun beberapa SKU dalam satu pesanan; periksa penjelasan panduan untuk memahami cakupan masing-masing mode.
 - Input diproses di browser; profil toko tersimpan lokal dan tidak tersinkron antarperangkat.
-- Versi saat ini tidak memiliki login, kode aktivasi, atau pembatasan lisensi pembeli. Tautan aplikasi dapat dibuka oleh siapa pun yang memilikinya.
+- Versi saat ini tidak memiliki login, kode aktivasi, atau pembatasan lisensi pembeli. Tautan aplikasi bersifat publik dan dapat dibuka oleh siapa pun yang memilikinya.
 
 Terima kasih telah menggunakan CEK CUAN MARKETPLACE. Semoga harga makin terukur dan profit makin terjaga! 💙
