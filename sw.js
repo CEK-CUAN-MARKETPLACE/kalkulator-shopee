@@ -1,4 +1,4 @@
-const CACHE_NAME = "cek-cuan-marketplace-v6";
+const CACHE_NAME = "cek-cuan-marketplace-v7";
 const APP_SHELL = [
   "./",
   "./index.html",
