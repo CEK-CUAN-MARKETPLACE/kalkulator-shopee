@@ -301,15 +301,13 @@ function renderFees(){
   optHtml+='<div class="subfields" id="affiliateFields" hidden><div class="field"><label for="affiliateRate">Komisi affiliate yang ditetapkan toko (%)</label><input id="affiliateRate" type="number" min="0" max="100" step="0.1" placeholder="Sesuai Seller Center"><div class="hint">Tarif ini berbeda tiap rencana affiliate dan akun.</div></div></div>';
   eligHtml='<div class="note warn">Pengurangan komisi GMV Max dan Growth Xtra bergantung pada kampanye aktif serta rasio belanja iklan toko. Lampiran resmi yang memuat seluruh tarif final belum berhasil diekstrak, sehingga pengurangan belum dihitung di preview ini.</div><div class="note">Biaya logistik bergantung pada layanan, rute, dan berat paket. Data ongkir belum masuk ke database kalkulator ini.</div>';
  }else if(market==="Lazada"){
-  reqHtml+=feeCard("Biaya transaksi","1,82% menurut ringkasan biaya Marketplace","1,82%");
-  reqHtml+=feeCard("Biaya proses pesanan","Rp1.250 per pesanan untuk toko berusia lebih dari 90 hari","Rp1.250");
-  reqHtml+=feeCard("Komisi kategori","Tabel terbaru pasca 7 Desember belum tersedia sebagai tarif subkategori","Belum pasti");
-  optHtml+=makeToggle("lazadaOver90","Toko sudah bergabung lebih dari 90 hari","Biaya proses Rp1.250 per pesanan mulai berlaku setelah 90 hari.")+
-   makeToggle("optGox","Free Shipping Max","Tarif kategori 1,5–11%; tarif persis pasca pembaruan perlu data terbaru.")+
-   makeToggle("optVoucher","Voucher Max","Tarif / cap tergantung program dan akun.")+
-   makeToggle("optAffiliate","Affiliate Lazada","Komisi dasar platform dan bonus seller perlu dipisah.");
+  reqHtml+=feeCard("Komisi kategori Marketplace","Tarif resmi per 43 kategori, termasuk PPN; beberapa kategori berupa rentang sehingga belum dapat dipakai untuk harga pasti","Tabel kategori");
+  reqHtml+=feeCard("Biaya proses pesanan","Rp1.250 per pesanan; berlaku untuk toko berusia lebih dari 90 hari","Bersyarat");
+  reqHtml+=feeCard("Voucher Campaign","Ditanggung Lazada; seller tidak dikenai biaya","Rp0");
+  optHtml+=makeToggle("optGox","Free Shipping Max","Rentang biaya 1,5–11%; maksimum Rp60.000/produk. Tarif persis kategori belum terverifikasi.")+
+   makeToggle("optAffiliate","Affiliate Lazada","Program/bonus affiliate bersifat khusus akun; tidak ada tarif universal seller.");
   optHtml+='<div class="subfields" id="affiliateFields" hidden><div class="field"><label for="affiliateRate">Bonus komisi seller (%)</label><input id="affiliateRate" type="number" min="0" max="100" step="0.1" placeholder="Jika toko memberikan bonus"></div></div>';
-  eligHtml='<div class="note warn">Database Lazada belum cukup untuk menentukan komisi kategori tepat dan tarif Free Shipping Max terbaru. Kalkulasi harga jual otomatis ditahan agar tidak memakai angka tebak.</div>';
+  eligHtml='<div class="note"><label class="toggle" style="border:0;background:transparent;padding:0"><input type="checkbox" id="lazadaOver90"><span><b>Toko sudah bergabung lebih dari 90 hari</b><small>Konfirmasi dari tanggal pendaftaran Seller Center. Biaya proses Rp1.250/order baru berlaku setelah 90 hari.</small></span></label></div><div class="note warn">Tarif komisi resmi yang tersedia saat ini berupa rentang pada 43 kategori induk. Tabel subkategori rinci terbaru pasca pembaruan Free Shipping Max belum tersedia, sehingga kalkulator tidak menghasilkan harga jual palsu.</div>';
  }else{
   var ch=$("channel").value;
   if(ch==="Instore"){
@@ -412,9 +410,8 @@ function selectedFees(){
  }else if(market==="Lazada"){
   missing=true;
   fixed=toggleValue("lazadaOver90")?1250:0;
-  if(toggleValue("optGox"))notes.push("Free Shipping Max dipilih, tetapi tarif pasti kategori dan ukuran produk belum tersedia.");
-  if(toggleValue("optVoucher"))notes.push("Voucher Max dipilih, tetapi tarif final akun dan ketentuan cap belum diverifikasi.");
-  notes.push("Tarif komisi tepat dan Free Shipping Max setelah pembaruan 7 Desember belum tersedia sebagai tarif subkategori.");
+  if(toggleValue("optGox"))notes.push("Free Shipping Max dipilih: tarif persis kategori pasca pembaruan 7 Desember belum tersedia.");
+  notes.push("Komisi per 43 kategori berupa rentang; tarif tepat subkategori dan LazMall belum diperoleh.");
  }else{
   var channel=$("channel").value,cat=r.category;
   if(channel==="Instore")addFee(fees,"Margin dasar Instore",r.instore,null,"item");
