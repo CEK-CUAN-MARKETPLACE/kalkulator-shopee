@@ -67,11 +67,11 @@ Riset lengkap status seller dan struktur biaya tiap marketplace ada di [RISET-PR
 
 ## Cakupan kalkulator Shopee saat ini
 
-Mesin Shopee sudah memisahkan biaya administrasi, pengecualian Non-Star, proses per transaksi, biaya Mall, Gratis Ongkir XTRA, Pre-order, Promo XTRA/XTRA+, Live/Video XTRA, SPayLater, affiliate/AMS, Hemat Biaya Kirim, dan biaya manual. Lihat `REFERENSI-TARIF-SHOPEE.md` untuk aturan, batas sumber tarif, dan hal yang tetap harus dicocokkan di Seller Centre.
+Mesin Shopee sudah memisahkan biaya administrasi Non-Star untuk semua pesanan, biaya proses per transaksi selesai, biaya Mall, Gratis Ongkir XTRA, Pre-order, Promo XTRA/XTRA+, Live/Video XTRA, SPayLater, affiliate/AMS, Hemat Biaya Kirim, dan biaya manual. Lihat `REFERENSI-TARIF-SHOPEE.md` untuk aturan, batas sumber tarif, dan hal yang tetap harus dicocokkan di Seller Centre.
 
 **Penting:** nilai tabel kategori/subkategori lengkap tidak diisi otomatis. Tarif administrasi harus dikonfirmasi manual; program yang bersifat per pesanan hanya dihitung jika pengguna menandai pesanan yang benar-benar memenuhi syarat. Nilai Promo XTRA/XTRA+, Live/Video, dan Hemat Biaya Kirim bisa berbeda menurut akun atau ketentuan aktif dan perlu diverifikasi.
 
-QA otomatis terbaru yang tercatat: build dan 57 tes lulus. Ini belum menggantikan QA browser/HP, pengujian PWA/offline, atau pencocokan settlement transaksi riil.
+QA otomatis terbaru pada branch ini: build dan 67 tes lulus. Ini belum menggantikan QA browser/HP, pengujian PWA/offline, atau pencocokan settlement transaksi riil.
 
 
 ### Detail penting mesin Shopee
