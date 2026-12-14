@@ -69,8 +69,11 @@ Input dihitung di browser. Tidak ada sinkronisasi profil antarperangkat. Hasil m
 - **Judul:** CEK CUAN MARKETPLACE — Kalkulator Potongan & Profit Seller
 - **Deskripsi:** Tempel bagian “Deskripsi siap tempel di Lynk.id” beserta fitur dan informasi penting di atas.
 - **Cover:** gunakan visual 1:1, dominan navy #10243A, biru #245B9E, aksen emas #E5A83B, hijau profit #20A36B. Headline: “HITUNG HARGA JUAL & PROFIT”; subheadline: “Kalkulator Potongan Marketplace”. Tampilkan mockup **aplikasi V2**; jangan menampilkan klaim tarif otomatis menyeluruh.
-- **Tautan produk digital utama:** https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/panduan.html
-- **Tautan aplikasi:** https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/
+- **Tautan produk digital utama:** masukkan URL Panduan V2 dari domain Netlify setelah deploy berhasil.
+- **Tautan aplikasi:** masukkan URL aplikasi V2 dari domain Netlify setelah deploy berhasil.
+- **Jangan gunakan GitHub Pages sebagai tautan penjualan komersial.** URL GitHub Pages yang ada hanya preview teknis sementara.
+- **Hosting yang ditetapkan:** Netlify Free ($0/bulan, 300 credits/bulan, hard limit; situs dapat dijeda jika kredit habis). Tidak ada auto-recharge pada paket Free. Panduan deploy ada di `DEPLOY-NETLIFY.md`.
+- **Paket Lynk.id:** pilih Basic/Free (Rp0/bulan), bukan Pro. Pricing resmi saat diperiksa 15 Desember 2026 mencantumkan biaya transaksi Basic 5% dan biaya penarikan Rp5.000. Periksa ulang harga dan ketentuan sebelum listing diterbitkan: https://check-status.lynk.id/pricing
 - **Harga:** isi harga jual dan harga promo yang diputuskan sebelum menerbitkan. Jangan biarkan placeholder tampil.
 - **Preview:** uji halaman produk dan kedua tautan dari mode incognito sebelum dibagikan.
 
@@ -87,8 +90,8 @@ Gunakan isi file `PESAN-PENGIRIMAN-PEMBELI.txt`. Pastikan tautan aplikasi dan pa
 - Pastikan pesan pengiriman menyertakan kedua tautan dan cara mulai pakai yang benar.
 - Jangan menulis “tarif otomatis update”, “semua marketplace full otomatis”, “simulasi multi-SKU”, “profil tersimpan permanen”, atau “kode aktivasi”.
 - Jangan mengklaim akses eksklusif/lifetime per pembeli selama URL publik belum dilindungi lisensi atau autentikasi.
-- Terbitkan produk lalu uji alur pembelian dan pengiriman dari sisi calon pembeli.
+- Terbitkan produk hanya setelah URL Netlify final sudah aktif, semua tes manual selesai, harga sudah ditetapkan, dan alur pembelian/pengiriman diuji dari sisi calon pembeli.
 
 ## Catatan untuk penjual
 
-Aplikasi V2 sudah menjadi halaman utama publik. Panduan V2 ikut dalam paket build. Pembayaran, kode aktivasi, login pembeli, lisensi lifetime, dan pembatasan akses belum terintegrasi; hal tersebut perlu disiapkan terpisah sebelum menjualnya sebagai produk dengan akses privat per pembeli.
+Aplikasi V2 sudah dibangun dan lulus tes otomatis. Domain Netlify final belum dibuat; ganti kedua tautan produk dengan URL Netlify setelah deploy dan QA. Pembayaran, kode aktivasi, login pembeli, lisensi lifetime, dan pembatasan akses belum terintegrasi; hal tersebut perlu disiapkan terpisah sebelum menjualnya sebagai produk dengan akses privat per pembeli.
