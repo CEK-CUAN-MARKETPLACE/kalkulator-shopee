@@ -5,29 +5,42 @@ const path = require("node:path");
 
 const root = path.resolve(__dirname, "..");
 const output = path.join(root, "dist");
-const requiredFiles = [
+const appFiles = [
   "index.html",
-  "calculator-engine.js",
+  "preview-v2.html",
   "manifest.webmanifest",
   "sw.js",
-  "assets/icon.svg"
+  "assets/icon.svg",
+  "marketplace-fees-2026-11-25.json",
+  "data/fee-database-status-2026-12-14.json",
+  "data/shopee-supplemental-categories-secondary-2026-12-14.json",
+  "data/tiktok-tokopedia-platform-commission-official-2026-05-18.json",
+  "data/tiktok-tokopedia-dynamic-commission-2026-09-16.json"
 ];
 
-for (const relativePath of requiredFiles) {
+for (const relativePath of appFiles) {
   const absolutePath = path.join(root, relativePath);
   if (!fs.existsSync(absolutePath) || !fs.statSync(absolutePath).isFile()) {
     throw new Error("File aplikasi wajib tidak ditemukan: " + relativePath);
   }
 }
 
-fs.rmSync(output, { recursive: true, force: true });
-fs.mkdirSync(path.join(output, "assets"), { recursive: true });
+for (const relativePath of [
+  "marketplace-fees-2026-11-25.json",
+  "data/fee-database-status-2026-12-14.json",
+  "data/shopee-supplemental-categories-secondary-2026-12-14.json",
+  "data/tiktok-tokopedia-platform-commission-official-2026-05-18.json",
+  "data/tiktok-tokopedia-dynamic-commission-2026-09-16.json"
+]) {
+  JSON.parse(fs.readFileSync(path.join(root, relativePath), "utf8"));
+}
 
-for (const relativePath of requiredFiles) {
+fs.rmSync(output, { recursive: true, force: true });
+for (const relativePath of appFiles) {
   const source = path.join(root, relativePath);
   const destination = path.join(output, relativePath);
   fs.mkdirSync(path.dirname(destination), { recursive: true });
   fs.copyFileSync(source, destination);
 }
 
-console.log("Build CEK CUAN MARKETPLACE selesai. Output: dist/");
+console.log("Build CEK CUAN MARKETPLACE V1 selesai. " + appFiles.length + " file aplikasi dan database disalin ke dist/.");
