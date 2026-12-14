@@ -596,7 +596,7 @@ test("Cloudflare Worker config matches CEK CUAN project name and serves dist ass
 test("panduan pengguna yang dipaketkan menjelaskan alur V2, bukan fitur profil dan multi-SKU V1", () => {
   const guide = fs.readFileSync(path.join(__dirname, "../panduan.html"), "utf8");
   assert.ok(guide.includes("PANDUAN PENGGUNA V2"));
-  assert.ok(guide.includes("Kategori/subkategori"));
+  assert.ok(guide.includes("kategori/subkategori"));
   assert.ok(guide.includes("satu produk/SKU per simulasi"));
   assert.ok(guide.includes("112 label tambahan"));
   assert.ok(guide.includes("22 Desember 2026"));
@@ -625,7 +625,9 @@ test("materi penjualan dan pesan pembeli tidak menjanjikan fitur V1 yang tidak a
   for (const text of [sale, message]) {
     assert.ok(text.includes("satu SKU") || text.includes("satu produk"));
     assert.ok(text.includes("tautan publik") || text.includes("bersifat publik"));
-    assert.equal(text.includes("profil tersimpan permanen"), false);
-    assert.equal(text.includes("simulasi multi-SKU"), false);
+    assert.equal(text.includes("Buat profil toko"), false);
+    assert.equal(text.includes("Simpan beberapa profil toko"), false);
+    assert.equal(text.includes("profil tersimpan di browser/perangkat"), false);
+    assert.equal(text.includes("Biaya proses pesanan akan dibagi"), false);
   }
 });
