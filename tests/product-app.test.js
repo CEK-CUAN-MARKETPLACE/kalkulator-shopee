@@ -128,7 +128,7 @@ test("halaman produk mendaftar manifest dan service worker, serta menggunakan ta
 test("service worker menyimpan seluruh database V2 untuk penggunaan offline", () => {
   const worker = read("sw.js");
   new vm.Script(worker);
-  assert.match(worker, /cek-cuan-marketplace-v5/);
+  assert.match(worker, /cek-cuan-marketplace-v6/);
   for (const file of requiredDataFiles) assert.ok(worker.includes('"./' + file + '"'));
 });
 
