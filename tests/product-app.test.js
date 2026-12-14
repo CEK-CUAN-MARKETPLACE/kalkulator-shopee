@@ -128,7 +128,7 @@ test("halaman produk mendaftar manifest dan service worker, serta menggunakan ta
 test("service worker menyimpan seluruh database V2 untuk penggunaan offline", () => {
   const worker = read("sw.js");
   new vm.Script(worker);
-  assert.match(worker, /cek-cuan-marketplace-v6/);
+  assert.match(worker, /cek-cuan-marketplace-v7/);
   for (const file of requiredDataFiles) assert.ok(worker.includes('"./' + file + '"'));
 });
 
@@ -331,4 +331,47 @@ test("hasil menolak admin 0% jika checkbox dikonfirmasi tetapi batas 6 bulan ata
 test("XTRA override 0% tetap ditampilkan sebagai baris biaya bernilai nol", () => {
   assert.match(page, /if\(x\.rate===0\)rows\.push/);
   assert.match(page, /Tarif 0% dari override Seller Centre/);
+});
+
+
+function evaluateShopeeFeeBreakdown(eligibility) {
+  const calculator = extractFunction(page, "feeBreakdown");
+  const values = {
+    market: "Shopee",
+    seller: "Non-Star",
+    qty: "1",
+    hpp: "10000",
+    discount: "0",
+    shopeePromoType: "none",
+    logisticsCost: "0",
+    otherFixedCost: "0",
+    commissionSaving: "0"
+  };
+  const context = {
+    val: id => values[id] ?? "",
+    num: id => Number(values[id] ?? 0),
+    checked: () => false,
+    baseRate: () => 10,
+    currentShopeeNonStarEligibility: () => eligibility,
+    money: n => "Rp" + Math.round(n || 0).toLocaleString("id-ID"),
+    pct: n => Number(n || 0).toLocaleString("id-ID") + "%"
+  };
+  vm.runInNewContext(calculator + ";globalThis.calculateFeeForTest=feeBreakdown;", context);
+  return context.calculateFeeForTest(20000);
+}
+
+test("Shopee fee breakdown independently applies admin and first-50 process exemptions", () => {
+  const bothFree = evaluateShopeeFeeBreakdown({adminFeeFree:true,processFeeFree:true});
+  assert.equal(bothFree.feeTotal, 0);
+  assert.equal(bothFree.profit, 10000);
+  assert.ok(bothFree.rows.some(row => row.name === "Biaya administrasi" && row.amount === 0));
+  assert.ok(bothFree.rows.some(row => row.name === "Biaya proses pesanan" && row.amount === 0));
+
+  const adminCharged = evaluateShopeeFeeBreakdown({adminFeeFree:false,processFeeFree:true});
+  assert.equal(adminCharged.feeTotal, 2000);
+  assert.ok(!adminCharged.rows.some(row => row.name === "Biaya proses pesanan" && row.amount > 0));
+
+  const bothCharged = evaluateShopeeFeeBreakdown({adminFeeFree:false,processFeeFree:false});
+  assert.equal(bothCharged.feeTotal, 3250);
+  assert.ok(bothCharged.rows.some(row => row.name === "Biaya proses pesanan" && row.amount === 1250));
 });
