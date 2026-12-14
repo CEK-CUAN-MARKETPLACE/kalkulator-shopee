@@ -245,10 +245,10 @@ const config = {
 
 function feeRow(f){
  const val = f.value === undefined ? "" : f.value;
- const placeholder = f.manual ? "Masukkan dari akun" : (f.type==="rate" ? "Isi tarif pasti" : "0");
- const suffix = f.type==="rate" ? "%" : "Rp";
+ const placeholder = f.placeholder || (f.manual ? "Masukkan dari akun" : (f.type==="rate" ? "Isi tarif pasti" : "0"));
  const id = "fee_"+f.id;
- return '<div class="fee-row" data-fee-row="'+f.id+'" data-kind="'+f.type+'" data-cap="'+(f.cap||0)+'"><div class="desc"><b>'+f.name+'</b><span>'+(f.help||"")+(f.cap?(" Batas Rp"+Number(f.cap).toLocaleString("id-ID")+" per item."):"")+'</span></div><div class="field"><label for="'+id+'">'+(f.type==="rate"?"Tarif (%)":"Biaya (Rp)")+'</label><input id="'+id+'" type="number" min="0" step="0.01" data-fee-input="'+f.id+'" value="'+val+'" placeholder="'+placeholder+'"></div></div>';
+ const group = f.group || (f.id==="process" ? "mandatoryFixed" : (f.id==="logistics" ? "logisticsFixed" : "mandatory"));
+ return '<div class="fee-row" data-fee-row="'+f.id+'" data-kind="'+f.type+'" data-group="'+group+'" data-cap="'+(f.cap||0)+'"><div class="desc"><b>'+f.name+'</b><span>'+(f.help||"")+(f.cap?(" Batas Rp"+Number(f.cap).toLocaleString("id-ID")+" per item."):"")+'</span></div><div class="field"><label for="'+id+'">'+(f.type==="rate"?"Tarif (%)":"Biaya (Rp)")+'</label><input id="'+id+'" type="number" min="0" step="0.01" data-fee-input="'+f.id+'" value="'+val+'" placeholder="'+placeholder+'"></div></div>';
 }
 
 function optionalCard(o){
@@ -262,13 +262,13 @@ function getOptional(market,status){
  let a=[];
  if(market==="Shopee"){
   a=[
-   {id:"freeShip",title:"Gratis Ongkir XTRA",description:"Hanya untuk toko yang terdaftar. Tarif bergantung kategori dan ukuran paket.",fields:[{id:"rate",label:"Tarif (%)"},{id:"cap",label:"Batas per item (Rp)",value:status==="Shopee Mall"?40000:60000}]},
-   {id:"promo",title:"Promo XTRA",description:"Program seller-funded; aktifkan sesuai keanggotaan akun.",fields:[{id:"rate",label:"Tarif (%)",value:4.5},{id:"cap",label:"Batas per item (Rp)",value:60000}]},
-   {id:"promoPlus",title:"Promo XTRA+",description:"Tarif dan plafon harus dicocokkan dengan paket program di Seller Centre.",fields:[{id:"rate",label:"Tarif (%)",value:6.5},{id:"cap",label:"Batas per item (Rp)",value:80000}]},
-   {id:"live",title:"Shopee Live XTRA",description:"Tarif 3%; dapat menjadi 2% bila memenuhi ketentuan program Promo XTRA.",fields:[{id:"rate",label:"Tarif (%)",value:3},{id:"cap",label:"Batas per item (Rp)",value:20000}]},
+   {id:"freeShip",title:"Gratis Ongkir XTRA",description:"Hanya untuk toko yang terdaftar. Tarif bergantung kategori dan ukuran paket.",fields:[{id:"rate",label:"Tarif (%)"},{id:"cap",label:"Batas per item (Rp)",placeholder:"Isi sesuai ukuran paket dan periode berlaku"}]},
+   {id:"promo",title:"Promo XTRA",description:"Program seller-funded; aktifkan sesuai keanggotaan akun.",fields:[{id:"rate",label:"Tarif (%)",placeholder:"Isi sesuai program pada Seller Centre"},{id:"cap",label:"Batas per item (Rp)",placeholder:"Isi sesuai program"}]},
+   {id:"promoPlus",title:"Promo XTRA+",description:"Tarif dan plafon harus dicocokkan dengan paket program di Seller Centre.",fields:[{id:"rate",label:"Tarif (%)",placeholder:"Isi sesuai program pada Seller Centre"},{id:"cap",label:"Batas per item (Rp)",placeholder:"Isi sesuai program"}]},
+   {id:"live",title:"Shopee Live XTRA",description:"Tarif 3%; dapat menjadi 2% bila memenuhi ketentuan program Promo XTRA.",fields:[{id:"rate",label:"Tarif 3% atau 2% sesuai program"},{id:"cap",label:"Batas per item (Rp)",placeholder:"Rp20.000 bila sesuai program"}]},
    {id:"video",title:"Shopee Video XTRA",description:"Tarif khusus perlu dicocokkan dengan halaman program dan status akun.",fields:[{id:"rate",label:"Tarif (%)"},{id:"cap",label:"Batas per item (Rp)"}]},
    {id:"preorder",title:"Produk Pre-order",description:"Biaya 3% untuk kategori yang dikenai; tidak semua kategori selalu masuk.",fields:[{id:"rate",label:"Tarif (%)",value:3}]},
-   {id:"savingShip",title:"Program Hemat Biaya Kirim",description:"Biaya tetap per pesanan; konfirmasi jumlah yang tampil di rincian transaksi.",fields:[{id:"fixed",label:"Biaya per pesanan (Rp)",value:520}]},
+   {id:"savingShip",title:"Program Hemat Biaya Kirim",description:"Biaya tetap per pesanan; konfirmasi jumlah yang tampil di rincian transaksi.",fields:[{id:"fixed",label:"Biaya per pesanan (Rp)",placeholder:"Isi dari rincian settlement"}]},
    {id:"affiliate",title:"Affiliate / AMS seller-funded",description:"Komisi ditentukan penjual per produk atau program. Bukan tarif universal.",fields:[{id:"rate",label:"Komisi seller (%)"},{id:"vat",label:"PPN atas komisi (%)"}]},
    {id:"spay",title:"SPayLater XTRA",description:"Hanya transaksi yang memenuhi syarat metode pembayaran dan program.",fields:[{id:"rate",label:"Tarif (%)"}]}
   ];
@@ -282,7 +282,7 @@ function getOptional(market,status){
  } else if(market==="Lazada"){
   a=[
    {id:"freeShip",title:"Free Shipping MAX",description:"Program opsional. Tarif berdasarkan kategori; rentang terbaru Marketplace 1,5%–11%.",fields:[{id:"rate",label:"Tarif (%)"},{id:"cap",label:"Batas per item (Rp)",value:60000}]},
-   {id:"voucher",title:"Voucher MAX",description:"Program opsional; plafon per transaksi.",fields:[{id:"rate",label:"Tarif (%)",value:3.5},{id:"cap",label:"Batas per transaksi (Rp)",value:50000}]},
+   {id:"voucher",title:"Voucher MAX",description:"Program opsional; plafon per transaksi.",fields:[{id:"rate",label:"Tarif (%)",placeholder:"Isi dari Seller Center"},{id:"cap",label:"Batas per transaksi (Rp)",placeholder:"Isi dari Seller Center"}]},
    {id:"affiliate",title:"Bonus affiliate dari seller",description:"Komisi tambahan yang dipilih seller. Komisi dasar affiliate Lazada yang dibayar platform bukan biaya seller.",fields:[{id:"rate",label:"Bonus seller (%)"}]},
    {id:"fbl",title:"Fulfillment by Lazada (FBL)",description:"Biaya hanya jika memakai layanan fulfillment.",fields:[{id:"fixed",label:"Biaya per pesanan (Rp)"}]}
   ];
@@ -357,29 +357,30 @@ function getNumeric(id){return Math.max(0,Number($(id)?.value||0))}
 function checked(id){return !!$(id)?.checked}
 function collectFees(){
  const market=$("market").value,status=$("seller").value,qty=Math.max(1,Math.floor(getNumeric("qty")||1));
- let lines=[],fixed=0,categoryRate=getNumeric("baseRate");
+ let lines=[],mandatoryFixed=0,logisticsFixed=0,programFixed=0;
  const adminEx=checked("adminEx");
  const processEx=checked("processEx");
+ const categoryRate=getNumeric("baseRate");
  if(categoryRate>0 && !(market==="Shopee"&&status==="Non-Star"&&adminEx)){
   lines.push({name:"Tarif kategori",rate:categoryRate,group:"category",cap:0});
  }
  document.querySelectorAll("[data-fee-row]").forEach(el=>{
-  const id=el.dataset.feeRow,kind=el.dataset.kind,rate=getNumeric("fee_"+id),cap=Number(el.dataset.cap||0);
+  const id=el.dataset.feeRow,kind=el.dataset.kind,rate=getNumeric("fee_"+id),cap=Number(el.dataset.cap||0),group=el.dataset.group||"mandatory";
   if(kind==="rate"&&rate>0){
-   if(id==="admin"&&market==="Shopee"&&status==="Non-Star"&&adminEx)return;
-   if(id==="process"&&market==="Shopee"&&status==="Non-Star"&&processEx)return;
-   lines.push({name:id,rate,group:id==="admin"||id==="platform"?"category":"mandatory",cap});
+   lines.push({name:id,rate,group:id==="transaction"?"mandatory":id==="mallPayment"||id==="mallService"?"mandatory":id==="dynamic"?"mandatory":"category",cap});
   }else if(kind==="fixed"){
    if(id==="process"&&market==="Shopee"&&status==="Non-Star"&&processEx)return;
-   fixed+=rate;
+   if(group==="mandatoryFixed")mandatoryFixed+=rate;
+   else if(group==="logisticsFixed")logisticsFixed+=rate;
+   else mandatoryFixed+=rate;
   }
  });
  if(checked("adminEx")&&market==="Shopee"&&status==="Non-Star"){
-  lines=lines.filter(x=>x.name!=="admin"&&x.group!=="category");
+  lines=lines.filter(x=>x.name!=="Tarif kategori");
  }
  let adjustment=0;
  document.querySelectorAll("[data-opt]:checked").forEach(toggle=>{
-  const oid=toggle.dataset.opt, fields=document.querySelectorAll('[data-opt-input="'+oid+'"]');
+  const oid=toggle.dataset.opt,fields=document.querySelectorAll('[data-opt-input="'+oid+'"]');
   let rate=0,cap=0,fixedVal=0,vat=0;
   fields.forEach(f=>{
    if(f.dataset.optField==="rate")rate=Number(f.value||0);
@@ -388,44 +389,50 @@ function collectFees(){
    if(f.dataset.optField==="vat")vat=Number(f.value||0);
   });
   if(oid==="commissionSaving"){adjustment=rate;return;}
-  if(rate>0)lines.push({name:oid,rate,group:oid==="affiliate"?"affiliate":oid==="pph22"?"tax":"program",cap,capScope:oid==="voucher"?"order":"item"});
-  if(oid==="affiliate"&&rate>0&&vat>0)lines.push({name:"affiliateVAT",rate:rate*vat/100,group:"tax",cap:0});
-  if(fixedVal>0)fixed+=fixedVal;
+  if(rate>0){
+   lines.push({name:oid,rate,group:oid==="affiliate"?"affiliate":oid==="pph22"?"tax":"program",cap,capScope:oid==="voucher"?"order":"item"});
+  }
+  if(oid==="affiliate"&&rate>0&&vat>0)lines.push({name:"affiliateVAT",rate:rate*vat/100,group:"affiliate",cap:0});
+  if(fixedVal>0){
+   if(oid==="fbl"||oid==="fbb"||oid==="savingShip")logisticsFixed+=fixedVal;
+   else programFixed+=fixedVal;
+  }
  });
  if(adjustment>0){
-  const i=lines.findIndex(x=>x.name==="Tarif kategori" && (market==="TikTok Shop"||market==="Tokopedia"));
+  const i=lines.findIndex(x=>x.name==="Tarif kategori"&&(market==="TikTok Shop"||market==="Tokopedia"));
   if(i>=0)lines[i].rate=Math.max(0,lines[i].rate-adjustment);
  }
- return {lines,fixed,qty};
+ return {lines,mandatoryFixed,logisticsFixed,programFixed,qty,fixed:mandatoryFixed+logisticsFixed+programFixed};
 }
 function calcAt(price){
  const qty=Math.max(1,Math.floor(getNumeric("qty")||1)),disc=getNumeric("discount"),base=Math.max(0,price-disc);
  const f=collectFees();
- let category=0,mandatory=0,program=0,affiliate=0,tax=0,other=0;
+ let category=0,mandatory=0,program=0,affiliate=0,tax=0;
  for(const l of f.lines){
   let fee=base*l.rate/100;
-  if(l.cap>0 && l.capScope!=="order")fee=Math.min(fee,l.cap);
+  if(l.cap>0&&l.capScope!=="order")fee=Math.min(fee,l.cap);
   let orderFee=fee*qty;
-  if(l.cap>0 && l.capScope==="order")orderFee=Math.min(orderFee,l.cap);
+  if(l.cap>0&&l.capScope==="order")orderFee=Math.min(orderFee,l.cap);
   if(l.group==="category")category+=orderFee;
   else if(l.group==="program")program+=orderFee;
   else if(l.group==="affiliate")affiliate+=orderFee;
   else if(l.group==="tax")tax+=orderFee;
   else mandatory+=orderFee;
  }
- const fixed=f.fixed;
- const totalBeforeTax=category+mandatory+program+affiliate+fixed;
- const netBeforeTax=base*qty-totalBeforeTax;
- const net=netBeforeTax-tax;
- return {category,mandatory,program,affiliate,tax,fixed,logistics:fixed,net,total:totalBeforeTax+tax};
+ const totalFees=category+mandatory+program+affiliate+tax+f.mandatoryFixed+f.logisticsFixed+f.programFixed;
+ const net=base*qty-totalFees;
+ return {
+  category,mandatory:mandatory+f.mandatoryFixed,program:program+f.programFixed,
+  affiliate,tax,logistics:f.logisticsFixed,fixed:f.fixed,net,total:totalFees
+ };
 }
 function calculate(){
  const hpp=getNumeric("hpp"),disc=getNumeric("discount"),qty=Math.max(1,Math.floor(getNumeric("qty")||1)),target=hpp*getNumeric("target")/100,step=Math.max(1,getNumeric("rounding")||1000);
  const baseTarget=hpp+target+disc;
  const fees=collectFees();
- const hasRate=fees.lines.some(x=>x.group!=="tax"&&x.rate>0);
+ const hasRate=getNumeric("baseRate")>0;
  if(!hasRate){
-  $("calcNote").textContent="Isi setidaknya satu tarif kategori yang benar sebelum menghitung. Preview tidak akan mengisi tarif kategori dengan tebakan.";
+  $("calcNote").textContent="Isi tarif kategori yang tepat dari Seller Center atau portal kontrak sebelum menghitung. Biaya transaksi atau biaya program saja belum cukup untuk menghasilkan estimasi total.";
   $("calcNote").className="notice warn";return;
  }
  let p=baseTarget;
@@ -447,7 +454,7 @@ function calculate(){
  $("mandatoryFee").textContent=fmt(c.mandatory);
  $("programFee").textContent=fmt(c.program);
  $("affiliateFee").textContent=fmt(c.affiliate);
- $("logisticsFee").textContent=fmt(c.fixed);
+ $("logisticsFee").textContent=fmt(c.logistics);
  $("taxFee").textContent=fmt(c.tax);
  $("net").textContent=fmt(c.net);
  $("calcNote").className="notice good";
@@ -460,12 +467,7 @@ function clearResults(){
 }
 $("market").addEventListener("change",render);
 $("seller").addEventListener("change",render);
-$("channel").addEventListener("change",()=>{
- if($("market").value==="Blibli"){
-  $("requiredNote").textContent=$("channel").value==="Instore"?"Channel Instore aktif. Tarif harus mengikuti baris Instore di portal kontrak Blibli.":"Channel Online aktif. Tarif harus mengikuti baris Online untuk tipe seller yang dipilih.";
-  clearResults();
- }
-});
+$("channel").addEventListener("change",()=>{if($("market").value==="Blibli")render();});
 $("optionalFees").addEventListener("change",e=>{
  const toggle=e.target.closest("[data-opt]");
  if(!toggle)return;
@@ -474,6 +476,7 @@ $("optionalFees").addEventListener("change",e=>{
 $("calculate").addEventListener("click",calculate);
 ["baseRate","hpp","discount","qty","target","rounding"].forEach(id=>$(id).addEventListener("input",calculate));
 $("requiredFees").addEventListener("input",calculate);
+$("requiredFees").addEventListener("change",calculate);
 $("optionalFees").addEventListener("input",calculate);
 $("reset").addEventListener("click",()=>{
  $("hpp").value=40000;$("discount").value=0;$("qty").value=1;$("target").value=30;$("rounding").value=1000;
