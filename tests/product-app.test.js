@@ -148,3 +148,57 @@ test("metadata database menjelaskan produksi V2 tanpa menyatakan seluruh tarif s
   assert.match(status.marketplaces.Lazada.status, /partial/);
   assert.match(status.marketplaces.Blibli.status, /pending/);
 });
+
+function extractFunction(source, name) {
+  const start = source.indexOf("function " + name + "(");
+  assert.notEqual(start, -1, "Fungsi " + name + " harus ada di aplikasi");
+  const open = source.indexOf("{", start);
+  let depth = 0;
+  for (let i = open; i < source.length; i++) {
+    if (source[i] === "{") depth++;
+    else if (source[i] === "}") {
+      depth--;
+      if (depth === 0) return source.slice(start, i + 1);
+    }
+  }
+  throw new Error("Blok fungsi " + name + " tidak lengkap");
+}
+
+test("halaman utama menyediakan tautan langsung ke panduan pengguna", () => {
+  assert.match(page, /href="\.\/panduan\.html"[^>]*>Panduan Pengguna/);
+});
+
+test("validasi UI menolak angka negatif dan angka yang melebihi batas input", () => {
+  const helper = extractFunction(page, "collectNumericInputIssues");
+  const fields = [
+    { id: "hpp", value: "40000", disabled: false, labels: [{ textContent: "HPP" }], getAttribute: key => key === "min" ? "0" : null },
+    { id: "discount", value: "-1", disabled: false, labels: [{ textContent: "Diskon penjual" }], getAttribute: key => key === "min" ? "0" : null },
+    { id: "rate", value: "101", disabled: false, labels: [{ textContent: "Tarif komisi" }], getAttribute: key => key === "max" ? "100" : null },
+    { id: "optional", value: "", disabled: false, labels: [], getAttribute: () => null }
+  ];
+  const context = { document: { querySelectorAll: () => fields } };
+  vm.runInNewContext(helper + "; globalThis.collectIssuesForTest = collectNumericInputIssues;", context);
+  const issues = context.collectIssuesForTest();
+  assert.equal(issues.length, 2);
+  assert.ok(issues.some(issue => issue.includes("Diskon penjual") && issue.includes("tidak boleh kurang")));
+  assert.ok(issues.some(issue => issue.includes("Tarif komisi") && issue.includes("tidak boleh lebih")));
+});
+
+test("kalkulator menolak tanggal transaksi yang kosong sebelum memakai tarif berdasarkan tanggal", () => {
+  const helper = extractFunction(page, "collectNumericInputIssues");
+  const collector = extractFunction(page, "collectIssues");
+  const context = {
+    document: { querySelectorAll: () => [] },
+    val: id => id === "dateUsed" ? "" : "",
+    chosen: null,
+    num: id => id === "hpp" ? 10000 : id === "qty" ? 1 : 0,
+    checked: () => false,
+    baseRate: () => 0,
+    dateRateExpired: () => false,
+    getDynamicRow: () => null,
+    rateNumber: () => null,
+    shopeeXtra: () => ({ rate: 0 })
+  };
+  vm.runInNewContext(helper + "\\n" + collector + "; globalThis.issuesForTest = collectIssues();", context);
+  assert.ok(context.issuesForTest.includes("Tanggal transaksi wajib diisi dengan tanggal yang valid."));
+});
