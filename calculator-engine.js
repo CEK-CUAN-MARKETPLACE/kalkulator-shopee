@@ -298,55 +298,6 @@
     };
   }
 
-  function getShopeeExemptions(input) {
-    const status = input.sellerStatus || "Non-Star";
-    const firstUpload = parseISODate(input.firstProductUploadDate, "Tanggal upload produk pertama");
-    const transactionDate = parseISODate(input.transactionDate, "Tanggal transaksi");
-    const completedOrders = input.completedOrders === "" || input.completedOrders == null
-      ? null
-      : Number(input.completedOrders);
-
-    if (completedOrders !== null && (!Number.isInteger(completedOrders) || completedOrders < 0)) {
-      throw new RangeError("Jumlah pesanan selesai harus bilangan bulat nol atau lebih.");
-    }
-
-    const uploadedBeforeCutoff = Boolean(
-      firstUpload && firstUpload < new Date("2026-08-01T00:00:00")
-    );
-    let withinSixMonths = false;
-    if (uploadedBeforeCutoff && transactionDate) {
-      const sixMonthsLater = new Date(firstUpload);
-      sixMonthsLater.setMonth(sixMonthsLater.getMonth() + 6);
-      withinSixMonths = transactionDate >= firstUpload && transactionDate <= sixMonthsLater;
-    }
-
-    // The published table uses the 50-order and 6-month thresholds.
-    // Eligibility stays active only while neither threshold has been exceeded.
-    const nonStarAdminExempt =
-      status === "Non-Star" &&
-      uploadedBeforeCutoff &&
-      completedOrders !== null &&
-      completedOrders < 50 &&
-      withinSixMonths;
-
-    // The first 50 completed orders are free for qualifying Non-Star sellers
-    // whose first product was uploaded before 1 August 2026.
-    const orderProcessingExempt =
-      status === "Non-Star" &&
-      uploadedBeforeCutoff &&
-      completedOrders !== null &&
-      completedOrders < 50;
-
-    return {
-      firstUploadKnown: Boolean(firstUpload),
-      completedOrdersKnown: completedOrders !== null,
-      uploadedBeforeCutoff,
-      withinSixMonths,
-      nonStarAdminExempt,
-      orderProcessingExempt
-    };
-  }
-
   function calculateShopeeAtPrice(input, sellingPrice) {
     const quantity = Number(input.quantity ?? 1);
     const hpp = finiteNonNegative("HPP per unit", input.hpp);
@@ -399,12 +350,10 @@
       throw new RangeError("Harga jual tidak boleh negatif.");
     }
 
-    const exemptions = getShopeeExemptions(input);
-    const effectiveAdminRate = exemptions.nonStarAdminExempt ? 0 : adminRate;
-    if (!exemptions.nonStarAdminExempt && !adminRateConfirmed) {
+    if (!adminRateConfirmed) {
       throw new RangeError("Konfirmasi bahwa tarif administrasi sudah diperiksa di Seller Centre.");
     }
-    const adminFee = baseTotal * effectiveAdminRate / 100;
+    const adminFee = baseTotal * adminRate / 100;
 
     const isMall = status === "Shopee Mall";
     const mallPaymentFeePerUnit = isMall
@@ -477,7 +426,7 @@
       throw new RangeError("Isi biaya Program Hemat Biaya Kirim dari rincian akun. Tarif dapat berbeda antarpenjual.");
     }
 
-    const totalVariableRate = effectiveAdminRate +
+    const totalVariableRate = adminRate +
       (isMall ? mallPaymentRate : 0) +
       (input.xtraJoined ? xtraRule.ratePercent : 0) +
       (input.preorderEligible ? preorderRate : 0) +
@@ -491,7 +440,7 @@
       throw new RangeError("Total biaya persentase Shopee harus kurang dari 100%. Periksa tarif administrasi dan program.");
     }
 
-    const orderProcessingFee = exemptions.orderProcessingExempt ? 0 : orderFeeValue;
+    const orderProcessingFee = orderFeeValue;
     const manualProgramFee = manualPerUnit * quantity + manualPerOrder;
     const salesValue = baseTotal;
     const totalFee = adminFee + mallPaymentFee + xtraFee + preorderFee +
@@ -510,10 +459,9 @@
       salesValue,
       basePerUnit,
       baseTotal,
-      adminPercent: effectiveAdminRate,
+      adminPercent: adminRate,
       adminFee,
       adminRateConfirmed,
-      adminExempt: exemptions.nonStarAdminExempt,
       mallPaymentPercent: isMall ? mallPaymentRate : 0,
       mallPaymentFeePerUnit,
       mallPaymentFee,
@@ -556,14 +504,12 @@
       shippingSavingsFee,
       totalVariableRate,
       orderProcessingFee,
-      orderProcessingExempt: exemptions.orderProcessingExempt,
       manualProgramFee,
       totalFee,
       netProceeds,
       totalCost,
       netProfit,
       profitPercent: totalCost > 0 ? netProfit / totalCost * 100 : null,
-      exemptions
     };
   }
 
@@ -620,5 +566,5 @@
   }
 
 
-  return { calculateSingleProduct, calculateShopeeSingleProduct, calculateShopeeAtPrice, getShopeeXtraRule, getShopeeExemptions, allocateOrderFee, calculateMultiProductOrder };
+  return { calculateSingleProduct, calculateShopeeSingleProduct, calculateShopeeAtPrice, getShopeeXtraRule, allocateOrderFee, calculateMultiProductOrder };
 });
