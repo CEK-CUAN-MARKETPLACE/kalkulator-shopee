@@ -229,7 +229,7 @@ const config = {
   label:"Komisi kategori produk (%)",
   required:[
    {id:"transaction",name:"Biaya transaksi",type:"rate",value:1.82,help:"Biaya transaksi 1,82%."},
-   {id:"process",name:"Biaya proses pesanan",type:"fixed",value:1250,unit:"per pesanan",help:"Masukkan 0 bila akun masih memiliki pengecualian biaya yang terkonfirmasi."}
+   {id:"process",name:"Biaya proses pesanan",type:"fixed",value:1250,unit:"per pesanan",help:"Rp1.250 per pesanan setelah toko melewati 90 hari; aktifkan status usia toko di bawah."}
   ]
  },
  "Blibli": {
@@ -269,7 +269,7 @@ function getOptional(market,status){
    {id:"video",title:"Shopee Video XTRA",description:"Tarif khusus perlu dicocokkan dengan halaman program dan status akun.",fields:[{id:"rate",label:"Tarif (%)"},{id:"cap",label:"Batas per item (Rp)"}]},
    {id:"preorder",title:"Produk Pre-order",description:"Biaya 3% untuk kategori yang dikenai; tidak semua kategori selalu masuk.",fields:[{id:"rate",label:"Tarif (%)",value:3}]},
    {id:"savingShip",title:"Program Hemat Biaya Kirim",description:"Biaya tetap per pesanan; konfirmasi jumlah yang tampil di rincian transaksi.",fields:[{id:"fixed",label:"Biaya per pesanan (Rp)",placeholder:"Isi dari rincian settlement"}]},
-   {id:"affiliate",title:"Affiliate / AMS seller-funded",description:"Komisi ditentukan penjual per produk atau program. Bukan tarif universal.",fields:[{id:"rate",label:"Komisi seller (%)"},{id:"vat",label:"PPN atas komisi (%)"}]},
+   {id:"affiliate",title:"Affiliate / AMS seller-funded",description:"Komisi ditentukan penjual per produk atau program. Basis komisi memakai nilai pembelian bersih; hasil di sini estimasi dan harus dicocokkan dengan settlement.",fields:[{id:"rate",label:"Komisi seller (%)"},{id:"vat",label:"PPN atas komisi (%)"}]},
    {id:"spay",title:"SPayLater XTRA",description:"Hanya transaksi yang memenuhi syarat metode pembayaran dan program.",fields:[{id:"rate",label:"Tarif (%)"}]}
   ];
  } else if(market==="TikTok Shop"||market==="Tokopedia"){
@@ -331,6 +331,9 @@ function render(preserve=true){
  if((m==="TikTok Shop"||m==="Tokopedia")){
   $("requiredFees").insertAdjacentHTML("beforeend",'<div class="notice warn">Tarif komisi dinamis dan platform berbeda per subkategori. Jadwal penyesuaian 22 Desember 2026 belum dipublikasikan lengkap; jangan memakai rentang sebagai angka final.</div>');
  }
+ if(m==="Lazada"){
+  $("requiredFees").insertAdjacentHTML("beforeend",'<div class="optional" style="margin-top:10px"><div class="optional-head"><input type="checkbox" id="lazada90plus"><label for="lazada90plus">Toko sudah melewati 90 hari sejak bergabung<span>Biaya proses Rp1.250 per pesanan hanya dihitung bila status ini benar dan biaya tersebut sudah berlaku pada akun Anda.</span></label></div></div>');
+ }
  if(m==="Lazada" && status.value==="LazMall"){
   $("requiredFees").insertAdjacentHTML("beforeend",'<div class="notice warn">Tarif LazMall baru dijadwalkan berubah 1 Januari 2027. Data per subkategori untuk LazMall belum dimuat di preview ini.</div>');
  }
@@ -370,6 +373,7 @@ function collectFees(){
    lines.push({name:id,rate,group:id==="transaction"?"mandatory":id==="mallPayment"||id==="mallService"?"mandatory":id==="dynamic"?"mandatory":"category",cap});
   }else if(kind==="fixed"){
    if(id==="process"&&market==="Shopee"&&status==="Non-Star"&&processEx)return;
+   if(id==="process"&&market==="Lazada"&&!checked("lazada90plus"))return;
    if(group==="mandatoryFixed")mandatoryFixed+=rate;
    else if(group==="logisticsFixed")logisticsFixed+=rate;
    else mandatoryFixed+=rate;
