@@ -312,7 +312,7 @@ function renderFees(){
     makeToggle("optSAP","Swift Accelerator Program","Biaya 6%–29,2% + affiliate + biaya platform.")+
     makeToggle("optPayLater","PayLater Seller Promo","Rate campaign khusus akun + PPN.")+
     makeToggle("optCofunded","Campaign Co-funded","Biaya berdasarkan rate campaign.")+
-    makeToggle("optMarketing","Marketing Benefits Package","Tarif tergantung paket; tidak selalu biaya per order.")+
+
    '</div>'+
    '<div class="subfields" id="sapFields" hidden><div class="field"><label for="sapRate">Tarif layanan SAP sesuai akun (%)</label><input id="sapRate" type="number" min="0" max="100" step="0.1" placeholder="6–29,2% sesuai program"></div></div>'+
    '<div class="subfields" id="payLaterFields" hidden><div class="field"><label for="payLaterRate">Tarif campaign PayLater sebelum PPN (%)</label><input id="payLaterRate" type="number" min="0" max="100" step="0.1" placeholder="Sesuai campaign seller"></div><div class="hint">Formula resmi: rate × (Customer Payment − Refund) × (1 + VAT).</div></div>'+
@@ -356,7 +356,7 @@ function renderFees(){
  hookOptionals();applyEligibility();
 }
 function hookOptionals(){
- var ids=["optGox","optPromo","optPromoPlus","optLive","optVideo","optPreorder","optShipSavings","optAffiliate","optVoucher","optShipping","optFbb","optPayment","optGrowthXtra","optLiveSpecial","optSAP","optPayLater","optCofunded","optMarketing"];
+ var ids=["optGox","optPromo","optPromoPlus","optLive","optVideo","optPreorder","optShipSavings","optAffiliate","optVoucher","optShipping","optFbb","optPayment","optGrowthXtra","optLiveSpecial","optSAP","optPayLater" ,"optCofunded"];
  ids.forEach(function(id){
   if($(id))$(id).addEventListener("change",function(){
    var map={optGox:"goxFields",optPreorder:"preorderFields",optAffiliate:"affiliateFields",optFbb:"fbbFields",optPayment:"paymentFields",optGrowthXtra:"gxpFields",optSAP:"sapFields",optPayLater:"payLaterFields",optCofunded:"cofundFields"};
@@ -598,7 +598,7 @@ function clearOutput(){
 function renderCoverage(){
  var c=db.metadata.coverage;
  $("dbSummary").innerHTML='<div class="db-chip"><b>'+c.shopee_public_category_rows+'</b><small>baris tarif Shopee yang terbaca</small></div><div class="db-chip"><b>'+c.tiktok_tokopedia_public_category_rows+'</b><small>baris kategori publik TikTok/Tokopedia</small></div><div class="db-chip"><b>'+c.lazada_official_parent_category_ranges+'</b><small>kategori Marketplace Lazada resmi</small></div><div class="db-chip"><b>'+c.blibli_categories+'</b><small>kategori induk kontrak Blibli</small></div>';
- $("dbNote").textContent="Status audit: Shopee menyebut 356 pilihan katalog, tetapi tarif yang berhasil dimuat baru 334 baris; TikTok/Tokopedia memiliki 658 baris tabel publik dan workbook resmi ternyata kalkulator formula, bukan tabel tarif statis—pemetaan kategori dan seluruh rumus belum diekstrak; Lazada memiliki 43 rentang kategori Marketplace resmi tetapi tidak cukup rinci untuk menghitung subkategori atau LazMall; Blibli memiliki 16 kategori induk dan sebagian tarif Online menunggu subkategori. Data yang belum pasti tidak dihitung.";
+ $("dbNote").textContent="Status audit: Shopee menyebut 356 pilihan katalog, tetapi tarif yang berhasil dimuat baru 334 baris; TikTok/Tokopedia memiliki 658 baris tabel publik, 657 baris telah dipetakan ke tarif dinamis resmi cluster dan satu belum dipetakan. Workbook resmi ternyata kalkulator formula, bukan tabel tarif statis. Lazada memiliki 43 rentang kategori Marketplace resmi tetapi tidak cukup rinci untuk menghitung subkategori atau LazMall; Blibli memiliki 16 kategori induk dan sebagian tarif Online menunggu subkategori. Data yang belum pasti tidak dihitung.";
  $("dbSources").innerHTML='Sumber: <a href="'+db.metadata.sources.shopee.official_admin+'" target="_blank">Shopee</a> · <a href="'+db.metadata.sources.tiktok_tokopedia.official_commission+'" target="_blank">TikTok Shop/Tokopedia</a> · <a href="'+db.metadata.sources.lazada.official_fee_summary+'" target="_blank">Lazada</a> · <a href="'+db.metadata.sources.blibli.official_contract+'" target="_blank">Blibli</a>';
 }
 function renderCategoryCount(){$("categoryCount").textContent=categoryCount().toLocaleString("id-ID")+" entri data";}
