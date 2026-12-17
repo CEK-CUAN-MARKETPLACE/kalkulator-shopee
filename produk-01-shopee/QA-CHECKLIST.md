@@ -27,7 +27,7 @@
 
 ## Status pemeriksaan 17 Desember 2026
 - [x] Build statis berhasil pada GitHub Actions; output dist berhasil dibuat dan artifact diunggah.
-- [x] Suite pengujian proyek yang ada: 88 lulus, 0 gagal.
+- [x] Suite pengujian proyek: 95 lulus, 0 gagal (termasuk 7 tes khusus kalkulator Shopee).
 - [x] Sintaks JavaScript inline pada halaman produk berhasil dikompilasi.
 - [x] Simulasi logika: target profit, biaya proses satu kali per pesanan, batas program per unit, dan validasi biaya Shopee Mall untuk toko non-Mall.
 - [ ] Uji browser nyata pada HP dan desktop.
