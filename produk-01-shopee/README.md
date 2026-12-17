@@ -48,4 +48,4 @@ Harga adalah hipotesis awal untuk diuji; jangan tampilkan sebagai harga live seb
 - Checklist QA ada di [QA-CHECKLIST.md](./QA-CHECKLIST.md).
 
 ## Status rilis
-Build dan tes otomatis terakhir harus diperiksa pada GitHub Actions setelah setiap perubahan. Belum ada klaim QA manual penuh sampai tes browser HP/desktop dan pencocokan settlement nyata selesai. Publikasi/ubah harga pada Lynk.id juga harus diverifikasi pada halaman publik.
+Build produksi berhasil, 100 tes otomatis lulus, dan GitHub Pages berhasil dideploy pada 18 Desember 2026. Halaman publik: https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/produk-01-shopee/index.html. Uji browser nyata HP/desktop dan pencocokan settlement masih belum selesai. Listing Lynk.id yang ada perlu diperbarui ke paket dan harga baru, lalu delivery pascapembayaran harus diuji.
