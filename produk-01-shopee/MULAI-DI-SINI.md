@@ -2,10 +2,10 @@
 
 Terima kasih sudah menggunakan CEK CUAN.
 
-Catatan produksi: tautan final harus dimasukkan setelah subdomain brand Cloudflare selesai dan lolos uji. Jangan kirim file dengan placeholder ini kepada pembeli.
+Akses aplikasi web diberikan melalui tautan pada pesan pengiriman setelah pembelian di Lynk.id. Simpan pesan tersebut agar mudah membuka aplikasi lagi.
 
 ## Mulai menghitung
-1. Buka aplikasi melalui tautan final yang diberikan dalam pesan pengiriman pembeli: [TAUTAN APLIKASI FINAL — isi setelah subdomain brand selesai]
+1. Buka tautan aplikasi web yang tercantum dalam pesan pengiriman Lynk.id.
 2. Cari nama produk atau kategori, lalu pilih subkategori yang paling sesuai dengan listing di Seller Centre.
 3. Masukkan harga jual dan HPP/modal produk.
 4. Atur tipe toko dan Gratis Ongkir XTRA sekali saja bila diperlukan.
