@@ -11,7 +11,7 @@ test("beginner-facing calculator asks only for product category, selling price, 
   for (const id of ["categorySearch", "price", "hpp"]) {
     assert.ok(html.includes(`id="${id}"`), `missing required input: ${id}`);
   }
-  assert.ok(html.includes("Cari cuan satu produk"));
+  assert.ok(html.includes("Cek cuan satu produk"));
   assert.ok(html.includes("Biaya tambahan (opsional)"));
   assert.ok(html.includes("Pengaturan toko & program (atur sekali)"));
 });
