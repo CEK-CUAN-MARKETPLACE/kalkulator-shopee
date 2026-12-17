@@ -101,12 +101,12 @@ function fees(price){
  if($("mallPayOn").checked)add("Biaya pembayaran Mall",capped(n("mallPayRate"),n("mallPayCap"),basis("mallPayBase")),pct(n("mallPayRate"))+" · batas per unit bila diisi");
  add("Biaya tambahan manual",basis("otherPercentBase")*n("otherPercent")/100*qty,pct(n("otherPercent")));
  add("Biaya logistik/lain per pesanan",n("logistics"));
- const feeTotal=items.reduce((s,x)=>s+x.amount,0),tax=$("taxOn").checked?sales*n("taxRate")/100:0;
+ const feeTotal=items.reduce((s,x)=>s+(x.name==="Biaya logistik/lain per pesanan"?0:x.amount),0),logistics=n("logistics"),tax=$("taxOn").checked?sales*n("taxRate")/100:0;
  const hpp=n("hpp")*qty,packing=n("packingCost"),ads=n("adsCost");
- const net=sales-feeTotal-tax,profit=net-hpp-packing-ads;
- const maxAdSpend=Math.max(0,sales-feeTotal-tax-hpp-packing);
+ const net=sales-feeTotal-tax,profit=net-hpp-packing-ads-logistics;
+ const maxAdSpend=Math.max(0,sales-feeTotal-tax-hpp-packing-logistics);
  const actualRoas=ads>0?sales/ads:null,breakEvenRoas=maxAdSpend>0?sales/maxAdSpend:null;
- return {sales,items,feeTotal,tax,hpp,packing,ads,profit,net,qty,adminRate,processFee,actualRoas,breakEvenRoas,maxAdSpend,eligibility:elig};
+ return {sales,items,feeTotal,logistics,tax,hpp,packing,ads,profit,net,qty,adminRate,processFee,actualRoas,breakEvenRoas,maxAdSpend,eligibility:elig};
 }
 function valid(){
  const issues=[],elig=eligibility();
@@ -135,13 +135,13 @@ function render(){
  $("priceOut").textContent=money(solved);$("profitOut").textContent=money(r.profit);$("netOut").textContent=money(r.net);$("roasOut").textContent=r.actualRoas===null?"—":r.actualRoas.toFixed(2)+"x";$("beRoasOut").textContent=r.breakEvenRoas===null?"Tidak impas":r.breakEvenRoas.toFixed(2)+"x";
  let html="<tr><td>Nilai penjualan setelah diskon</td><td>"+money(r.sales)+"</td></tr>";
  r.items.forEach(x=>html+="<tr><td>"+x.name+"<div class='muted'>"+x.note+"</div></td><td>"+money(x.amount)+"</td></tr>");
- html+="<tr><td>Total biaya seller (di luar pajak pemotongan)</td><td>"+money(r.feeTotal)+"</td></tr>";
+ html+="<tr><td>Total potongan marketplace</td><td>"+money(r.feeTotal)+"</td></tr>";
  if(r.tax>0)html+="<tr><td>Potongan pajak (terpisah)</td><td>"+money(r.tax)+"</td></tr>";
  html+="<tr><td>Total HPP</td><td>"+money(r.hpp)+"</td></tr><tr><td>Biaya kemasan</td><td>"+money(r.packing)+"</td></tr><tr><td>Biaya iklan</td><td>"+money(r.ads)+"</td></tr><tr><td>Batas biaya iklan agar impas</td><td>"+money(r.maxAdSpend)+"</td></tr><tr><td><b>Profit setelah HPP, kemasan & iklan</b></td><td><b>"+money(r.profit)+"</b></td></tr>";
  $("rows").innerHTML=html;
- $("eligibilityNote").textContent=r.eligibility.adminFree?"Akun Non-Star memenuhi pengecualian biaya administrasi pada tanggal transaksi ini.":(r.eligibility.processFree?"Biaya proses pesanan dibebaskan karena masih termasuk 50 pesanan pertama Non-Star lama.":"Tidak terdeteksi pengecualian biaya admin/proses. Pastikan input tanggal dan jumlah pesanan benar.");$("status").className="note good";$("status").textContent=manual>0?"Harga jual manual sedang diperiksa. Harga rekomendasi tetap ditampilkan sebagai pembanding.":"Harga rekomendasi dihitung untuk target profit "+pct(n("target"))+" dari total HPP.";
+ $("eligibilityNote").textContent=r.eligibility.adminFree?"Akun Non-Star memenuhi pengecualian biaya administrasi pada tanggal transaksi ini.":(r.eligibility.processFree?"Biaya proses pesanan dibebaskan karena masih termasuk 50 pesanan pertama Non-Star lama.":"Tidak terdeteksi pengecualian biaya admin/proses. Pastikan input tanggal dan jumlah pesanan benar.");$("status").className="note good";$("status").textContent=manual>0?"Harga jual manual sedang diperiksa. Harga rekomendasi tetap ditampilkan sebagai pembanding.":"Harga rekomendasi dihitung untuk target profit "+(n("targetRp")>0?money(n("targetRp"))+" per unit":pct(n("target"))+" dari HPP")+".";
  $("resultNote").textContent="Harga rekomendasi: "+money(solved)+" per unit. "+(manual>0?"Harga manual "+money(manual)+" menghasilkan profit "+money(r.profit)+". ":"")+"Uang bersih belum tentu sama dengan saldo akhir jika ada komponen settlement lain yang tidak dimasukkan.";
- lastSummary=["CEK CUAN SHOPEE CALCULATOR","Tipe toko: "+$("seller").value,"Tarif administrasi efektif: "+pct(r.adminRate),"HPP/unit: "+money(n("hpp")),"Jumlah unit: "+r.qty,"Harga rekomendasi/unit: "+money(solved),"Harga yang dicek/unit: "+money(price),"Profit setelah HPP, kemasan & iklan/pesanan: "+money(r.profit),"Uang bersih estimasi: "+money(r.net),"Total biaya seller: "+money(r.feeTotal),"ROAS aktual: "+(r.actualRoas===null?"tidak diisi":r.actualRoas.toFixed(2)+"x"),"ROAS impas: "+(r.breakEvenRoas===null?"tidak tersedia":r.breakEvenRoas.toFixed(2)+"x"),"Tanggal simulasi: "+$("date").value].join("\n");
+ lastSummary=["CEK CUAN SHOPEE CALCULATOR","Tipe toko: "+$("seller").value,"Tarif administrasi efektif: "+pct(r.adminRate),"HPP/unit: "+money(n("hpp")),"Jumlah unit: "+r.qty,"Harga rekomendasi/unit: "+money(solved),"Harga yang dicek/unit: "+money(price),"Profit setelah HPP, kemasan & iklan/pesanan: "+money(r.profit),"Uang bersih estimasi: "+money(r.net),"Total potongan marketplace: "+money(r.feeTotal),"Biaya operasional tambahan: "+money(r.logistics+r.packing+r.ads),"ROAS aktual: "+(r.actualRoas===null?"tidak diisi":r.actualRoas.toFixed(2)+"x"),"ROAS impas: "+(r.breakEvenRoas===null?"tidak tersedia":r.breakEvenRoas.toFixed(2)+"x"),"Tanggal simulasi: "+$("date").value].join("\n");
 }
 $("calculate").addEventListener("click",render);
 $("copy").addEventListener("click",async()=>{if(!lastSummary)render();if(!lastSummary)return;try{await navigator.clipboard.writeText(lastSummary);$("status").textContent="Ringkasan berhasil disalin.";}catch(e){$("status").textContent="Salin otomatis tidak tersedia. Pilih dan salin ringkasan dari hasil."; }});
