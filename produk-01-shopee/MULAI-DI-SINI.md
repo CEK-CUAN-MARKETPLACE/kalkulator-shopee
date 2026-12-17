@@ -3,7 +3,7 @@
 Terima kasih sudah membeli CEK CUAN.
 
 ## Langkah pertama
-1. Buka aplikasi: https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/produk-01-shopee/
+1. Buka aplikasi: https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/produk-01-shopee/index.html
 2. Buka panduan penggunaan di folder produk.
 3. Siapkan tipe toko, tanggal upload produk pertama, jumlah pesanan selesai, dan tarif aktual dari Seller Centre.
 4. Masukkan HPP, diskon, biaya kemasan, logistik, dan biaya iklan.
