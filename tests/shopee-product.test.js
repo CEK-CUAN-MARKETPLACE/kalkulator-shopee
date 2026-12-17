@@ -32,10 +32,18 @@ test("normal seller flow has no date inputs or internal product sequence label",
 test("small product update area contains no fabricated customer count or testimonials", () => {
   assert.ok(html.includes("KABAR CEK CUAN"));
   assert.ok(html.includes("pencarian subkategori"));
-  assert.ok(html.includes("Lihat katalog"));
-  assert.ok(html.includes("https://lynk.id/ridwanpangestu0706"));
+  assert.ok(html.includes("Panduan singkat"));
+  assert.ok(html.includes('href="./panduan.html"'));
+  assert.equal(html.includes("ridwanpangestu0706"), false);
   assert.equal(/\b\d+[,.]?\d*\s*(seller|pengguna|pembeli)\b/i.test(html), false);
   assert.equal(/dipakai oleh\s+\d+/i.test(html), false);
+});
+
+test("visual identity uses readable typography, calm palette and a responsive decorative hero mark", () => {
+  assert.ok(html.includes("Plus Jakarta Sans"));
+  assert.ok(html.includes("--pine:#174247"));
+  assert.ok(html.includes("prefers-reduced-motion"));
+  assert.ok(html.includes('class="hero-art"'));
 });
 
 test("category database is labelled partial secondary reference and is packaged with meaningful rows", () => {
