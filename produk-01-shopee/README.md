@@ -1,33 +1,49 @@
-# Produk 01 — CEK CUAN Shopee Calculator
+# Produk 01 — CEK CUAN Shopee Seller Profit Kit
 
-Produk kalkulator mandiri untuk seller Shopee, dibuat sebagai bagian dari katalog CEK CUAN.
+Produk digital untuk seller Shopee pemula, reseller, dropshipper, dan UMKM. Positioning: **Seller Profit Decision Kit**, bukan sekadar kalkulator potongan.
 
-## File produk
-- Aplikasi: [produk-01-shopee/index.html](./produk-01-shopee/index.html)
-- Panduan: [produk-01-shopee/panduan.html](./produk-01-shopee/panduan.html)
-- Kebijakan data tarif: [DATA-TARIF.md](./produk-01-shopee/DATA-TARIF.md)
-- Materi listing: [MATERI-LYNKID.md](./produk-01-shopee/MATERI-LYNKID.md)
+## Aplikasi dan panduan
+- Aplikasi: [index.html](./index.html)
+- Panduan pengguna: [panduan.html](./panduan.html)
+- Riset kompetitor, tarif, dan USP: [DATA-TARIF.md](./DATA-TARIF.md)
+- Materi listing Lynk.id: [MATERI-LYNKID.md](./MATERI-LYNKID.md)
+- Strategi harga: [PRICE-STRATEGY.md](./PRICE-STRATEGY.md)
 
-## Prinsip akurasi
-Tarif administrasi Shopee wajib diinput berdasarkan kategori, tipe toko, dan tanggal transaksi dari Seller Centre. Aplikasi tidak mengisi tarif kategori dari estimasi pihak ketiga. Biaya proses Rp1.250/transaksi dan biaya Pre-order 3% untuk kategori tertentu dirujuk dari Syarat Layanan Shopee yang diperiksa 17 Desember 2026. Program lain diinput manual.
+## Bonus
+- [Template pembukuan seller CSV](./bonus/template-pembukuan-seller.csv)
+- [Template simulasi SKU CSV](./bonus/template-simulasi-sku.csv)
+- [Checklist optimasi Shopee CSV](./bonus/checklist-optimasi-shopee.csv)
 
 ## Fitur
-- Status Non-Star, Star, Star+, Shopee Mall.
-- Input biaya administrasi dan biaya proses.
-- Simulasi Gratis Ongkir XTRA, Promo XTRA/XTRA+, Pre-order, affiliate, biaya Mall, pajak, logistik, dan biaya manual.
-- Harga jual rekomendasi berdasarkan target profit.
-- Pemeriksaan harga jual manual.
-- Rincian biaya, estimasi profit, uang bersih, dan salin ringkasan.
-- Responsive untuk HP dan desktop.
-- Tanpa login, backend, database berbayar, atau langganan.
+- Status toko Non-Star, Star, Star+, Shopee Mall.
+- Pemeriksaan pengecualian biaya admin dan biaya proses untuk Non-Star lama berdasarkan tanggal upload produk pertama dan jumlah pesanan selesai.
+- Input tarif administrasi aktual dan biaya program dari Seller Centre.
+- Simulasi Gratis Ongkir XTRA, Promo XTRA/XTRA+, Pre-order, affiliate, biaya Mall, PPh 22, biaya logistik, kemasan, dan iklan.
+- Harga rekomendasi berdasarkan target profit persentase HPP atau nominal rupiah per unit.
+- Profit setelah HPP, kemasan, logistik, dan biaya iklan per pesanan.
+- ROAS aktual dan ROAS impas minimum.
+- Simpan simulasi SKU pada browser lokal.
+- Rincian potongan, estimasi dana bersih, salin ringkasan.
+- Responsive untuk HP dan desktop; tanpa login, backend berbayar, atau langganan.
 
-## Build
-Build root scripts/build.js menyalin aplikasi dan panduan ke dist/produk-01-shopee/. Perintah build: npm run build. Perintah tes proyek: npm test.
+## Akurasi dan batasan
+- Tarif kategori administrasi diinput manual dari Seller Centre; tidak ada klaim tarif otomatis.
+- Aplikasi bukan produk resmi Shopee dan tidak terhubung ke akun Shopee.
+- Simpan SKU hanya di browser lokal, bukan cloud sync.
+- Hasil adalah estimasi berdasarkan input; cocokkan dengan rincian settlement pesanan.
+- Tidak ada proteksi lisensi teknis atau login. Akses personal diberlakukan melalui ketentuan penggunaan, bukan DRM.
 
-## Batasan rilis
-- Belum terhubung ke akun Shopee; tidak mengambil tarif otomatis.
-- Tidak ada login, kode aktivasi, atau pembatasan per pembeli. URL web publik dapat dibagikan.
-- Build statis dan 95 tes otomatis proyek lulus, termasuk 7 tes khusus kalkulator Shopee pada 17 Desember 2026; sintaks JavaScript dan beberapa skenario logika produk juga diperiksa.
-- Belum menyelesaikan verifikasi QA manual pada HP dan desktop serta perbandingan hasil dengan settlement toko riil.
-- Listing Lynk.id belum dipublikasikan.
-- Jangan menyatakan siap dijual sebelum uji browser dan deploy publik selesai.
+## Paket penjualan yang direncanakan
+- Basic Rp49.900 — aplikasi + panduan.
+- Growth Rp79.900 — Basic + template pembukuan/SKU + checklist.
+- Complete Rp89.900 — Growth + template listing dan materi seller.
+
+Harga adalah hipotesis awal untuk diuji; jangan tampilkan sebagai harga live sebelum diatur pada Lynk.id.
+
+## Build & tests
+- `npm run build` menghasilkan folder `dist/` dengan aplikasi, panduan, dan bonus.
+- `npm test` menjalankan tes otomatis proyek.
+- Checklist QA ada di [QA-CHECKLIST.md](./QA-CHECKLIST.md).
+
+## Status rilis
+Build dan tes otomatis terakhir harus diperiksa pada GitHub Actions setelah setiap perubahan. Belum ada klaim QA manual penuh sampai tes browser HP/desktop dan pencocokan settlement nyata selesai. Publikasi/ubah harga pada Lynk.id juga harus diverifikasi pada halaman publik.
