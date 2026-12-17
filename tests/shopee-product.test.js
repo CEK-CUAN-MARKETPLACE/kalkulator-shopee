@@ -54,6 +54,21 @@ test("guide page matches the compact store setup and refreshed brand style", () 
   assert.equal(guide.includes("ridwanpangestu0706"), false);
 });
 
+test("navy dark theme is the default, with a saved light/dark preference on the calculator and guide", () => {
+  const guide = fs.readFileSync(path.join(root, "produk-01-shopee", "panduan.html"), "utf8");
+  assert.ok(html.includes('<html lang="id" data-theme="dark">'));
+  assert.ok(html.includes('id="themeToggle"'));
+  assert.ok(html.includes('localStorage.getItem("cekCuanTheme")'));
+  assert.ok(html.includes('localStorage.setItem("cekCuanTheme", next)'));
+  assert.ok(html.includes(':root[data-theme="dark"] .panel'));
+  assert.ok(html.includes(':root[data-theme="dark"] .profit-box'));
+  assert.ok(html.includes('themeMeta.setAttribute("content"'));
+  assert.ok(guide.includes('<html lang="id" data-theme="dark">'));
+  assert.ok(guide.includes('id="themeToggle"'));
+  assert.ok(guide.includes('localStorage.setItem("cekCuanTheme",next)'));
+  assert.ok(guide.includes(':root[data-theme="dark"] .card'));
+});
+
 test("category database is labelled partial secondary reference and is packaged with meaningful rows", () => {
   assert.equal(data.metadata.status, "secondary_reference_partial_coverage");
   assert.equal(data.rows.length, 312);
