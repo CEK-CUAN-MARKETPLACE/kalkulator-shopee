@@ -15,6 +15,8 @@ Produk digital untuk seller Shopee pemula, reseller, dropshipper, dan UMKM. Posi
 - [Template pembukuan seller CSV](./bonus/template-pembukuan-seller.csv)
 - [Template simulasi SKU CSV](./bonus/template-simulasi-sku.csv)
 - [Checklist optimasi Shopee CSV](./bonus/checklist-optimasi-shopee.csv)
+- [Template judul listing Shopee CSV](./bonus/template-listing-shopee.csv)
+- [20 hook konten seller](./bonus/bank-hook-konten-seller.md)
 
 ## Fitur
 - Status toko Non-Star, Star, Star+, Shopee Mall.
