@@ -1,37 +1,46 @@
-# QA Checklist — CEK CUAN Shopee Calculator
+# QA Checklist — CEK CUAN Shopee Seller Profit Kit
 
-## Uji fungsi wajib
-- [ ] Halaman aplikasi terbuka tanpa error.
-- [ ] Tampilan HP 360px, 390px, dan desktop.
-- [ ] Tarif administrasi kosong menahan perhitungan dan menampilkan instruksi.
-- [ ] Tarif 5%, HPP Rp40.000, qty 1, diskon 0, target 30% menghasilkan harga yang mencapai profit minimal Rp12.000.
-- [ ] Biaya proses Rp1.250 dihitung satu kali walau qty lebih dari 1.
-- [ ] Diskon seller mengurangi basis penjualan dan administrasi.
-- [ ] Batas maksimum program diterapkan per unit jika diisi.
+## A. Fungsi aplikasi
+- [ ] Halaman terbuka tanpa error pada browser Chrome Android dan desktop.
+- [ ] Layout terbaca pada lebar 360px, 390px, dan 1366px.
+- [ ] Tarif administrasi kosong menahan perhitungan jika pengecualian tidak berlaku.
+- [ ] Non-Star lama yang masih dalam 6 bulan dan belum mencapai 50 pesanan mendapat admin 0%.
+- [ ] Non-Star lama yang sudah melewati 6 bulan dikenai tarif admin input.
+- [ ] 50 pesanan proses pertama Non-Star lama dibebaskan; pesanan ke-51 dikenai biaya proses.
+- [ ] Toko Non-Star baru setelah 1 Agustus 2026 tidak mendapat pengecualian lama.
+- [ ] Biaya proses dihitung sekali per pesanan, bukan per unit.
+- [ ] Diskon seller mengurangi dasar administrasi.
+- [ ] Program per unit dan batas maksimal per unit dihitung benar.
 - [ ] Program nonaktif tidak menambah biaya.
 - [ ] Pre-order hanya masuk saat checkbox aktif.
-- [ ] Affiliate dan pajak atas komisi dihitung terpisah.
-- [ ] Biaya Mall ditolak untuk tipe toko non-Mall.
-- [ ] PPh 22 tampil terpisah dari profit operasional.
-- [ ] Harga manual dibandingkan dengan harga rekomendasi.
+- [ ] Affiliate dan pajak komisi dihitung terpisah.
+- [ ] Biaya Mall ditolak untuk toko non-Mall.
+- [ ] Target profit nominal mengalahkan target persentase jika diisi.
+- [ ] Profit mengurangi HPP, kemasan, logistik, dan iklan.
+- [ ] Dana bersih marketplace dipisahkan dari biaya operasional.
+- [ ] ROAS aktual = omzet / biaya iklan.
+- [ ] ROAS impas minimum dihitung berdasarkan sisa kontribusi untuk biaya iklan.
+- [ ] Simpan dan muat SKU berjalan pada browser yang sama.
 - [ ] Reset mengembalikan input default.
-- [ ] Salin ringkasan berfungsi atau memberi fallback yang jelas.
+- [ ] Salin ringkasan berfungsi atau menampilkan fallback yang jelas.
 
-## Uji integritas
+## B. Integritas data
 - [ ] Cocokkan satu transaksi nyata dengan rincian settlement Shopee.
-- [ ] Cocokkan biaya admin dengan Seller Centre akun dan kategori yang benar.
-- [ ] Uji tanggal transaksi dan perubahan tarif.
-- [ ] Periksa konsol browser bebas error.
-- [ ] Uji link panduan dari aplikasi.
-- [ ] Pastikan halaman publik dapat diakses tanpa login.
+- [ ] Cocokkan tarif admin dengan Seller Centre dan kategori yang tepat.
+- [ ] Cocokkan biaya program dengan rincian penghasilan toko.
+- [ ] Periksa tanggal dan masa pengecualian Non-Star lama.
+- [ ] Pastikan tanggal pemeriksaan sumber dan batasan tarif terlihat.
 
-## Status pemeriksaan 17 Desember 2026
-- [x] Build statis berhasil pada GitHub Actions; output dist berhasil dibuat dan artifact diunggah.
-- [x] Suite pengujian proyek: 95 lulus, 0 gagal (termasuk 7 tes khusus kalkulator Shopee).
-- [x] Sintaks JavaScript inline pada halaman produk berhasil dikompilasi.
-- [x] Simulasi logika: target profit, biaya proses satu kali per pesanan, batas program per unit, dan validasi biaya Shopee Mall untuk toko non-Mall.
-- [ ] Uji browser nyata pada HP dan desktop.
-- [ ] Cocokkan hasil dengan settlement pesanan toko nyata.
-- [ ] Verifikasi URL produksi setelah hosting memperbarui aset.
+## C. Paket penjualan
+- [ ] Aplikasi, panduan, template pembukuan, template SKU, checklist bisa dibuka.
+- [ ] File bonus bisa diunduh dan dibuka di Excel/Google Sheets.
+- [ ] Gambar utama Lynk terbaca di layar HP.
+- [ ] Deskripsi menyebut batasan tarif manual dan penyimpanan SKU lokal.
+- [ ] Harga paket sama antara listing, materi promosi, dan file produk.
+- [ ] Pengiriman produk otomatis setelah pembayaran berhasil.
+- [ ] Pembelian uji berhasil dan buyer menerima file/link.
 
-Checklist ini membedakan tes build/logika dari uji manual. Produk belum boleh diklaim lolos QA penuh sebelum tiga pemeriksaan terakhir selesai.
+## Status
+- Build dan suite tes otomatis sebelumnya lulus, tetapi setiap perubahan baru wajib menjalankan ulang pipeline.
+- Tes browser nyata dan pencocokan settlement masih belum selesai.
+- Status publik Lynk harus diverifikasi ulang setelah edit listing.
