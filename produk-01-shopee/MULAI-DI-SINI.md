@@ -2,8 +2,10 @@
 
 Terima kasih sudah menggunakan CEK CUAN.
 
+Catatan produksi: tautan final harus dimasukkan setelah subdomain brand Cloudflare selesai dan lolos uji. Jangan kirim file dengan placeholder ini kepada pembeli.
+
 ## Mulai menghitung
-1. Buka aplikasi: https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/produk-01-shopee/index.html
+1. Buka aplikasi melalui tautan final yang diberikan dalam pesan pengiriman pembeli: [TAUTAN APLIKASI FINAL — isi setelah subdomain brand selesai]
 2. Cari nama produk atau kategori, lalu pilih subkategori yang paling sesuai dengan listing di Seller Centre.
 3. Masukkan harga jual dan HPP/modal produk.
 4. Atur tipe toko dan Gratis Ongkir XTRA sekali saja bila diperlukan.
