@@ -4,13 +4,14 @@ Kalkulator biaya marketplace, harga jual, dan profit seller. Aplikasi produksi m
 
 ## Status publikasi
 
-- **Preview teknis sementara (GitHub Pages):** https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/
-- **Panduan preview:** https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/panduan.html
-- **Hosting aktif:** Cloudflare Workers — https://cek-cuan-marketplace.ridwanpangestu0706.workers.dev/
-- **Panduan pengguna:** https://cek-cuan-marketplace.ridwanpangestu0706.workers.dev/panduan (Cloudflare clean URL dapat mengarahkan dari `panduan.html`).
-- URL Cloudflare Workers merupakan tautan aplikasi produksi. Worker publik sudah menyajikan cache PWA `cek-cuan-marketplace-v7` pada pemeriksaan publik 15 Desember 2026.
+- **Repository sumber:** https://github.com/CEK-CUAN-MARKETPLACE/kalkulator-shopee
+- **Cloudflare Worker:** `cek-cuan-marketplace` — build terbaru dari repository organisasi sudah berhasil.
+- **URL produksi beridentitas brand:** menunggu penggantian subdomain akun `workers.dev`.
+- **Rute Produk 1 setelah subdomain final tersedia:** `/produk-01-shopee/index.html`.
+- **Panduan Produk 1 setelah subdomain final tersedia:** `/produk-01-shopee/panduan.html`.
+- Tautan GitHub Pages lama bukan tautan distribusi atau penjualan. Jangan gunakan sebagai URL produk.
 
-GitHub Pages lama bukan tautan penjualan. Kalkulator lama diarsipkan sebagai `legacy-calculator-v1.html` dan tidak masuk paket produksi.
+Subdomain `workers.dev` akun masih dalam proses rebranding. Jangan salin URL sementara ke listing Lynk.id atau pesan pengiriman pembeli sebelum tautan final diuji.
 
 ## Produk 01 — CEK CUAN Shopee Calculator
 
