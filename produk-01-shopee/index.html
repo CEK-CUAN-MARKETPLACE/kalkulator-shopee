@@ -103,8 +103,8 @@ function fees(price){
  add("Biaya logistik/lain per pesanan",n("logistics"));
  const feeTotal=items.reduce((s,x)=>s+(x.name==="Biaya logistik/lain per pesanan"?0:x.amount),0),logistics=n("logistics"),tax=$("taxOn").checked?sales*n("taxRate")/100:0;
  const hpp=n("hpp")*qty,packing=n("packingCost"),ads=n("adsCost");
- const net=sales-feeTotal-tax,profit=net-hpp-packing-ads-logistics;
- const maxAdSpend=Math.max(0,sales-feeTotal-tax-hpp-packing-logistics);
+ const net=sales-feeTotal-tax,profit=sales-feeTotal-hpp-packing-ads-logistics;
+ const maxAdSpend=Math.max(0,sales-feeTotal-hpp-packing-logistics);
  const actualRoas=ads>0?sales/ads:null,breakEvenRoas=maxAdSpend>0?sales/maxAdSpend:null;
  return {sales,items,feeTotal,logistics,tax,hpp,packing,ads,profit,net,qty,adminRate,processFee,actualRoas,breakEvenRoas,maxAdSpend,eligibility:elig};
 }
