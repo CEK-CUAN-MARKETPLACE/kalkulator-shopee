@@ -35,8 +35,12 @@ Seller Shopee pemula, reseller, dropshipper, affiliate seller, dan UMKM yang ing
 5. Lihat harga jual, profit, dan ROAS impas.
 6. Simpan simulasi SKU di browser.
 
-## Aplikasi
-https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/produk-01-shopee/index.html
+## Aplikasi dan panduan
+
+- Aplikasi: [TAUTAN APLIKASI FINAL — isi setelah subdomain brand selesai]
+- Panduan: [TAUTAN PANDUAN FINAL — isi setelah subdomain brand selesai]
+
+> Catatan internal: jangan publikasikan listing sampai dua tautan di atas diganti dengan URL Cloudflare beridentitas CEK CUAN dan diuji.
 
 ## Catatan transparansi
 CEK CUAN bukan produk resmi Shopee dan tidak terhubung ke akun Shopee. Tarif kategori dan program dapat berubah serta berbeda menurut akun. Pengguna wajib memasukkan tarif aktual dari Seller Centre. Hasil adalah estimasi, bukan jaminan profit. Data SKU disimpan di browser lokal dan tidak otomatis tersinkron ke perangkat lain. Tidak ada login atau proteksi lisensi teknis.
