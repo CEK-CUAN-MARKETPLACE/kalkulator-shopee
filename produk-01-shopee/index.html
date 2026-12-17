@@ -362,7 +362,7 @@ function updateSelectedCard() {
   $("selectedRate").textContent = rate === null || !Number.isFinite(rate) ? "Cek tarif" : rate.toLocaleString("id-ID") + "%";
   $("selectedHint").textContent = rate === null || !Number.isFinite(rate)
     ? "Tarif untuk tipe toko ini belum ada di database. Masukkan angka dari Seller Centre pada koreksi manual."
-    : "Tarif referensi kategori. Cocokkan subkategori dan persentase akhir di Seller Centre sebelum menetapkan harga.";
+    : "Database referensi sekunder parsial (snapshot 25 Nov 2026; 312 baris, 276 jalur unik). Cocokkan subkategori dan tarif di Seller Centre.";
   $("manualDetails").open = rate === null || !Number.isFinite(rate);
 }
 
@@ -399,6 +399,14 @@ function renderSearchResults(matches) {
       });
       host.appendChild(button);
     });
+  }
+  if (matches.length) {
+    const manualButton = document.createElement("button");
+    manualButton.type = "button";
+    manualButton.className = "result-option";
+    manualButton.innerHTML = "<strong>Tidak menemukan kategori yang pas?</strong><small>Gunakan kategori manual dan isi tarif Seller Centre.</small>";
+    manualButton.addEventListener("click", showCustomCategory);
+    host.appendChild(manualButton);
   }
   host.classList.add("show");
 }
