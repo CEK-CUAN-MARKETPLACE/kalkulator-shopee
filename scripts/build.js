@@ -19,6 +19,8 @@ const appFiles = [
   "data/tiktok-tokopedia-dynamic-commission-2026-09-16.json",
   "produk-01-shopee/index.html",
   "produk-01-shopee/panduan.html",
+  "produk-01-shopee/MULAI-DI-SINI.md",
+  "produk-01-shopee/KETENTUAN-PENGGUNAAN.md",
   "produk-01-shopee/bonus/template-pembukuan-seller.csv",
   "produk-01-shopee/bonus/template-simulasi-sku.csv",
   "produk-01-shopee/bonus/checklist-optimasi-shopee.csv"
