@@ -25,5 +25,13 @@
 - [ ] Uji link panduan dari aplikasi.
 - [ ] Pastikan halaman publik dapat diakses tanpa login.
 
-## Status
-Belum dijalankan pada browser produksi. Checklist ini adalah kriteria penerimaan, bukan klaim bahwa semua tes telah lulus.
+## Status pemeriksaan 17 Desember 2026
+- [x] Build statis berhasil pada GitHub Actions; output dist berhasil dibuat dan artifact diunggah.
+- [x] Suite pengujian proyek yang ada: 88 lulus, 0 gagal.
+- [x] Sintaks JavaScript inline pada halaman produk berhasil dikompilasi.
+- [x] Simulasi logika: target profit, biaya proses satu kali per pesanan, batas program per unit, dan validasi biaya Shopee Mall untuk toko non-Mall.
+- [ ] Uji browser nyata pada HP dan desktop.
+- [ ] Cocokkan hasil dengan settlement pesanan toko nyata.
+- [ ] Verifikasi URL produksi setelah hosting memperbarui aset.
+
+Checklist ini membedakan tes build/logika dari uji manual. Produk belum boleh diklaim lolos QA penuh sebelum tiga pemeriksaan terakhir selesai.
