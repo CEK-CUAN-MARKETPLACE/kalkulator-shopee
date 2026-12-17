@@ -12,9 +12,9 @@
 **Hook:** Jangan cuma lihat omzet. Hitung profit setelah biaya marketplace, HPP, kemasan, logistik, dan iklan.
 
 **Paket / opsi:**
-- Basic — Rp49.900: aplikasi kalkulator + panduan + sumber tarif.
-- Growth — Rp79.900: semua Basic + template pembukuan seller + template simulasi SKU + checklist optimasi.
-- Complete — Rp89.900: semua Growth + template kerja listing + materi kerja seller.
+- Basic — Rp29.900: aplikasi kalkulator + panduan + sumber tarif.
+- Growth — Rp49.900: semua Basic + template pembukuan seller + template simulasi SKU + checklist optimasi.
+- Complete — Rp69.900: semua Growth + template judul listing Shopee + bank 20 hook konten seller.
 
 **Aplikasi:** https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/produk-01-shopee/index.html
 
@@ -27,7 +27,7 @@
 - bonus/checklist-optimasi-shopee.csv
 
 ## Gambar listing
-Gunakan empat gambar final dari paket cek_cuan_marketing_assets.zip:
+Gunakan empat gambar final dari paket cek_cuan_marketing_assets.zip (pastikan gambar harga memakai harga Rp29.900 / Rp49.900 / Rp69.900):
 1. 01-cover-cek-cuan.png
 2. 02-fitur-utama.png
 3. 03-transparansi-tarif.png
