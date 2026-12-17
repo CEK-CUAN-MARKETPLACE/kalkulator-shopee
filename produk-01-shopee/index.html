@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<meta name="description" content="Kalkulator biaya, harga jual, dan profit untuk seller Shopee. Tarif dapat diisi dari Seller Centre.">
+<title>CEK CUAN Shopee Calculator</title>
+<style>
+:root{color-scheme:dark;--bg:#081321;--panel:#10243a;--panel2:#0b1b2c;--line:#294763;--text:#f4f7fb;--muted:#a9bbcc;--gold:#e5a83b;--green:#36c58a;--red:#ff9b8e;--blue:#8fc9ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#1b3b5b 0,transparent 38%),linear-gradient(155deg,#10243a,#07111d 72%);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:980px;margin:auto;padding:22px 15px 48px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}.brand{display:flex;align-items:center;gap:11px}.mark{width:43px;height:43px;border-radius:13px;background:linear-gradient(145deg,#f5ca70,#bd8426);display:grid;place-items:center;color:#14253a;font-weight:950;font-size:17px}.eyebrow{color:var(--gold);font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}.brand b{font-size:14px}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav a{color:#d9e9f8;text-decoration:none;border:1px solid #47627c;border-radius:999px;padding:7px 11px;font-size:11px;font-weight:800;background:#17324a}
+h1{font-size:clamp(29px,5vw,43px);line-height:1.1;letter-spacing:-.04em;margin:7px 0 10px}.lead{color:#c4d3e0;max-width:760px;margin:0 0 20px}.card{background:linear-gradient(150deg,#15304a,#10243a 78%);border:1px solid #385570;border-radius:17px;padding:18px;margin:13px 0;box-shadow:0 12px 30px #0003}.section{color:var(--gold);font-size:10px;letter-spacing:.15em;font-weight:900;text-transform:uppercase}h2{font-size:18px;margin:3px 0 14px}h3{font-size:13px;margin:0 0 9px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.full{grid-column:1/-1}label{font-size:12px;font-weight:800;color:#e2ebf3}input,select{width:100%;min-width:0;background:#071827;border:1px solid #55718a;border-radius:10px;padding:11px 12px;color:#f7fafc;font:inherit}input:focus,select:focus{outline:2px solid #e5a83b70;border-color:var(--gold)}small,.muted{font-size:11px;color:var(--muted)}.check{display:flex;align-items:flex-start;gap:9px;padding:10px;border:1px solid #47627b;border-radius:11px;background:#0a1d2e}.check input{width:18px;height:18px;flex:0 0 18px;margin:2px 0 0;accent-color:var(--green)}.check label{font-size:12px;cursor:pointer}.programs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.program{background:#0a1d2e;border:1px solid #47627b;border-radius:12px;padding:12px}.program .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.program .fields.one{grid-template-columns:1fr}.program input{padding:9px}.note{border:1px solid #466783;border-left:4px solid var(--blue);background:#0a1e30;border-radius:11px;padding:11px 13px;color:#e1eaf2;font-size:12px;margin-top:12px}.note.warn{border-left-color:var(--gold)}.note.good{border-left-color:var(--green)}.note.bad{border-left-color:var(--red)}.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}button{border:0;border-radius:10px;padding:11px 16px;font:inherit;font-size:12px;font-weight:900;cursor:pointer}.primary{background:var(--gold);color:#182536}.secondary{background:#1a3a57;border:1px solid #55718a;color:#eef6fb}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.metric{background:#091b2b;border:1px solid #3b5873;border-radius:12px;padding:12px}.metric small{display:block}.metric b{display:block;font-size:19px;margin-top:4px;font-variant-numeric:tabular-nums}.metric.main{background:linear-gradient(140deg,#17513f,#103b3a);border-color:#378a6a}.metric.main b{font-size:25px;color:#7cf0bb}table{width:100%;border-collapse:collapse;margin-top:12px}td{padding:9px 3px;border-bottom:1px solid #38536d;font-size:12px;vertical-align:top}td:last-child{text-align:right;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.source a{color:#b8dfff}.footer{text-align:center;color:#91a8bc;font-size:10px;padding:22px 0}[hidden]{display:none!important}
+@media(max-width:650px){main{padding:15px 11px 35px}.card{padding:14px}.grid,.programs{grid-template-columns:1fr}.full{grid-column:auto}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric.main{grid-column:1/-1}}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><div class="mark">CC</div><div><div class="eyebrow">Seller Tools · Produk 01</div><b>CEK CUAN SHOPEE CALCULATOR</b></div></div><nav class="nav"><a href="./panduan.html">Panduan Pengguna ↗</a><a href="#sources">Sumber Tarif</a></nav></header>
+<div class="eyebrow">Kalkulator biaya, harga jual & profit</div>
+<h1>Jangan asal pasang harga.<br><span style="color:var(--gold)">Hitung dulu cuannya.</span></h1>
+<p class="lead">Simulasikan biaya Shopee berdasarkan tarif akunmu, program yang diikuti, modal produk, dan target profit. Tarif administrasi diisi dari Seller Centre agar hasil tidak bergantung pada tebakan.</p>
+<section class="card"><div class="section">01 · Tarif toko</div><h2>Masukkan tarif dari Seller Centre</h2>
+<div class="grid">
+<div class="field"><label for="seller">Tipe toko</label><select id="seller"><option>Non-Star</option><option>Star</option><option>Star+</option><option>Shopee Mall</option></select></div>
+<div class="field"><label for="date">Tanggal transaksi</label><input id="date" type="date"></div>
+<div class="field"><label for="adminRate">Biaya administrasi (%)</label><input id="adminRate" type="number" min="0" max="100" step=".01" placeholder="Isi sesuai kategori & tipe toko"><small>Wajib diisi dari Seller Centre. Jangan gunakan tarif kategori perkiraan sebagai angka resmi.</small></div>
+<div class="field"><label for="processFee">Biaya proses pesanan (Rp/pesanan)</label><input id="processFee" type="number" min="0" step="1" value="1250"><small>Referensi Syarat Layanan Shopee: Rp1.250 per transaksi selesai. Ubah bila akun mendapat pengecualian resmi.</small></div>
+<div class="field"><label for="discount">Diskon/voucher yang ditanggung penjual per unit (Rp)</label><input id="discount" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label for="qty">Jumlah unit SKU dalam satu pesanan</label><input id="qty" type="number" min="1" step="1" value="1"></div>
+</div><div class="note warn">Persentase biaya administrasi Shopee berbeda menurut kategori, status toko, dan ketentuan akun. Salin tarif aktual dari Seller Centre atau rincian biaya pesanan. Biaya proses dihitung sekali per pesanan, bukan per unit.</div></section>
+<section class="card"><div class="section">02 · Program tambahan</div><h2>Aktifkan hanya program yang diikuti</h2>
+<div class="programs">
+<div class="program"><div class="check"><input type="checkbox" id="ongkirOn"><label for="ongkirOn">Gratis Ongkir XTRA</label></div><div class="fields"><div class="field"><label for="ongkirRate">Tarif (%)</label><input id="ongkirRate" type="number" min="0" max="100" step=".01" value="0"></div><div class="field"><label for="ongkirCap">Batas per unit (Rp)</label><input id="ongkirCap" type="number" min="0" value="0"></div></div><small>Isi tarif dan batas yang berlaku di akunmu.</small></div>
+<div class="program"><div class="check"><input type="checkbox" id="promoOn"><label for="promoOn">Promo XTRA / XTRA+</label></div><div class="fields"><div class="field"><label for="promoRate">Tarif (%)</label><input id="promoRate" type="number" min="0" max="100" step=".01" value="0"></div><div class="field"><label for="promoCap">Batas per unit (Rp)</label><input id="promoCap" type="number" min="0" value="0"></div></div><small>Gunakan persentase dan batas program yang tampil di Seller Centre.</small></div>
+<div class="program"><div class="check"><input type="checkbox" id="preorderOn"><label for="preorderOn">Biaya layanan Pre-order</label></div><div class="fields one"><div class="field"><label for="preorderRate">Tarif (%)</label><input id="preorderRate" type="number" min="0" max="100" step=".01" value="3"></div></div><small>Referensi ketentuan Shopee menyebut 3% per kuantitas untuk beberapa kategori yang memenuhi kriteria. Pastikan produkmu termasuk.</small></div>
+<div class="program"><div class="check"><input type="checkbox" id="affiliateOn"><label for="affiliateOn">Komisi Affiliate</label></div><div class="fields"><div class="field"><label for="affiliateRate">Komisi (%)</label><input id="affiliateRate" type="number" min="0" max="100" step=".01" value="0"></div><div class="field"><label for="affiliateVat">Pajak atas komisi (%)</label><input id="affiliateVat" type="number" min="0" max="100" step=".01" value="0"></div></div><small>Isi sesuai atribusi pesanan dan rincian biaya/PPN yang berlaku.</small></div>
+<div class="program"><div class="check"><input type="checkbox" id="mallPayOn"><label for="mallPayOn">Biaya pembayaran Shopee Mall</label></div><div class="fields"><div class="field"><label for="mallPayRate">Tarif (%)</label><input id="mallPayRate" type="number" min="0" max="100" step=".01" value="0"></div><div class="field"><label for="mallPayCap">Batas per unit (Rp)</label><input id="mallPayCap" type="number" min="0" value="0"></div></div><small>Aktifkan hanya jika toko Mall dan tercantum di akun.</small></div>
+<div class="program"><div class="check"><input type="checkbox" id="taxOn"><label for="taxOn">Potongan pajak (PPh 22)</label></div><div class="fields one"><div class="field"><label for="taxRate">Tarif (%)</label><input id="taxRate" type="number" min="0" max="100" step=".01" value="0"></div></div><small>Ditampilkan terpisah dari profit operasional. Isi hanya jika benar-benar dipungut pada transaksi.</small></div>
+</div>
+<div class="grid" style="margin-top:11px"><div class="field"><label for="logistics">Biaya lain/logistik seller per pesanan (Rp)</label><input id="logistics" type="number" min="0" value="0"></div><div class="field"><label for="otherPercent">Biaya tambahan manual (%) dari penjualan</label><input id="otherPercent" type="number" min="0" max="100" step=".01" value="0"></div></div>
+</section>
+<section class="card"><div class="section">03 · Modal & target</div><h2>Tentukan harga jual yang dibutuhkan</h2>
+<div class="grid">
+<div class="field"><label for="hpp">HPP/modal per unit (Rp)</label><input id="hpp" type="number" min="0" value="40000"></div>
+<div class="field"><label for="target">Target profit dari total HPP (%)</label><input id="target" type="number" min="0" step=".1" value="30"></div>
+<div class="field"><label for="rounding">Pembulatan harga jual</label><select id="rounding"><option value="100">Rp100</option><option value="500">Rp500</option><option value="1000" selected>Rp1.000</option><option value="5000">Rp5.000</option><option value="10000">Rp10.000</option></select></div>
+<div class="field"><label for="manualPrice">Atau cek harga jual tertentu (Rp/unit)</label><input id="manualPrice" type="number" min="0" placeholder="Opsional"></div>
+</div>
+<div class="btnrow"><button class="primary" id="calculate">Hitung harga jual</button><button class="secondary" id="reset">Reset</button><button class="secondary" id="copy">Salin ringkasan</button></div>
+<div id="status" class="note">Isi tarif administrasi dari Seller Centre untuk memulai perhitungan.</div></section>
+<section class="card"><div class="section">04 · Hasil simulasi</div><h2>Ringkasan hasil per pesanan</h2>
+<div class="metrics"><div class="metric main"><small>Harga jual rekomendasi / unit</small><b id="priceOut">—</b></div><div class="metric"><small>Profit pada harga yang dicek</small><b id="profitOut">—</b></div><div class="metric"><small>Uang bersih pada harga yang dicek</small><b id="netOut">—</b></div></div>
+<table><tbody id="rows"><tr><td>Hasil akan tampil setelah tarif wajib diisi.</td><td>—</td></tr></tbody></table>
+<div class="note" id="resultNote">Hasil merupakan estimasi berdasarkan input. Cocokkan dengan rincian pesanan dan settlement Shopee.</div></section>
+<section class="card" id="sources"><div class="section">05 · Transparansi sumber</div><h2>Sumber biaya & tanggal verifikasi</h2>
+<ul class="muted">
+<li><a href="https://help.shopee.co.id/portal/4/article/71187" target="_blank" rel="noopener">Syarat Layanan Shopee, bagian biaya penjual</a> — diperiksa 17 Desember 2026. Memuat rumus biaya administrasi, biaya proses Rp1.250/transaksi, dan biaya Pre-order 3% untuk kategori tertentu.</li>
+<li><a href="https://seller.shopee.co.id/edu/article/15965" target="_blank" rel="noopener">Pusat Edukasi Penjual: rincian biaya kategori Shopee</a> — tautan resmi; tabel rinci tidak berhasil diverifikasi secara independen pada pemeriksaan ini. Masukkan tarif kategori dari Seller Centre.</li>
+<li>Tarif program Gratis Ongkir XTRA, Promo XTRA, Affiliate, dan biaya akun lain: wajib dicocokkan pada Seller Centre masing-masing toko. Tidak ada angka program yang diklaim berlaku universal.</li>
+</ul>
+<div class="note warn">Kalkulator ini bukan bagian dari Shopee dan tidak terhubung ke akun Shopee. Tidak ada sinkronisasi tarif otomatis. Tanggal pemeriksaan sumber: 17 Desember 2026.</div></section>
+<div class="footer">CEK CUAN · Shopee Calculator · Produk 01 · Versi pengembangan</div>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const n=id=>{const v=Number($(id).value);return Number.isFinite(v)?Math.max(0,v):0};
+const money=v=>"Rp"+Math.round(v||0).toLocaleString("id-ID");
+const pct=v=>v.toLocaleString("id-ID",{maximumFractionDigits:2})+"%";
+function fees(price){
+ const qty=Math.max(1,Math.floor(n("qty"))),discount=n("discount"),unit=Math.max(0,price-discount),sales=unit*qty;
+ const items=[];const add=(name,amount,note="")=>{if(amount>0)items.push({name,amount,note});};
+ add("Administrasi Shopee",sales*n("adminRate")/100,pct(n("adminRate"))+" dari harga setelah diskon penjual");
+ add("Biaya proses pesanan",n("processFee"),"Sekali per pesanan");
+ const capped=(rate,cap)=>Math.min(unit*rate/100,cap>0?cap:Infinity)*qty;
+ if($("ongkirOn").checked)add("Gratis Ongkir XTRA",capped(n("ongkirRate"),n("ongkirCap")),pct(n("ongkirRate"))+" · batas per unit bila diisi");
+ if($("promoOn").checked)add("Promo XTRA / XTRA+",capped(n("promoRate"),n("promoCap")),pct(n("promoRate"))+" · batas per unit bila diisi");
+ if($("preorderOn").checked)add("Layanan Pre-order",sales*n("preorderRate")/100,pct(n("preorderRate")));
+ if($("affiliateOn").checked){const c=sales*n("affiliateRate")/100;add("Komisi Affiliate",c,pct(n("affiliateRate")));add("Pajak atas komisi",c*n("affiliateVat")/100,pct(n("affiliateVat"))+" dari komisi");}
+ if($("mallPayOn").checked)add("Biaya pembayaran Mall",capped(n("mallPayRate"),n("mallPayCap")),pct(n("mallPayRate"))+" · batas per unit bila diisi");
+ add("Biaya tambahan manual",sales*n("otherPercent")/100,pct(n("otherPercent")));
+ add("Biaya logistik/lain per pesanan",n("logistics"));
+ const feeTotal=items.reduce((s,x)=>s+x.amount,0),tax=$("taxOn").checked?sales*n("taxRate")/100:0;
+ const hpp=n("hpp")*qty,profit=sales-feeTotal-hpp,net=sales-feeTotal-tax;
+ return {sales,items,feeTotal,tax,hpp,profit,net,qty};
+}
+function valid(){
+ const issues=[];
+ if($("adminRate").value.trim()==="")issues.push("Isi biaya administrasi sesuai kategori dan tipe toko di Seller Centre.");
+ if(n("qty")<1)issues.push("Jumlah unit minimal 1.");
+ if(n("adminRate")>100||n("otherPercent")>100)issues.push("Persentase tidak boleh lebih dari 100%.");
+ if($("mallPayOn").checked&&$("seller").value!=="Shopee Mall")issues.push("Biaya pembayaran Mall hanya boleh dipakai untuk toko Shopee Mall bila tercantum di akun.");
+ return issues;
+}
+function solve(){
+ const issues=valid();if(issues.length){$("status").className="note warn";$("status").textContent=issues.join(" ");return null;}
+ const target=n("hpp")*Math.max(1,Math.floor(n("qty")))*n("target")/100,step=Math.max(1,n("rounding"));
+ let lo=0,hi=Math.max(n("hpp")+n("discount")+10000,10000),guard=0;
+ while(fees(hi).profit<target&&guard++<60)hi*=2;
+ if(guard>=60)return null;
+ for(let i=0;i<100;i++){const mid=(lo+hi)/2;if(fees(mid).profit>=target)hi=mid;else lo=mid;}
+ return Math.ceil(hi/step)*step;
+}
+let lastSummary="";
+function render(){
+ const issues=valid();if(issues.length){$("status").className="note warn";$("status").textContent=issues.join(" ");$("priceOut").textContent="—";$("profitOut").textContent="—";$("netOut").textContent="—";$("rows").innerHTML="<tr><td>Lengkapi input wajib.</td><td>—</td></tr>";return;}
+ const solved=solve(),manual=n("manualPrice"),price=manual>0?manual:solved;
+ if(!price){$("status").className="note bad";$("status").textContent="Tidak dapat menemukan harga. Periksa kembali input biaya.";return;}
+ const r=fees(price),target=n("hpp")*r.qty*n("target")/100;
+ $("priceOut").textContent=money(solved);$("profitOut").textContent=money(r.profit);$("netOut").textContent=money(r.net);
+ let html="<tr><td>Nilai penjualan setelah diskon</td><td>"+money(r.sales)+"</td></tr>";
+ r.items.forEach(x=>html+="<tr><td>"+x.name+"<div class='muted'>"+x.note+"</div></td><td>"+money(x.amount)+"</td></tr>");
+ html+="<tr><td>Total biaya seller (di luar pajak pemotongan)</td><td>"+money(r.feeTotal)+"</td></tr>";
+ if(r.tax>0)html+="<tr><td>Potongan pajak (terpisah)</td><td>"+money(r.tax)+"</td></tr>";
+ html+="<tr><td>Total HPP</td><td>"+money(r.hpp)+"</td></tr><tr><td><b>Profit operasional pada harga yang dicek</b></td><td><b>"+money(r.profit)+"</b></td></tr>";
+ $("rows").innerHTML=html;
+ $("status").className="note good";$("status").textContent=manual>0?"Harga jual manual sedang diperiksa. Harga rekomendasi tetap ditampilkan sebagai pembanding.":"Harga rekomendasi dihitung untuk target profit "+pct(n("target"))+" dari total HPP.";
+ $("resultNote").textContent="Harga rekomendasi: "+money(solved)+" per unit. "+(manual>0?"Harga manual "+money(manual)+" menghasilkan profit "+money(r.profit)+". ":"")+"Uang bersih belum tentu sama dengan saldo akhir jika ada komponen settlement lain yang tidak dimasukkan.";
+ lastSummary=["CEK CUAN SHOPEE CALCULATOR","Tipe toko: "+$("seller").value,"Tarif administrasi: "+pct(n("adminRate")),"HPP/unit: "+money(n("hpp")),"Jumlah unit: "+r.qty,"Harga rekomendasi/unit: "+money(solved),"Harga yang dicek/unit: "+money(price),"Profit operasional/pesanan: "+money(r.profit),"Uang bersih estimasi: "+money(r.net),"Total biaya seller: "+money(r.feeTotal),"Tanggal simulasi: "+$("date").value].join("\n");
+}
+$("calculate").addEventListener("click",render);
+$("copy").addEventListener("click",async()=>{if(!lastSummary)render();if(!lastSummary)return;try{await navigator.clipboard.writeText(lastSummary);$("status").textContent="Ringkasan berhasil disalin.";}catch(e){$("status").textContent="Salin otomatis tidak tersedia. Pilih dan salin ringkasan dari hasil."; }});
+$("reset").addEventListener("click",()=>{["adminRate","manualPrice"].forEach(id=>$(id).value="");["discount","logistics","otherPercent"].forEach(id=>$(id).value=0);$("qty").value=1;$("hpp").value=40000;$("target").value=30;$("rounding").value=1000;$("processFee").value=1250;document.querySelectorAll(".program input[type=checkbox]").forEach(e=>e.checked=false);["ongkirRate","ongkirCap","promoRate","promoCap","affiliateRate","affiliateVat","mallPayRate","mallPayCap"].forEach(id=>$(id).value=0);$("preorderRate").value=3;$("taxRate").value=0;render();});
+$("date").value=new Date().toISOString().slice(0,10);
+document.querySelectorAll("input,select").forEach(e=>{if(e.id!=="date")e.addEventListener("input",()=>{if($("adminRate").value.trim()!=="")render();});e.addEventListener("change",()=>{if($("adminRate").value.trim()!=="")render();});});
+</script></body></html>

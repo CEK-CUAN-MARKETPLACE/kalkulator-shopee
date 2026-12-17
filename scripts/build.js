@@ -16,7 +16,9 @@ const appFiles = [
   "data/fee-database-status-2026-12-14.json",
   "data/shopee-supplemental-categories-secondary-2026-12-14.json",
   "data/tiktok-tokopedia-platform-commission-official-2026-05-18.json",
-  "data/tiktok-tokopedia-dynamic-commission-2026-09-16.json"
+  "data/tiktok-tokopedia-dynamic-commission-2026-09-16.json",
+  "produk-01-shopee/index.html",
+  "produk-01-shopee/panduan.html"
 ];
 
 for (const relativePath of appFiles) {
@@ -44,4 +46,4 @@ for (const relativePath of appFiles) {
   fs.copyFileSync(source, destination);
 }
 
-console.log("Build CEK CUAN MARKETPLACE V2 selesai. " + appFiles.length + " file aplikasi dan database disalin ke dist/.");
+console.log("Build CEK CUAN selesai. " + appFiles.length + " file aplikasi, panduan, dan database disalin ke dist/.");
