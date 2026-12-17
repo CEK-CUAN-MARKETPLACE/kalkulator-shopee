@@ -40,7 +40,13 @@
 - [ ] Pengiriman produk otomatis setelah pembayaran berhasil.
 - [ ] Pembelian uji berhasil dan buyer menerima file/link.
 
-## Status
-- Build dan suite tes otomatis sebelumnya lulus, tetapi setiap perubahan baru wajib menjalankan ulang pipeline.
+## Status pemeriksaan 18 Desember 2026
+- [x] Build produksi berhasil pada GitHub Actions.
+- [x] 100 tes otomatis lulus, 0 gagal.
+- [x] Deployment GitHub Pages berhasil.
+- [x] Halaman aplikasi publik berhasil dibuka dan konten form terbaca.
+- [ ] Uji browser nyata pada HP dan desktop.
+- [ ] Cocokkan hasil dengan settlement pesanan toko nyata.
+- [ ] Uji pembelian dan pengiriman file di Lynk.id setelah listing diperbarui.
 - Tes browser nyata dan pencocokan settlement masih belum selesai.
 - Status publik Lynk harus diverifikasi ulang setelah edit listing.
