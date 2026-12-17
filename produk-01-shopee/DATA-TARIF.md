@@ -1,80 +1,68 @@
-# CEK CUAN Shopee Seller Profit Kit — Riset Pasar, Tarif, dan Posisi Produk
+# CEK CUAN — Riset Kategori, Tarif, dan Posisi Produk
 
-Tanggal riset: 18 Desember 2026. Fokus: seller Shopee Indonesia, khususnya pemula, reseller, dropshipper, dan seller kecil.
+Pembaruan rancangan: 18 Desember 2026. Fokus: seller Shopee pemula yang membutuhkan input sedikit, transparansi tarif, dan keputusan harga/profit yang lebih mudah.
 
-## 1. Kompetitor yang diperiksa
-| Produk | Penawaran publik | Harga/akses | Celah yang terlihat |
+## 1. Temuan pasar dan UX
+Kalkulator gratis sudah tersedia dengan pencarian kategori otomatis, kalkulasi biaya, dan penyimpanan produk. CEK CUAN tidak boleh mengklaim menjadi satu-satunya kalkulator yang menawarkan fitur tersebut.
+Peluang produk ada pada pengalaman pemula: cari kategori + masukkan harga + HPP; simpan pengaturan toko sekali; biaya lanjutan disembunyikan; hasil langsung menjawab laba, harga saran, dan ROAS impas.
+
+## 2. Kompetitor yang pernah diperiksa
+| Produk | Penawaran publik | Akses | Fokus CEK CUAN |
 |---|---|---|---|
-| CekPotongan | Kalkulator biaya Shopee, TikTok Shop, Tokopedia; pengaturan tarif; harga ke penghasilan dan target ke harga; simpan produk di browser | Gratis tanpa daftar | Fokus utama kalkulasi biaya lintas marketplace; kita perlu membedakan dengan alur keputusan profit, biaya operasional, ROAS, dan pengecualian akun. |
-| ShopeeBoost Calculator | Tarif admin kategori auto-fill, HPP, biaya program, biaya proses, diskon seller, target profit | Gratis | Sudah punya kalkulator kategori dan tarif; kita tidak boleh mengklaim sebagai satu-satunya kalkulator yang lengkap. |
-| LarisID | Riset produk, analisis kompetitor, skor pasar, kalkulator profit multi-marketplace, ekspor | Gratis | Produk riset pasar yang luas; bukan fokus utama simulasi unit economics dan batas iklan per SKU. |
+| CekPotongan | Kalkulator biaya Shopee, TikTok Shop, Tokopedia; pencarian kategori, harga/penghasilan, dan simpan produk | Gratis | Keputusan profit per SKU dan alur seller pemula |
+| ShopeeBoost Calculator | Auto-fill kategori, tarif, HPP, biaya program, target profit | Gratis | Input minimal dan penjelasan hasil |
+| LarisID | Riset produk, analisis pasar, dan kalkulator multi-marketplace | Gratis | Unit economics per SKU dan batas aman biaya iklan |
 
-### Pesaing berbayar yang ditemukan pada Lynk.id
-| Produk | Harga terlihat | Catatan |
-|---|---:|---|
-| Kalkulator Shopee Anti Boncos | Rp25.000 | HPP, admin, iklan, ROAS |
-| Kalkulator Shopee Pro (bikintools) | Rp39.900 | Kalkulator HPP/profit Shopee |
-| Kalkulator Biaya Shopee 276 kategori | Rp49.999 | Database kategori dan tarif otomatis |
-| Kalkulator Shopee + TikTok Shop | Rp59.000 | Multi-marketplace dan target ROAS |
-| Shopee Fee Pro | Rp60.000 | Kalkulator kategori otomatis |
-| Kalkulator Shopee dengan dukungan massal | Rp99.000 | Paket premium dengan dukungan |
+Daftar kompetitor dan fiturnya dapat berubah; tidak ada klaim jumlah pengguna atau penjualan kompetitor.
 
-Harga merupakan harga publik yang terlihat pada saat riset, bukan bukti jumlah penjualan.
+## 3. Tarif dan sumber
+### Sumber primer
+- Syarat Layanan Shopee: https://help.shopee.co.id/portal/4/article/71187
+- Ketentuan Gratis Ongkir XTRA: https://help.shopee.co.id/portal/4/article/71196-1
+- Sumber edukasi kategori: https://seller.shopee.co.id/edu/article/15965
 
-## 2. Unique Selling Point yang dipilih
-**CEK CUAN — Shopee Seller Profit Decision Kit.**
-Bantu seller menjawab: "Kalau produk ini dijual pada harga tersebut, setelah biaya marketplace, HPP, kemasan, logistik dan iklan, apakah masih untung?"
+Hal yang dapat disimpulkan dari ketentuan resmi yang diperiksa:
+- Biaya administrasi tergantung kategori dan dihitung dari harga produk setelah diskon/voucher yang ditanggung penjual.
+- Non-Star dikenai biaya administrasi kategori pada seluruh pesanan menurut teks Syarat Layanan yang berlaku saat diperiksa.
+- Biaya proses Rp1.250 per transaksi selesai.
+- Gratis Ongkir XTRA adalah program opsional; biaya dan batas maksimum mengikuti ketentuan aktif.
+- Detail tarif kategori pada halaman edukasi publik tidak berhasil diverifikasi karena halaman mengarah ke landing page generik. Karena itu data tarif subkategori di bawah tidak boleh disebut sebagai feed resmi.
 
-Fitur yang dibangun:
-- Target harga berdasarkan persentase HPP atau nominal profit.
-- Estimasi profit setelah HPP, kemasan, logistik, dan biaya iklan per pesanan.
-- ROAS aktual dan ROAS impas minimum.
-- Simpan simulasi SKU di browser.
-- Pengecekan pengecualian biaya admin dan proses untuk Non-Star lama.
-- Tarif manual yang transparan, sumber dan tanggal verifikasi.
-- Panduan pemula dan template kerja.
+### Database kategori
+- File: data/shopee-rates.json
+- Snapshot: 25 November 2026; diekstrak 14 Desember 2026.
+- 312 baris data; 276 jalur kategori/subkategori unik.
+- Sumber kompilasi sekunder: https://kaliolab.com/tabel-tarif/
+- Inventaris sumber menyebut 356 jenis/subkategori, sehingga cakupan dataset utama tidak lengkap.
+- Tarif otomatis adalah referensi awal berdasarkan subkategori/jenis produk yang dipilih. Seller tetap harus mencocokkan angka final di Seller Centre.
+- Untuk tarif Mall yang tidak tersedia, aplikasi tidak memakai tarif Non-Mall sebagai pengganti.
 
-## 3. Sumber tarif primer
-Syarat Layanan Shopee: https://help.shopee.co.id/portal/4/article/71187
-- Biaya admin Non-Star dihitung dari harga produk setelah diskon/voucher yang ditanggung seller dikalikan persentase kategori.
-- Non-Star yang upload produk pertama sebelum 1 Agustus 2026 dapat bebas biaya admin bila belum melewati batas 50 pesanan selesai dan masih dalam 6 bulan sejak upload pertama (keduanya harus masih memenuhi batas pada transaksi).
-- Non-Star yang upload produk pertama setelah 1 Agustus 2026 dikenai biaya administrasi sesuai kategori.
-- Biaya proses standar Rp1.250 per transaksi selesai.
-- Non-Star yang upload produk pertama sebelum 1 Agustus 2026 dapat bebas biaya proses untuk 50 pesanan pertama seumur hidup.
-- Biaya Pre-order 3% per kuantitas hanya untuk kategori yang memenuhi syarat.
-- Shopee dapat mengubah biaya dengan pemberitahuan.
+### Pembanding tambahan
+- Shopilitik: https://shopilitik.com/biaya-admin-shopee
+- TakarLaba: https://takarlaba.com/tarif/shopee
 
-## 4. Batasan perhitungan
-- Tarif administrasi kategori tetap dimasukkan manual dari Seller Centre; jangan mengisi tabel dari blog sebagai tarif resmi.
-- Program Gratis Ongkir, Promo, Affiliate, Mall dan biaya lain diinput sesuai rincian akun.
-- PPh 22 diinput hanya jika benar-benar dipungut pada transaksi.
-- Biaya logistik, kemasan dan iklan adalah estimasi biaya operasional yang dimasukkan pengguna.
-- Simpan SKU bersifat lokal browser, bukan cloud sync.
+## 4. Aturan implementasi
+- Tanggal transaksi tidak ditanyakan; sistem memakai tanggal WIB untuk memilih periode tarif program.
+- Tanggal upload pertama dan jumlah pesanan dihapus dari alur utama karena tidak lagi menjadi bagian kalkulasi standar berdasarkan Syarat Layanan terbaru yang diperiksa.
+- Pencarian menampilkan kategori dan subkategori yang relevan; nama produk yang ambigu tetap membutuhkan pilihan pengguna.
+- Jika kategori/rate tidak ditemukan, pengguna dapat memakai kategori manual dan memasukkan angka Seller Centre.
+- Biaya proses Rp1.250 dihitung satu kali untuk simulasi satu transaksi.
+- Gratis Ongkir XTRA hanya dihitung jika pengguna mengaktifkannya.
+- Biaya tambahan seperti iklan, kemasan, diskon penjual, dan affiliate bersifat opsional.
+- Pajak PPh 22 tidak diasumsikan atau dimasukkan diam-diam.
 
-## 5. Harga dan paket
-Riset menunjukkan pesaing kalkulator inti gratis. Karena itu nilai jual paket harus berasal dari toolkit dan keputusan bisnis, bukan klaim kalkulator eksklusif.
-Paket yang direncanakan:
-- Basic — Rp29.900: kalkulator, panduan, sumber tarif.
-- Growth — Rp79.900: Basic + template pembukuan/rekap SKU + checklist optimasi.
-- Complete — Rp89.900: Growth + kumpulan template listing dan materi kerja seller.
-Harga adalah keputusan positioning yang perlu diuji melalui respons pasar; bukan harga kompetitor atau jaminan konversi.
+## 5. Positioning dan unique selling point
+**CEK CUAN — Hitung. Putuskan. Untung.**
+- Cari kategori produk dengan bahasa sehari-hari.
+- Masukkan hanya harga jual dan modal untuk memulai.
+- Simpan tipe toko dan program yang diikuti sekali saja.
+- Lihat laba bersih, harga saran, dan ROAS impas dalam satu hasil.
+Tagline: **Jualan jangan cuma ramai. Pastikan tetap cuan.**
 
-## 6. Lynk.id Basic (gratis)
-Pricing resmi: https://lynk.id/pricing
-- Basic: gratis; digital store dan unlimited products; transaction fee 5%; withdrawal fee Rp5.000; maximum file size 100 MB.
-- Pro: Rp99.000/bulan; transaction fee 3%, withdrawal fee gratis. Tidak digunakan karena constraint biaya Rp0.
-- Terms: minimum withdrawal Rp100.000; transfer fee akun gratis dapat berubah; dana efektif maksimal 3 hari kerja setelah permintaan.
-- Convenience/payment-method fee default ditanggung buyer, dapat diubah agar ditanggung seller. Pertahankan default buyer-borne supaya biaya tidak dipindahkan ke seller tanpa sengaja.
-- Digital product dapat mengirim file atau tautan; pastikan link dan instruksi akses diuji pada pembelian nyata.
-
-## 7. Status penjualan
-- Store publik yang sudah ada: https://lynk.id/ridwanpangestu0706
-- Listing yang ditemukan: https://lynk.id/ridwanpangestu0706/2le60d6dqgqv
-- Listing saat audit menampilkan harga Rp29.000 dengan harga pembanding Rp49.000.
-- Listing sudah ada, tetapi halaman yang terambil hanya menunjukkan “Loading contents”; delivery setelah transaksi dan akses produk perlu uji pembelian nyata.
-- Jangan mengklaim listing baru atau harga paket baru sudah dipublikasikan sebelum perubahan terlihat pada halaman publik.
-
-## 8. Sumber kompetitor
-- https://cekpotongan.com/
-- https://www.shopeeboost.com/kalkulator-biaya-admin-shopee
-- https://larisid.com/
+## 6. Transparansi dan batasan
+- Bukan aplikasi resmi atau afiliasi Shopee.
+- Tidak login atau mengakses akun pengguna.
+- Pengaturan profil toko tersimpan lokal di browser.
+- Hasil merupakan estimasi satu unit dalam satu pesanan; settlement aktual bisa memiliki komponen tambahan.
+- Tarif subkategori harus diverifikasi pada Seller Centre.
+- Tidak ada testimoni, logo pelanggan, jumlah pengguna, atau klaim pemakaian tanpa bukti yang dapat diverifikasi.
