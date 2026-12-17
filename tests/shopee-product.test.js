@@ -29,7 +29,7 @@ test("normal seller flow has no date inputs or internal product sequence label",
 
 test("small product update area contains no fabricated customer count or testimonials", () => {
   assert.ok(html.includes("CEK CUAN UPDATE"));
-  assert.ok(html.includes("Pencarian kategori produk"));
+  assert.ok(html.includes("pencarian kategori produk"));
   assert.equal(/\b\d+[,.]?\d*\s*(seller|pengguna|pembeli)\b/i.test(html), false);
 });
 
