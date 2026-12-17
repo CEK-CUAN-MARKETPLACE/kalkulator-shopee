@@ -14,7 +14,7 @@ Workers Builds configuration (saved in Cloudflare dashboard):
 
 The build creates the `dist/` directory and copies the web app, user guide, manifest, service worker, icon, and runtime JSON datasets into it. Automated tests run before deployment. This document is not copied into `dist/` and is not part of the public app.
 
-Current Worker URL (subdomain rename pending): https://cek-cuan-marketplace.ridwanpangestu0706.workers.dev/
+Production URL: pending account workers.dev subdomain rebrand; do not publish the temporary personal subdomain.
 
 Repository ownership was transferred to the CEK-CUAN-MARKETPLACE GitHub organization. Cloudflare Workers Builds must be connected to the organization repository above. Do not assume the dashboard integration has changed until a successful deployment from this repository is confirmed.
 
