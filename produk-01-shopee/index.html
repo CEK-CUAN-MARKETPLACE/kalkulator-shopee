@@ -244,7 +244,7 @@ footer a:hover{text-decoration:underline}
 :root[data-theme="dark"] .update-link{color:#f0bd78;border-color:#806a47}
 :root[data-theme="dark"] footer{border-color:#2a3c53;color:#9bacc0}
 :root[data-theme="dark"] footer a{color:#b9cde0}
-@media(max-width:560px){.theme-toggle{padding:7px 8px;gap:5px;font-size:8px}.theme-toggle svg{width:13px;height:13px;flex-basis:13px}}
+@media(max-width:560px){.header-actions{gap:6px}.theme-toggle{padding:7px 8px;gap:5px;font-size:8px}.theme-toggle span{display:none}.theme-toggle svg{width:13px;height:13px;flex-basis:13px}}
 </style>
 </head>
 <body>
@@ -437,6 +437,8 @@ function setTheme(theme) {
     : '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Tema gelap</span>';
   themeToggle.setAttribute("aria-label", isDark ? "Ganti ke tema terang" : "Ganti ke tema gelap");
   themeToggle.setAttribute("aria-pressed", String(isDark));
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) themeMeta.setAttribute("content", isDark ? "#0b1424" : "#f5f8f5");
 }
 themeToggle.addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
 setTheme(document.documentElement.dataset.theme || "dark");
