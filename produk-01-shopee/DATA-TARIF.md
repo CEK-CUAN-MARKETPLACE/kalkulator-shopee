@@ -9,6 +9,18 @@ Tanggal riset: 18 Desember 2026. Fokus: seller Shopee Indonesia, khususnya pemul
 | ShopeeBoost Calculator | Tarif admin kategori auto-fill, HPP, biaya program, biaya proses, diskon seller, target profit | Gratis | Sudah punya kalkulator kategori dan tarif; kita tidak boleh mengklaim sebagai satu-satunya kalkulator yang lengkap. |
 | LarisID | Riset produk, analisis kompetitor, skor pasar, kalkulator profit multi-marketplace, ekspor | Gratis | Produk riset pasar yang luas; bukan fokus utama simulasi unit economics dan batas iklan per SKU. |
 
+### Pesaing berbayar yang ditemukan pada Lynk.id
+| Produk | Harga terlihat | Catatan |
+|---|---:|---|
+| Kalkulator Shopee Anti Boncos | Rp25.000 | HPP, admin, iklan, ROAS |
+| Kalkulator Shopee Pro (bikintools) | Rp39.900 | Kalkulator HPP/profit Shopee |
+| Kalkulator Biaya Shopee 276 kategori | Rp49.999 | Database kategori dan tarif otomatis |
+| Kalkulator Shopee + TikTok Shop | Rp59.000 | Multi-marketplace dan target ROAS |
+| Shopee Fee Pro | Rp60.000 | Kalkulator kategori otomatis |
+| Kalkulator Shopee dengan dukungan massal | Rp99.000 | Paket premium dengan dukungan |
+
+Harga merupakan harga publik yang terlihat pada saat riset, bukan bukti jumlah penjualan.
+
 ## 2. Unique Selling Point yang dipilih
 **CEK CUAN — Shopee Seller Profit Decision Kit.**
 Bantu seller menjawab: "Kalau produk ini dijual pada harga tersebut, setelah biaya marketplace, HPP, kemasan, logistik dan iklan, apakah masih untung?"
@@ -42,7 +54,7 @@ Syarat Layanan Shopee: https://help.shopee.co.id/portal/4/article/71187
 ## 5. Harga dan paket
 Riset menunjukkan pesaing kalkulator inti gratis. Karena itu nilai jual paket harus berasal dari toolkit dan keputusan bisnis, bukan klaim kalkulator eksklusif.
 Paket yang direncanakan:
-- Basic — Rp49.900: kalkulator, panduan, update sumber tarif.
+- Basic — Rp29.900: kalkulator, panduan, sumber tarif.
 - Growth — Rp79.900: Basic + template pembukuan/rekap SKU + checklist optimasi.
 - Complete — Rp89.900: Growth + kumpulan template listing dan materi kerja seller.
 Harga adalah keputusan positioning yang perlu diuji melalui respons pasar; bukan harga kompetitor atau jaminan konversi.
