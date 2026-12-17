@@ -46,6 +46,14 @@ test("visual identity uses readable typography, calm palette and a responsive de
   assert.ok(html.includes('class="hero-art"'));
 });
 
+test("guide page matches the compact store setup and refreshed brand style", () => {
+  const guide = fs.readFileSync(path.join(root, "produk-01-shopee", "panduan.html"), "utf8");
+  assert.ok(guide.includes("Plus Jakarta Sans"));
+  assert.ok(guide.includes("Reguler</b> untuk toko Non-Star, Star, atau Star+"));
+  assert.ok(guide.includes("Kembali ke kalkulator"));
+  assert.equal(guide.includes("ridwanpangestu0706"), false);
+});
+
 test("category database is labelled partial secondary reference and is packaged with meaningful rows", () => {
   assert.equal(data.metadata.status, "secondary_reference_partial_coverage");
   assert.equal(data.rows.length, 312);
