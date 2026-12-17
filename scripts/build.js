@@ -23,7 +23,9 @@ const appFiles = [
   "produk-01-shopee/KETENTUAN-PENGGUNAAN.md",
   "produk-01-shopee/bonus/template-pembukuan-seller.csv",
   "produk-01-shopee/bonus/template-simulasi-sku.csv",
-  "produk-01-shopee/bonus/checklist-optimasi-shopee.csv"
+  "produk-01-shopee/bonus/checklist-optimasi-shopee.csv",
+  "produk-01-shopee/bonus/template-listing-shopee.csv",
+  "produk-01-shopee/bonus/bank-hook-konten-seller.md"
 ];
 
 for (const relativePath of appFiles) {
