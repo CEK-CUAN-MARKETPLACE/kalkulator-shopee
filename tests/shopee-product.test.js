@@ -119,3 +119,55 @@ test("withholding tax is shown separately and does not reduce operating profit",
   assert.equal(after.profit, before.profit);
   assert.equal(after.tax, after.sales * 0.005);
 });
+
+
+test("legacy Non-Star seller receives both fee exemptions while within first 50 orders and six months", () => {
+  const { api, el } = baseScenario();
+  el("date").value = "2026-12-18";
+  el("firstUpload").value = "2026-07-01";
+  el("completedBefore").value = "20";
+  el("adminRate").value = "";
+  const eligibility = api.eligibility();
+  assert.equal(eligibility.adminFree, true);
+  assert.equal(eligibility.processFree, true);
+  assert.equal(api.valid().length, 0);
+  const result = api.fees(57000);
+  assert.equal(result.adminRate, 0);
+  assert.equal(result.processFee, 0);
+});
+
+test("legacy Non-Star seller loses admin exemption after six months but keeps first-50 process exemption", () => {
+  const { api, el } = baseScenario();
+  el("date").value = "2026-12-18";
+  el("firstUpload").value = "2026-01-01";
+  el("completedBefore").value = "20";
+  const eligibility = api.eligibility();
+  assert.equal(eligibility.adminFree, false);
+  assert.equal(eligibility.processFree, true);
+});
+
+test("legacy Non-Star seller loses first-50 process exemption after 50 completed orders", () => {
+  const { api, el } = baseScenario();
+  el("date").value = "2026-12-18";
+  el("firstUpload").value = "2026-07-01";
+  el("completedBefore").value = "50";
+  const eligibility = api.eligibility();
+  assert.equal(eligibility.processFree, false);
+});
+
+test("nominal target profit overrides percentage target", () => {
+  const { api, el } = baseScenario();
+  el("targetRp").value = "15000";
+  const price = api.solve();
+  assert.ok(api.fees(price).profit >= 15000);
+});
+
+test("profit subtracts HPP, packaging and ad spend; ROAS metrics are calculated", () => {
+  const { api, el } = baseScenario();
+  el("packingCost").value = "1000";
+  el("adsCost").value = "5000";
+  const result = api.fees(57000);
+  assert.equal(result.profit, 6900);
+  assert.equal(result.actualRoas, 11.4);
+  assert.ok(result.breakEvenRoas > 0);
+});
