@@ -4,21 +4,25 @@
 CEK CUAN Shopee Seller Profit Kit — Kalkulator Potongan, Harga Jual, Profit & ROAS
 
 ## Hook
-Jangan cuma lihat omzet. Cek dulu berapa uang yang benar-benar tersisa setelah biaya Shopee, HPP, kemasan, logistik, dan iklan.
+Jangan cuma lihat omzet. Hitung profit setelah biaya marketplace, HPP, kemasan, logistik, dan iklan.
 
 ## Deskripsi
 CEK CUAN membantu seller Shopee mengambil keputusan harga dengan lebih terukur. Masukkan tarif aktual dari Seller Centre, HPP, biaya operasional dan iklan, lalu lihat estimasi harga jual, potongan marketplace, profit setelah biaya, ROAS aktual, dan ROAS impas.
 
+## Paket dan harga
+- **Basic — Rp29.900:** aplikasi kalkulator + panduan + sumber tarif.
+- **Growth — Rp49.900:** semua Basic + template pembukuan seller + template simulasi SKU + checklist optimasi.
+- **Complete — Rp69.900:** semua Growth + template judul listing Shopee + bank 20 hook konten seller.
+
 ## Yang didapat
 - Aplikasi web CEK CUAN Shopee Calculator.
-- Hitung harga jual dari target profit persentase atau nominal.
+- Harga jual berdasarkan target profit persentase atau nominal.
 - Estimasi potongan marketplace dan dana bersih.
 - Profit setelah HPP, kemasan, logistik dan iklan.
 - ROAS aktual dan ROAS impas minimum.
-- Simpan simulasi per SKU di browser.
+- Simpan simulasi SKU di browser.
 - Pemeriksaan pengecualian biaya Non-Star lama sesuai tanggal upload dan jumlah pesanan.
-- Panduan penggunaan.
-- Template pembukuan/rekap SKU dan checklist optimasi (sesuai paket yang dipilih).
+- Panduan penggunaan dan bonus sesuai paket.
 
 ## Cocok untuk
 Seller Shopee pemula, reseller, dropshipper, affiliate seller, dan UMKM yang ingin menentukan harga sebelum listing atau mengiklankan produk.
@@ -31,15 +35,11 @@ Seller Shopee pemula, reseller, dropshipper, affiliate seller, dan UMKM yang ing
 5. Lihat harga jual, profit, dan ROAS impas.
 6. Simpan simulasi SKU di browser.
 
-## Paket
-- Basic — Rp49.900: aplikasi, panduan, dan panduan sumber tarif.
-- Growth — Rp79.900: Basic + template pembukuan/rekap SKU + checklist optimasi.
-- Complete — Rp89.900: Growth + template judul listing Shopee + bank 20 hook konten seller.
-
-Semua harga adalah pembelian satu kali sesuai paket yang dipilih. Tidak ada biaya langganan aplikasi. Update file dan materi akan disediakan pada kanal pembaruan yang ditentukan.
+## Aplikasi
+https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/produk-01-shopee/index.html
 
 ## Catatan transparansi
-CEK CUAN bukan produk resmi Shopee dan tidak terhubung ke akun Shopee. Tarif kategori dan program dapat berubah serta berbeda menurut akun. Pengguna wajib memasukkan tarif aktual dari Seller Centre. Hasil adalah estimasi, bukan jaminan profit. Data SKU disimpan di browser lokal dan tidak otomatis tersinkron ke perangkat lain.
+CEK CUAN bukan produk resmi Shopee dan tidak terhubung ke akun Shopee. Tarif kategori dan program dapat berubah serta berbeda menurut akun. Pengguna wajib memasukkan tarif aktual dari Seller Centre. Hasil adalah estimasi, bukan jaminan profit. Data SKU disimpan di browser lokal dan tidak otomatis tersinkron ke perangkat lain. Tidak ada login atau proteksi lisensi teknis.
 
 ## CTA
 Hitung dulu. Baru pasang harga. Biar keputusan jualan tidak hanya berdasarkan omzet.
