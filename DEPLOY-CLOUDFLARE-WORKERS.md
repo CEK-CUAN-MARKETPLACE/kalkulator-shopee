@@ -3,8 +3,8 @@
 ## Hosting aktif
 
 - Project: `cek-cuan-marketplace`
-- URL aplikasi saat ini (subdomain rename pending): https://cek-cuan-marketplace.ridwanpangestu0706.workers.dev/
-- URL panduan saat ini: https://cek-cuan-marketplace.ridwanpangestu0706.workers.dev/panduan
+- URL aplikasi final: menunggu subdomain akun workers.dev beridentitas CEK CUAN.
+- URL panduan final: menunggu subdomain akun workers.dev beridentitas CEK CUAN.
 - Repository: `CEK-CUAN-MARKETPLACE/kalkulator-shopee`
 - Production branch: `ce-cuan-marketplace-redesign`
 
