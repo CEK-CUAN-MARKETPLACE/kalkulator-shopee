@@ -1,10 +1,12 @@
 TERIMA KASIH SUDAH MEMBELI CEK CUAN MARKETPLACE! 🙌
 
-Akses Aplikasi V2:
-https://cek-cuan-marketplace.ridwanpangestu0706.workers.dev/
+Akses Aplikasi CEK CUAN Shopee:
+[TAUTAN APLIKASI FINAL — isi setelah subdomain brand selesai]
 
-Panduan Pengguna V2:
-https://cek-cuan-marketplace.ridwanpangestu0706.workers.dev/panduan
+Panduan Pengguna:
+[TAUTAN PANDUAN FINAL — isi setelah subdomain brand selesai]
+
+CATATAN INTERNAL: Ganti kedua placeholder dengan tautan Cloudflare beridentitas CEK CUAN yang sudah diuji sebelum pesan ini dikirim ke pembeli.
 
 MULAI PAKAI:
 1. Buka aplikasi melalui browser HP atau komputer.
