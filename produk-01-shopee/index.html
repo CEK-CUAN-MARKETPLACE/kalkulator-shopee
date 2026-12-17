@@ -71,7 +71,8 @@ function fees(price){
  const items=[];const add=(name,amount,note="")=>{if(amount>0)items.push({name,amount,note});};
  add("Administrasi Shopee",sales*n("adminRate")/100,pct(n("adminRate"))+" dari harga setelah diskon penjual");
  add("Biaya proses pesanan",n("processFee"),"Sekali per pesanan");
- const basis=id=>$(id).value==="gross"?price:unit;\n const capped=(rate,cap,baseAmount)=>Math.min(baseAmount*rate/100,cap>0?cap:Infinity)*qty;
+ const basis=id=>$(id).value==="gross"?price:unit;
+ const capped=(rate,cap,baseAmount)=>Math.min(baseAmount*rate/100,cap>0?cap:Infinity)*qty;
  if($("ongkirOn").checked)add("Gratis Ongkir XTRA",capped(n("ongkirRate"),n("ongkirCap"),basis("ongkirBase")),pct(n("ongkirRate"))+" · batas per unit bila diisi");
  if($("promoOn").checked)add("Promo XTRA / XTRA+",capped(n("promoRate"),n("promoCap"),basis("promoBase")),pct(n("promoRate"))+" · batas per unit bila diisi");
  if($("preorderOn").checked)add("Layanan Pre-order",basis("preorderBase")*n("preorderRate")/100*qty,pct(n("preorderRate")));
