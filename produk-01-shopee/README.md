@@ -27,6 +27,7 @@ Build root scripts/build.js menyalin aplikasi dan panduan ke dist/produk-01-shop
 ## Batasan rilis
 - Belum terhubung ke akun Shopee; tidak mengambil tarif otomatis.
 - Tidak ada login, kode aktivasi, atau pembatasan per pembeli. URL web publik dapat dibagikan.
-- Belum menyelesaikan verifikasi QA manual pada HP dan desktop, uji offline, serta perbandingan hasil dengan settlement toko riil.
+- Build statis dan 88 tes otomatis proyek lulus pada 17 Desember 2026; sintaks JavaScript dan beberapa skenario logika produk juga diperiksa.
+- Belum menyelesaikan verifikasi QA manual pada HP dan desktop serta perbandingan hasil dengan settlement toko riil.
 - Listing Lynk.id belum dipublikasikan.
 - Jangan menyatakan siap dijual sebelum uji browser dan deploy publik selesai.
