@@ -41,7 +41,7 @@ function loadCalculator() {
   };
   const context = { document, localStorage, navigator: { clipboard: { writeText: async () => {} } }, Date, Math, Number, console };
   vm.createContext(context);
-  vm.runInContext(match[1] + "\nglobalThis.__api = { fees, solve, valid };", context);
+  vm.runInContext(match[1] + "\nglobalThis.__api = { fees, solve, valid, eligibility };", context);
   return { api: context.__api, el: getElement };
 }
 
