@@ -2,7 +2,7 @@
 
 Project: `cek-cuan-marketplace`
 
-Git repository: `ridwanpangestu0706-prog/kalkulator-shopee`
+Git repository: `CEK-CUAN-MARKETPLACE/kalkulator-shopee`
 
 Production branch: `ce-cuan-marketplace-redesign`
 
@@ -14,4 +14,6 @@ Workers Builds configuration (saved in Cloudflare dashboard):
 
 The build creates the `dist/` directory and copies the web app, user guide, manifest, service worker, icon, and runtime JSON datasets into it. Automated tests run before deployment. This document is not copied into `dist/` and is not part of the public app.
 
-Production URL: https://cek-cuan-marketplace.ridwanpangestu0706.workers.dev/
+Current Worker URL (subdomain rename pending): https://cek-cuan-marketplace.ridwanpangestu0706.workers.dev/
+
+Repository ownership was transferred to the CEK-CUAN-MARKETPLACE GitHub organization. Cloudflare Workers Builds must be connected to the organization repository above. Do not assume the dashboard integration has changed until a successful deployment from this repository is confirmed.
