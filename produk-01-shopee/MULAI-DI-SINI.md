@@ -1,20 +1,25 @@
-# Mulai di Sini — CEK CUAN Shopee Seller Profit Kit
+# Mulai di Sini — CEK CUAN
 
-Terima kasih sudah membeli CEK CUAN.
+Terima kasih sudah menggunakan CEK CUAN.
 
-## Langkah pertama
+## Mulai menghitung
 1. Buka aplikasi: https://ridwanpangestu0706-prog.github.io/kalkulator-shopee/produk-01-shopee/index.html
-2. Buka panduan penggunaan di folder produk.
-3. Siapkan tipe toko, tanggal upload produk pertama, jumlah pesanan selesai, dan tarif aktual dari Seller Centre.
-4. Masukkan HPP, diskon, biaya kemasan, logistik, dan biaya iklan.
-5. Hitung harga jual dan periksa profit serta ROAS impas.
-6. Simpan simulasi SKU di browser yang sama.
+2. Cari nama produk atau kategori, lalu pilih subkategori yang paling sesuai dengan listing di Seller Centre.
+3. Masukkan harga jual dan HPP/modal produk.
+4. Atur tipe toko dan Gratis Ongkir XTRA sekali saja bila diperlukan.
+5. Buka bagian biaya tambahan hanya untuk diskon penjual, iklan, kemasan, atau affiliate yang memang berlaku.
+6. Periksa laba bersih, dana diterima, harga jual saran, dan ROAS impas.
+
+## Hal penting
+- Tarif kategori adalah database referensi sekunder dengan cakupan parsial, bukan feed resmi Shopee. Cocokkan dengan Seller Centre.
+- Biaya proses standar Rp1.250 per transaksi selesai.
+- Gratis Ongkir XTRA hanya dihitung bila kamu mengaktifkannya di pengaturan.
+- Pengaturan toko disimpan pada browser/perangkat yang sama.
+- CEK CUAN bukan aplikasi resmi atau afiliasi Shopee dan tidak terhubung ke akun toko.
+- PPh 22, retur, dan biaya lain yang tidak dimasukkan belum tentu tercakup dalam hasil.
 
 ## Bonus sesuai paket
-- Template pembukuan seller CSV.
-- Template simulasi SKU CSV.
-- Checklist optimasi Shopee CSV.
-- Materi listing (khusus paket Complete).
-
-## Catatan
-Tarif kategori tidak diisi otomatis. Simpan SKU tersimpan di browser lokal dan tidak tersinkron ke perangkat lain. Baca ketentuan penggunaan sebelum memakai aplikasi.
+- Template pembukuan seller.
+- Template simulasi SKU.
+- Checklist optimasi Shopee.
+- Template listing dan bank hook konten seller (khusus paket Complete).
