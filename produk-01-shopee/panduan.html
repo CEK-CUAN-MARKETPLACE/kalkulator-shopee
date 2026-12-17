@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#174247">
+<meta name="theme-color" content="#0b1424">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("cekCuanTheme")==="light"?"light":"dark"}catch{document.documentElement.dataset.theme="dark"}</script>
 <meta name="description" content="Panduan singkat menggunakan CEK CUAN untuk menghitung estimasi potongan, laba, harga jual, dan ROAS impas seller Shopee.">
 <title>Panduan CEK CUAN — Kalkulator Profit Seller Shopee</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,13 +40,41 @@ a{color:#28695e}
 footer{color:#87938d;text-align:center;padding:17px;font-size:9px}
 @media(max-width:560px){main{padding:14px 12px 30px}.hero{padding:22px 18px;border-radius:17px}.hero h1{font-size:31px}.card{padding:15px;border-radius:13px}.card p,.card ul,.card ol{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.guide-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.theme-toggle{display:inline-flex;align-items:center;gap:7px;border:1px solid #30465d;background:#14243a;color:#dbe7f3;border-radius:10px;padding:8px 10px;font-size:9px;font-weight:800;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s}
+.theme-toggle svg{width:14px;height:14px;display:block;flex:0 0 14px}
+.theme-toggle:hover{background:#203953;border-color:#59738d}
+.theme-toggle:focus-visible{outline:3px solid #e6bb70;outline-offset:2px}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark;--pine:#10243a;--ink:#e7eef7;--muted:#a8b8ca;--line:#2a3c54;--paper:#0b1424;--white:#132137;--orange:#ff795d;--green:#62d6a2;--shadow:0 10px 28px rgba(0,0,0,.22)}
+:root[data-theme="dark"] body{background:radial-gradient(ellipse at 8% 0%,#193653 0,transparent 31%),linear-gradient(160deg,#0d192b,#091321 65%,#080f1b);color:var(--ink)}
+:root[data-theme="dark"] a{color:#a9c9e5}
+:root[data-theme="dark"] .brand{color:#e7eef7}
+:root[data-theme="dark"] .brand-copy small{color:#a6b8cb}
+:root[data-theme="dark"] .mark{background:linear-gradient(145deg,#18314e,#2d5275);box-shadow:0 5px 16px #0005}
+:root[data-theme="dark"] .hero{background:linear-gradient(118deg,#101f34,#173755 72%,#1d496b);border-color:#294967;box-shadow:0 14px 32px #0004}
+:root[data-theme="dark"] .hero h1 span{color:#f0c77e}
+:root[data-theme="dark"] .hero p{color:#d1deeb}
+:root[data-theme="dark"] .eyebrow{color:#c0d6e8}
+:root[data-theme="dark"] .card{background:#121f33;border-color:#2a3c53;box-shadow:0 10px 26px #0003}
+:root[data-theme="dark"] .card h2{color:#edf3fa}
+:root[data-theme="dark"] .card p,:root[data-theme="dark"] .card li{color:#d0dce8}
+:root[data-theme="dark"] .note{background:#2c281e;border-color:#51462f;color:#e1d0a6}
+:root[data-theme="dark"] .good{background:#12372f;border-color:#285747;color:#b7e4ca}
+:root[data-theme="dark"] .small{color:#aab9c9}
+:root[data-theme="dark"] footer{color:#9bacc0}
+@media(max-width:560px){.guide-head{align-items:center}.theme-toggle{padding:7px 8px;gap:5px;font-size:8px}.theme-toggle svg{width:13px;height:13px;flex-basis:13px}}
 </style>
 </head>
 <body>
 <main>
-<div class="brand">
- <div class="mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M29.8 11.5a13 13 0 1 0 0 17" stroke="#F7F9FC" stroke-width="4.4" stroke-linecap="round"/><path d="M25.8 16.3a7.7 7.7 0 1 0 0 7.4" stroke="#EE765B" stroke-width="4.2" stroke-linecap="round"/><circle cx="30.5" cy="30" r="4.2" fill="#E5BC77"/><path d="M29 8.2h4.6" stroke="#E5BC77" stroke-width="2.3" stroke-linecap="round"/></svg></div>
- <div class="brand-copy">CEK CUAN<small>HITUNG · PUTUSKAN · CUAN</small></div>
+<div class="guide-head">
+ <div class="brand">
+  <div class="mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M29.8 11.5a13 13 0 1 0 0 17" stroke="#F7F9FC" stroke-width="4.4" stroke-linecap="round"/><path d="M25.8 16.3a7.7 7.7 0 1 0 0 7.4" stroke="#EE765B" stroke-width="4.2" stroke-linecap="round"/><circle cx="30.5" cy="30" r="4.2" fill="#E5BC77"/><path d="M29 8.2h4.6" stroke="#E5BC77" stroke-width="2.3" stroke-linecap="round"/></svg></div>
+  <div class="brand-copy">CEK CUAN<small>HITUNG · PUTUSKAN · CUAN</small></div>
+ </div>
+ <button id="themeToggle" class="theme-toggle" type="button" aria-label="Ganti ke tema terang" aria-pressed="true">☼ Tema terang</button>
 </div>
 <section class="hero">
  <div class="eyebrow">PANDUAN PENGGUNA</div>
@@ -59,6 +88,24 @@ footer{color:#87938d;text-align:center;padding:17px;font-size:9px}
 <section class="card"><h2>4. Biaya tambahan (opsional)</h2><p>Bagian ini boleh dilewati bila tidak relevan. Gunakan hanya angka yang benar-benar berlaku untuk tokomu.</p><ul><li>Diskon/voucher yang ditanggung penjual.</li><li>Biaya iklan rata-rata untuk menghasilkan satu pesanan.</li><li>Biaya kemasan per pesanan.</li><li>Komisi affiliate sesuai pengaturan program dan pesanan.</li></ul></section>
 <section class="card"><h2>5. Pahami hasilnya</h2><ul><li><b>Laba bersih estimasi:</b> dana setelah potongan marketplace dikurangi HPP dan biaya tambahan yang kamu masukkan.</li><li><b>Dana diterima:</b> estimasi harga setelah potongan marketplace.</li><li><b>Total potongan marketplace:</b> administrasi, biaya proses, dan program yang diaktifkan.</li><li><b>Harga jual saran:</b> perkiraan harga untuk mencapai target profit yang kamu pilih.</li><li><b>ROAS impas minimum:</b> batas rasio omzet terhadap biaya iklan agar biaya iklan tidak menghabiskan sisa kontribusi.</li></ul><p class="note good">ROAS tinggi belum tentu berarti untung. Periksa laba setelah HPP dan biaya lain, bukan hanya omzet.</p></section>
 <section class="card"><h2>Tarif dan akurasi</h2><p>Biaya proses pesanan standar Shopee adalah Rp1.250 per transaksi selesai. Biaya administrasi dihitung berdasarkan kategori produk dan harga setelah potongan/voucher yang ditanggung penjual. Gratis Ongkir XTRA merupakan program opsional.</p><p>Daftar kategori yang digunakan CEK CUAN berasal dari kompilasi referensi sekunder dengan cakupan parsial. Beberapa subkategori mungkin belum tersedia atau tarifnya dapat berubah. Untuk transaksi nyata, periksa persentase aktual pada Seller Centre dan rincian penghasilan.</p><p>Sumber aturan: <a href="https://help.shopee.co.id/portal/4/article/71187" target="_blank" rel="noopener">Syarat Layanan Shopee</a>, <a href="https://help.shopee.co.id/portal/4/article/71196-1" target="_blank" rel="noopener">Ketentuan Gratis Ongkir XTRA</a>, dan <a href="https://help.shopee.co.id/portal/4/article/71190" target="_blank" rel="noopener">Ketentuan Shopee Mall</a>. Database kategori: <a href="https://kaliolab.com/tabel-tarif/" target="_blank" rel="noopener">Kaliolab</a>.</p><p class="note">CEK CUAN bukan aplikasi resmi, bukan afiliasi Shopee, dan tidak terhubung ke akun Shopee. Kalkulasi tidak otomatis memasukkan PPh 22, retur, atau biaya lain yang tidak kamu isi. Hasil merupakan estimasi, bukan jaminan keuntungan.</p></section>
+<script>
+const themeToggle=document.getElementById("themeToggle");
+function setTheme(theme){
+ const next=theme==="light"?"light":"dark";
+ document.documentElement.dataset.theme=next;
+ try{localStorage.setItem("cekCuanTheme",next)}catch{}
+ const dark=next==="dark";
+ themeToggle.innerHTML=dark
+  ? '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.6" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4m12.8 12.8 1.4 1.4M2.5 12h2m15 0h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Tema terang</span>'
+  : '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Tema gelap</span>';
+ themeToggle.setAttribute("aria-label",dark?"Ganti ke tema terang":"Ganti ke tema gelap");
+ themeToggle.setAttribute("aria-pressed",String(dark));
+ const meta=document.querySelector('meta[name="theme-color"]');
+ if(meta)meta.setAttribute("content",dark?"#0b1424":"#f5f8f5");
+}
+themeToggle.addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+setTheme(document.documentElement.dataset.theme||"dark");
+</script>
 <footer>CEK CUAN · Hitung. Putuskan. Untung.</footer>
 </main>
 </body>
