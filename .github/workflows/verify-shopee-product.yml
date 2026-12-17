@@ -1,0 +1,36 @@
+name: Verify CEK CUAN Shopee Product 01
+
+on:
+  pull_request:
+    branches: [ce-cuan-marketplace-redesign]
+    paths:
+      - 'produk-01-shopee/**'
+      - 'scripts/build.js'
+      - '.github/workflows/verify-shopee-product.yml'
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build static app
+        run: npm run build
+      - name: Run existing project tests
+        run: npm test
+      - name: Validate product HTML and inline JavaScript syntax
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          for (const file of ['produk-01-shopee/index.html', 'produk-01-shopee/panduan.html']) {
+            const html = fs.readFileSync(file, 'utf8');
+            if (!html.includes('<!doctype html>') || !html.includes('</html>')) throw new Error('Invalid HTML shell: ' + file);
+            for (const match of html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)) new Function(match[1]);
+            console.log('Validated ' + file);
+          }
+          const built = 'dist/produk-01-shopee/index.html';
+          if (!fs.existsSync(built)) throw new Error('Product page missing from build output');
+          NODE
