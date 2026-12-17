@@ -34,7 +34,7 @@ Seller Shopee pemula, reseller, dropshipper, affiliate seller, dan UMKM yang ing
 ## Paket
 - Basic — Rp49.900: aplikasi, panduan, dan panduan sumber tarif.
 - Growth — Rp79.900: Basic + template pembukuan/rekap SKU + checklist optimasi.
-- Complete — Rp89.900: Growth + template listing dan materi kerja seller.
+- Complete — Rp89.900: Growth + template judul listing Shopee + bank 20 hook konten seller.
 
 Semua harga adalah pembelian satu kali sesuai paket yang dipilih. Tidak ada biaya langganan aplikasi. Update file dan materi akan disediakan pada kanal pembaruan yang ditentukan.
 
