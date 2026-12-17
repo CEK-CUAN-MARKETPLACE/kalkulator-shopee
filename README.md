@@ -20,6 +20,14 @@ GitHub Pages lama bukan tautan penjualan. Kalkulator lama diarsipkan sebagai `le
 
 Produk Shopee mandiri dibangun di folder `produk-01-shopee/`. Tarif administrasi kategori harus diisi dari Seller Centre; lihat dokumentasi sumber tarif sebelum menggunakan angka.
 
+## Produk 01 — CEK CUAN Shopee Seller Profit Kit
+
+- [Buka aplikasi](./produk-01-shopee/index.html)
+- [Panduan](./produk-01-shopee/panduan.html)
+- [Riset pasar, tarif, dan USP](./produk-01-shopee/DATA-TARIF.md)
+- [Paket & materi Lynk.id](./produk-01-shopee/MATERI-LYNKID.md)
+- [Bonus template](./produk-01-shopee/bonus/)
+
 ## Fungsi V2
 
 1. Pilih marketplace, status penjual, tanggal transaksi, serta channel Blibli bila diperlukan.
