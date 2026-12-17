@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#174247">
+<meta name="theme-color" content="#0b1424">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("cekCuanTheme")==="light"?"light":"dark"}catch{document.documentElement.dataset.theme="dark"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -152,6 +153,98 @@ footer a:hover{text-decoration:underline}
  footer{font-size:8px;gap:8px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Theme control */
+.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.theme-toggle{display:inline-flex;align-items:center;gap:7px;border:1px solid #30465d;background:#14243a;color:#dbe7f3;border-radius:10px;padding:8px 10px;font-size:9px;font-weight:800;letter-spacing:.01em;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.theme-toggle svg{width:14px;height:14px;display:block;flex:0 0 14px}
+.theme-toggle:hover{background:#203953;border-color:#59738d}
+.theme-toggle:focus-visible{outline:3px solid #e6bb70;outline-offset:2px}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{
+ color-scheme:dark;
+ --pine:#10243a;--pine-2:#24486a;--ink:#e7eef7;--muted:#a8b8ca;--line:#2a3c54;
+ --paper:#0b1424;--white:#132137;--soft:#1a2b43;--orange:#ff795d;--orange-soft:#38251f;
+ --green:#62d6a2;--green-soft:#12392f;--gold:#e6bd78;
+ --shadow:0 12px 32px rgba(0,0,0,.22);--shadow-soft:0 5px 16px rgba(0,0,0,.18)
+}
+:root[data-theme="dark"] body{background:radial-gradient(ellipse at 8% 0%,#193653 0,transparent 31%),linear-gradient(160deg,#0d192b 0%,#091321 64%,#080f1b 100%);color:var(--ink)}
+:root[data-theme="dark"] .brand-mark{background:linear-gradient(145deg,#18314e,#2d5275);border-color:#54718f44;box-shadow:0 5px 16px #0005}
+:root[data-theme="dark"] .brand-copy b{color:#e8f0f8}
+:root[data-theme="dark"] .brand-copy small{color:#a6b8cb}
+:root[data-theme="dark"] .platform{background:#13233a;border-color:#30465f;box-shadow:var(--shadow-soft)}
+:root[data-theme="dark"] .platform span{color:#b7c6d6;border-color:#3a526b}
+:root[data-theme="dark"] .hero{background:linear-gradient(118deg,#101f34 0%,#173755 72%,#1d496b 100%);border-color:#294967;box-shadow:0 14px 34px #0005}
+:root[data-theme="dark"] .hero h1 span{color:#f0c77e}
+:root[data-theme="dark"] .hero-kicker{color:#bcd0e2}
+:root[data-theme="dark"] .hero p{color:#d1deeb}
+:root[data-theme="dark"] .hero-points span{background:#ffffff08;border-color:#ffffff20;color:#e3edf7}
+:root[data-theme="dark"] .panel{background:#121f33;border-color:#2a3c53;box-shadow:0 12px 32px #0003}
+:root[data-theme="dark"] .kicker{color:#f09278}
+:root[data-theme="dark"] h2{color:#edf3fa}
+:root[data-theme="dark"] .section-hint{color:#a7b7c8}
+:root[data-theme="dark"] label{color:#d5e0ec}
+:root[data-theme="dark"] input,:root[data-theme="dark"] select{background:#0c1829;border-color:#344b64;color:#edf4fb}
+:root[data-theme="dark"] input::placeholder{color:#7f93a9}
+:root[data-theme="dark"] input:focus,:root[data-theme="dark"] select:focus{background:#101f33;border-color:#7ea4c6;box-shadow:0 0 0 3px #6c94b81c}
+:root[data-theme="dark"] .search-icon{color:#9aadc2}
+:root[data-theme="dark"] .search-results{background:#132238;border-color:#344b64;box-shadow:0 16px 32px #0008}
+:root[data-theme="dark"] .result-option{background:#132238;border-color:#293d55;color:#e4edf6}
+:root[data-theme="dark"] .result-option:hover,:root[data-theme="dark"] .result-option:focus{background:#1d3450}
+:root[data-theme="dark"] .result-option small{color:#a7b8ca}
+:root[data-theme="dark"] .no-results{color:#b2c1d1}
+:root[data-theme="dark"] .quick-chips button{background:#182b43;border-color:#314a63;color:#bfd0e1}
+:root[data-theme="dark"] .quick-chips button:hover{background:#203b59;border-color:#6b8dac;color:#fff}
+:root[data-theme="dark"] .selected{background:#102d2b;border-color:#2c6256}
+:root[data-theme="dark"] .selected strong{color:#d7f1e4}
+:root[data-theme="dark"] .selected small,:root[data-theme="dark"] .selected .source-hint{color:#a3c5b6}
+:root[data-theme="dark"] .rate-chip{background:#19483b;color:#9ce9c3}
+:root[data-theme="dark"] .rate-chip small{color:#b5ddc9}
+:root[data-theme="dark"] .rule{background:#293c53}
+:root[data-theme="dark"] .input-note{color:#a8b8c9}
+:root[data-theme="dark"] details{background:#101d30;border-color:#30445d}
+:root[data-theme="dark"] summary{color:#dce7f2}
+:root[data-theme="dark"] summary:after{color:#e6bd78}
+:root[data-theme="dark"] .toggle-line{background:#14243a;border-color:#32475f}
+:root[data-theme="dark"] .toggle-line small{color:#aab9c9}
+:root[data-theme="dark"] .helper-note{background:#2c281f;border-color:#554832;border-left-color:#d9b875;color:#e1d1aa}
+:root[data-theme="dark"] .save-btn{background:#203a55;color:#e0ecf7;border-color:#3b5875}
+:root[data-theme="dark"] .save-btn:hover{background:#2a4a6b}
+:root[data-theme="dark"] .save-state{color:#aab9c9}
+:root[data-theme="dark"] .status-pill{background:#1b2c42;border-color:#354a62;color:#c0cede}
+:root[data-theme="dark"] .result-head .kicker{color:#77d5a8}
+:root[data-theme="dark"] .profit-box{background:linear-gradient(135deg,#12372f,#142e2d);border-color:#285747}
+:root[data-theme="dark"] .profit-label{color:#a8d9bf}
+:root[data-theme="dark"] .profit-value{color:#78e0af}
+:root[data-theme="dark"] .profit-sub{color:#b0d3c0}
+:root[data-theme="dark"] .result-empty{background:#101d30;border-color:#34485f;color:#aab9c9}
+:root[data-theme="dark"] .result-empty .empty-icon{background:#1b3c3c;color:#9edbc0}
+:root[data-theme="dark"] .result-empty b{color:#e1ebf5}
+:root[data-theme="dark"] .result-empty p{color:#b0c0d0}
+:root[data-theme="dark"] .metric{background:#14243a;border-color:#31455e}
+:root[data-theme="dark"] .metric span{color:#a9b9ca}
+:root[data-theme="dark"] .metric b{color:#edf4fa}
+:root[data-theme="dark"] .metric.accent{background:#1a2d43;border-color:#405773}
+:root[data-theme="dark"] .metric.accent b{color:#f0c47a}
+:root[data-theme="dark"] .price-suggestion{background:#2b281e;border-color:#594c32}
+:root[data-theme="dark"] .price-suggestion .label{color:#e4ca91}
+:root[data-theme="dark"] .price-suggestion b{color:#f4d18e}
+:root[data-theme="dark"] .price-suggestion small{color:#d0bd92}
+:root[data-theme="dark"] .breakdown-title{color:#dce7f1}
+:root[data-theme="dark"] td{border-color:#2b3d54;color:#d7e2ed}
+:root[data-theme="dark"] td:last-child{color:#eef4fa}
+:root[data-theme="dark"] td small{color:#9eafc1}
+:root[data-theme="dark"] .result-warning{background:#2c281e;border-color:#51462f;color:#e1d0a6}
+:root[data-theme="dark"] .ghost-btn{background:#192b42;border-color:#3a526d;color:#dce8f4}
+:root[data-theme="dark"] .ghost-btn:hover{background:#243d5a}
+:root[data-theme="dark"] .brand-update{background:#121f33;border-color:#2b3d54;box-shadow:var(--shadow-soft)}
+:root[data-theme="dark"] .update-mark{background:#1b354c;color:#d5e7f4}
+:root[data-theme="dark"] .brand-update p{color:#afbdcc}
+:root[data-theme="dark"] .brand-update b{color:#e4edf5}
+:root[data-theme="dark"] .update-link{color:#f0bd78;border-color:#806a47}
+:root[data-theme="dark"] footer{border-color:#2a3c53;color:#9bacc0}
+:root[data-theme="dark"] footer a{color:#b9cde0}
+@media(max-width:560px){.theme-toggle{padding:7px 8px;gap:5px;font-size:8px}.theme-toggle svg{width:13px;height:13px;flex-basis:13px}}
 </style>
 </head>
 <body>
@@ -161,9 +254,12 @@ footer a:hover{text-decoration:underline}
   <div class="brand-mark" aria-label="Logo CEK CUAN"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M29.8 11.5a13 13 0 1 0 0 17" stroke="#F7F9FC" stroke-width="4.4" stroke-linecap="round"/><path d="M25.8 16.3a7.7 7.7 0 1 0 0 7.4" stroke="#EE4D2D" stroke-width="4.2" stroke-linecap="round"/><circle cx="30.5" cy="30" r="4.2" fill="#E5A83B"/><path d="M29 8.2h4.6" stroke="#E5A83B" stroke-width="2.3" stroke-linecap="round"/></svg></div>
   <div class="brand-copy"><b>CEK CUAN</b><small>HITUNG · PUTUSKAN · CUAN</small></div>
  </div>
- <div class="platform" aria-label="CEK CUAN adalah alat independen untuk seller Shopee">
-  <img id="shopeeLogo" src="https://upload.wikimedia.org/wikipedia/commons/f/fe/Shopee.svg" alt="Logo Shopee" loading="eager">
-  <span>UNTUK SELLER</span>
+ <div class="header-actions">
+  <button id="themeToggle" class="theme-toggle" type="button" aria-label="Ganti ke tema terang" aria-pressed="true">☼ Tema terang</button>
+  <div class="platform" aria-label="CEK CUAN adalah alat independen untuk seller Shopee">
+   <img id="shopeeLogo" src="https://upload.wikimedia.org/wikipedia/commons/f/fe/Shopee.svg" alt="Logo Shopee" loading="eager">
+   <span>UNTUK SELLER</span>
+  </div>
  </div>
 </header>
 
@@ -330,6 +426,20 @@ import {
 } from "./calculator-core.mjs";
 
 const $ = (id) => document.getElementById(id);
+const themeToggle = $("themeToggle");
+function setTheme(theme) {
+  const next = theme === "light" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("cekCuanTheme", next); } catch {}
+  const isDark = next === "dark";
+  themeToggle.innerHTML = isDark
+    ? '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.6" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4m12.8 12.8 1.4 1.4M2.5 12h2m15 0h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Tema terang</span>'
+    : '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Tema gelap</span>';
+  themeToggle.setAttribute("aria-label", isDark ? "Ganti ke tema terang" : "Ganti ke tema gelap");
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+}
+themeToggle.addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+setTheme(document.documentElement.dataset.theme || "dark");
 const money = (value) => "Rp" + Math.round(Number(value) || 0).toLocaleString("id-ID");
 const number = (id) => {
   const parsed = Number($(id).value);
