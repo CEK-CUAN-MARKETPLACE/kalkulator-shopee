@@ -17,7 +17,9 @@ test("beginner-facing calculator asks only for product category, selling price, 
 });
 
 test("public UI uses Shopee as a platform reference and makes non-affiliation clear", () => {
-  assert.ok(html.includes("upload.wikimedia.org/wikipedia/commons/f/fe/Shopee.svg"));
+  assert.ok(html.includes("https://upload.wikimedia.org/wikipedia/commons/f/fe/Shopee.svg"));
+  assert.ok(html.includes('alt="Logo Shopee"'));
+  assert.ok(html.includes("UNTUK SELLER"));
   assert.ok(html.includes("bukan aplikasi resmi atau afiliasi Shopee"));
 });
 
@@ -28,9 +30,12 @@ test("normal seller flow has no date inputs or internal product sequence label",
 });
 
 test("small product update area contains no fabricated customer count or testimonials", () => {
-  assert.ok(html.includes("CEK CUAN UPDATE"));
-  assert.ok(html.includes("pencarian kategori produk"));
+  assert.ok(html.includes("KABAR CEK CUAN"));
+  assert.ok(html.includes("pencarian subkategori"));
+  assert.ok(html.includes("Lihat katalog"));
+  assert.ok(html.includes("https://lynk.id/ridwanpangestu0706"));
   assert.equal(/\b\d+[,.]?\d*\s*(seller|pengguna|pembeli)\b/i.test(html), false);
+  assert.equal(/dipakai oleh\s+\d+/i.test(html), false);
 });
 
 test("category database is labelled partial secondary reference and is packaged with meaningful rows", () => {
