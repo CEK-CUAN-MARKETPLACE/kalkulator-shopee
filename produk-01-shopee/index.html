@@ -372,8 +372,13 @@ function renderSearchResults(matches) {
   if (!matches.length) {
     const empty = document.createElement("div");
     empty.className = "no-results";
-    empty.textContent = "Belum ada kecocokan yang kuat. Coba kata lain atau gunakan tarif manual sesuai Seller Centre.";
-    host.appendChild(empty);
+    empty.textContent = "Belum ada kecocokan yang kuat. Kamu bisa lanjut dengan nama kategori dan isi tarif dari Seller Centre.";
+    const manualButton = document.createElement("button");
+    manualButton.type = "button";
+    manualButton.className = "result-option";
+    manualButton.innerHTML = "<strong>Gunakan kategori manual</strong><small>Masukkan tarif sesuai Seller Centre, tanpa menebak.</small>";
+    manualButton.addEventListener("click", showCustomCategory);
+    host.append(empty, manualButton);
   } else {
     matches.forEach((match) => {
       const button = document.createElement("button");
@@ -468,6 +473,10 @@ function hideResults(message) {
   $("resultContent").hidden = true;
   $("resultEmpty").hidden = false;
   $("resultStatus").textContent = message || "MENUNGGU INPUT";
+  if (!selected) {
+    $("resultEmpty").querySelector("b").textContent = "Siap cek keuntungan?";
+    $("resultEmpty").querySelector("p").textContent = "Pilih kategori, masukkan harga jual dan modal. Hasilnya akan tampil otomatis di sini.";
+  }
 }
 
 function render() {
