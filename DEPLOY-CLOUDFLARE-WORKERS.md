@@ -3,10 +3,12 @@
 ## Hosting aktif
 
 - Project: `cek-cuan-marketplace`
-- URL aplikasi: https://cek-cuan-marketplace.ridwanpangestu0706.workers.dev/
-- URL panduan: https://cek-cuan-marketplace.ridwanpangestu0706.workers.dev/panduan
-- Repository: `ridwanpangestu0706-prog/kalkulator-shopee`
+- URL aplikasi saat ini (subdomain rename pending): https://cek-cuan-marketplace.ridwanpangestu0706.workers.dev/
+- URL panduan saat ini: https://cek-cuan-marketplace.ridwanpangestu0706.workers.dev/panduan
+- Repository: `CEK-CUAN-MARKETPLACE/kalkulator-shopee`
 - Production branch: `ce-cuan-marketplace-redesign`
+
+> Repository ownership has moved to the CEK-CUAN-MARKETPLACE organization. Confirm Cloudflare Workers Builds is connected to this organization repository before treating subsequent deployments as the new production pipeline.
 
 ## Workers Builds configuration
 
