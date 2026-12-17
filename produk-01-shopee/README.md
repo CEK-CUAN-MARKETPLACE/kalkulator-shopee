@@ -5,6 +5,8 @@ Produk digital untuk seller Shopee pemula, reseller, dropshipper, dan UMKM. Posi
 ## Aplikasi dan panduan
 - Aplikasi: [index.html](./index.html)
 - Panduan pengguna: [panduan.html](./panduan.html)
+- Mulai di sini: [MULAI-DI-SINI.md](./MULAI-DI-SINI.md)
+- Ketentuan penggunaan: [KETENTUAN-PENGGUNAAN.md](./KETENTUAN-PENGGUNAAN.md)
 - Riset kompetitor, tarif, dan USP: [DATA-TARIF.md](./DATA-TARIF.md)
 - Materi listing Lynk.id: [MATERI-LYNKID.md](./MATERI-LYNKID.md)
 - Strategi harga: [PRICE-STRATEGY.md](./PRICE-STRATEGY.md)
