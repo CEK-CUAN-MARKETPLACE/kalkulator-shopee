@@ -18,6 +18,8 @@ const appFiles = [
   "data/tiktok-tokopedia-platform-commission-official-2026-05-18.json",
   "data/tiktok-tokopedia-dynamic-commission-2026-09-16.json",
   "produk-01-shopee/index.html",
+  "produk-01-shopee/calculator-core.mjs",
+  "produk-01-shopee/data/shopee-rates.json",
   "produk-01-shopee/panduan.html",
   "produk-01-shopee/MULAI-DI-SINI.md",
   "produk-01-shopee/KETENTUAN-PENGGUNAAN.md",
@@ -40,7 +42,8 @@ for (const relativePath of [
   "data/fee-database-status-2026-12-14.json",
   "data/shopee-supplemental-categories-secondary-2026-12-14.json",
   "data/tiktok-tokopedia-platform-commission-official-2026-05-18.json",
-  "data/tiktok-tokopedia-dynamic-commission-2026-09-16.json"
+  "data/tiktok-tokopedia-dynamic-commission-2026-09-16.json",
+  "produk-01-shopee/data/shopee-rates.json"
 ]) {
   JSON.parse(fs.readFileSync(path.join(root, relativePath), "utf8"));
 }
