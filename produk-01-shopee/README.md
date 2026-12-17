@@ -38,9 +38,9 @@ Produk digital untuk seller Shopee pemula, reseller, dropshipper, dan UMKM. Posi
 - Tidak ada proteksi lisensi teknis atau login. Akses personal diberlakukan melalui ketentuan penggunaan, bukan DRM.
 
 ## Paket penjualan yang direncanakan
-- Basic Rp49.900 — aplikasi + panduan.
-- Growth Rp79.900 — Basic + template pembukuan/SKU + checklist.
-- Complete Rp89.900 — Growth + template listing dan materi seller.
+- Basic Rp29.900 — aplikasi + panduan.
+- Growth Rp49.900 — Basic + template pembukuan/SKU + checklist.
+- Complete Rp69.900 — Growth + template listing dan bank 20 hook konten.
 
 Harga adalah hipotesis awal untuk diuji; jangan tampilkan sebagai harga live sebelum diatur pada Lynk.id.
 
