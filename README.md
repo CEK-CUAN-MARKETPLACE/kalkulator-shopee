@@ -12,6 +12,14 @@ Kalkulator biaya marketplace, harga jual, dan profit seller. Aplikasi produksi m
 
 GitHub Pages lama bukan tautan penjualan. Kalkulator lama diarsipkan sebagai `legacy-calculator-v1.html` dan tidak masuk paket produksi.
 
+## Produk 01 — CEK CUAN Shopee Calculator
+
+- [Buka aplikasi Shopee Calculator](./produk-01-shopee/index.html)
+- [Panduan pengguna](./produk-01-shopee/panduan.html)
+- [Materi listing Lynk.id](./produk-01-shopee/MATERI-LYNKID.md)
+
+Produk Shopee mandiri dibangun di folder `produk-01-shopee/`. Tarif administrasi kategori harus diisi dari Seller Centre; lihat dokumentasi sumber tarif sebelum menggunakan angka.
+
 ## Fungsi V2
 
 1. Pilih marketplace, status penjual, tanggal transaksi, serta channel Blibli bila diperlukan.
