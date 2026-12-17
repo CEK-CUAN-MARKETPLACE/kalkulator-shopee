@@ -1,6 +1,16 @@
 # STATUS KESIAPAN JUAL — CEK CUAN MARKETPLACE
 
-Pemeriksaan: 15 Desember 2026 (Asia/Jakarta).
+Pembaruan status: 18 Desember 2026 (Asia/Jakarta).
+
+
+## Pembaruan infrastruktur 18 Desember 2026
+
+- Repository resmi sudah dipindahkan ke organisasi `CEK-CUAN-MARKETPLACE/kalkulator-shopee`.
+- Cloudflare Workers Builds sudah tersambung ke repository organisasi dan berhasil menjalankan build produksi pada build ID `bd2956bf-3bf2-474f-9a8d-54069545dfcd`.
+- GitHub Actions build, package, test, dan deploy pada commit `1482f5a9807e5b9be63c1df50289af11f0d2f0ab` tercatat berhasil.
+- Folder Produk 1 dan panduannya termasuk dalam build `dist/` Cloudflare.
+- Subdomain akun Cloudflare masih memakai identitas pribadi. Tautan publik beridentitas brand belum final dan belum boleh ditempel ke listing Lynk atau pesan pembeli.
+- Build sukses bukan pengganti uji manual dari browser. Rute aplikasi dan panduan tetap harus diuji setelah subdomain final dipilih.
 
 ## Sudah selesai
 
@@ -19,7 +29,7 @@ Pemeriksaan: 15 Desember 2026 (Asia/Jakarta).
 ## Belum selesai — tahap publikasi
 
 - Listing produk Lynk.id belum diterbitkan.
-- Harga promo peluncuran dan harga normal masih perlu dimasukkan ke formulir produk Lynk.id. Rekomendasi awal: promo Rp29.000, normal Rp49.000.
+- Paket dan harga rencana Produk 1: Basic Rp29.900, Growth Rp49.900, Complete Rp69.900. Harga/variasi aktual di Lynk.id masih perlu diperiksa dan dipublikasikan.
 - Pengiriman otomatis Lynk.id perlu diisi dengan tautan aplikasi dan panduan yang tercantum di paket penjualan.
 - Tidak ada login, kode aktivasi, atau lisensi individual. Tautan aplikasi bersifat publik; jangan menjanjikan akses privat per pembeli.
 - Status tes dianggap lulus untuk melanjutkan proyek sesuai instruksi pemilik. Catatan ini bukan sertifikasi independen atas setiap hasil tarif atau settlement.
@@ -35,10 +45,10 @@ Pemeriksaan: 15 Desember 2026 (Asia/Jakarta).
 
 ## Link operasional
 
-- Aplikasi publik: https://cek-cuan-marketplace.ridwanpangestu0706.workers.dev/
-- Panduan publik: https://cek-cuan-marketplace.ridwanpangestu0706.workers.dev/panduan
+- Aplikasi Produk 1: [TAUTAN APLIKASI FINAL — isi setelah subdomain brand selesai]
+- Panduan Produk 1: [TAUTAN PANDUAN FINAL — isi setelah subdomain brand selesai]
 - Deploy Cloudflare: `DEPLOY-CLOUDFLARE-WORKERS.md`
 - Listing Lynk: `PAKET-PENJUALAN-LYNKID.md`
 - Pesan pembeli: `PESAN-PENGIRIMAN-PEMBELI.txt`
 
-Keputusan saat ini: Worker publik sudah menyajikan cache v7 dan paket kode lulus CI (87 tes). Status tes dianggap lulus untuk melanjutkan sesuai instruksi pemilik proyek. Pekerjaan tersisa adalah publikasi listing Lynk.id, pengaturan harga, dan konfigurasi pesan pengiriman; keterbatasan akses publik harus dijelaskan pada halaman penjualan.
+Keputusan saat ini: repository organisasi dan deployment Cloudflare terbaru sudah terverifikasi berhasil. Pekerjaan tersisa: menyelesaikan subdomain brand, uji manual aplikasi dan panduan dari browser, memasukkan tautan final ke materi/pesan pembeli, memeriksa paket serta harga di Lynk.id, lalu memublikasikan listing. Keterbatasan akses publik tanpa login/lisensi harus dijelaskan di halaman penjualan.
