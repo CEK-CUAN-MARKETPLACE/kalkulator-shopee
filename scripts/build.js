@@ -18,7 +18,10 @@ const appFiles = [
   "data/tiktok-tokopedia-platform-commission-official-2026-05-18.json",
   "data/tiktok-tokopedia-dynamic-commission-2026-09-16.json",
   "produk-01-shopee/index.html",
-  "produk-01-shopee/panduan.html"
+  "produk-01-shopee/panduan.html",
+  "produk-01-shopee/bonus/template-pembukuan-seller.csv",
+  "produk-01-shopee/bonus/template-simulasi-sku.csv",
+  "produk-01-shopee/bonus/checklist-optimasi-shopee.csv"
 ];
 
 for (const relativePath of appFiles) {
@@ -46,4 +49,4 @@ for (const relativePath of appFiles) {
   fs.copyFileSync(source, destination);
 }
 
-console.log("Build CEK CUAN selesai. " + appFiles.length + " file aplikasi, panduan, dan database disalin ke dist/.");
+console.log("Build CEK CUAN selesai. " + appFiles.length + " file aplikasi, panduan, dan bonus disalin ke dist/.");
