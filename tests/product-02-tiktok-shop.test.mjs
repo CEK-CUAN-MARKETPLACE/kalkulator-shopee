@@ -43,3 +43,12 @@ test("recommends a price that reaches target profit",()=>{
  const r=calculateTikTokOrder({...options,price});
  assert.ok(r.ok && r.profit>=15000);
 });
+
+test("separates platform commission savings from Growth Xtra fee and first-50 order exemption",()=>{
+ const r=calculateTikTokOrder({row,dynamicRows,transactionDate:"2026-12-21",price:100000,hpp:50000,platformSavingsPercent:2,growthXtraPercent:3,processingFeeExempt:true});
+ assert.equal(r.ok,true);
+ assert.equal(r.platformRate,8);
+ assert.equal(r.items.find(x=>x.name==="Biaya pemrosesan pesanan").amount,0);
+ assert.equal(r.items.find(x=>x.name==="Growth Xtra (input manual)").amount,3000);
+ assert.ok(r.maxSafeAffiliatePercent>=0);
+});
