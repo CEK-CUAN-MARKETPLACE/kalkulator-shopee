@@ -32,7 +32,10 @@ const appFiles = [
   "produk-02-tiktok-shop/calculator-core.mjs",
   "produk-02-tiktok-shop/panduan.html",
   "produk-03-uang-usaha/index.html",
-  "produk-04-affiliate-tracker/index.html"
+  "produk-04-affiliate-tracker/index.html",
+  "produk-05-seller-financial-management/index.html",
+  "produk-05-seller-financial-management/panduan.html",
+  "produk-05-seller-financial-management/bonus/template-daftar-hpp-seller.csv"
 ];
 
 for (const relativePath of appFiles) {
