@@ -306,6 +306,7 @@ footer a:hover{text-decoration:underline}
   <button type="button" data-query="Sneakers">Sneakers</button>
   <button type="button" data-query="Handphone">Handphone</button>
  </div>
+ <p class="input-note" id="databaseStatus" role="status" aria-live="polite">Memuat referensi kategori… Setelah saran muncul, pilih salah satu kategori untuk melihat persentase admin.</p>
 
  <div class="selected" id="selectedCard">
   <div class="selected-top">
@@ -416,6 +417,15 @@ footer a:hover{text-decoration:underline}
  <div class="tiny">CEK CUAN adalah kalkulator independen, bukan aplikasi resmi atau afiliasi Shopee.</div>
 </footer>
 </main>
+
+<script>
+window.addEventListener("error", (event) => {
+  const status = document.getElementById("databaseStatus");
+  if (status) {
+    status.textContent = "Aplikasi mengalami kendala saat memuat kalkulator. Muat ulang halaman; bila tetap terjadi, kirim tangkapan layar bagian ini.";
+  }
+});
+</script>
 
 <script type="module">
 import {
@@ -590,8 +600,23 @@ $("categorySearch").addEventListener("input", () => {
   $("resultContent").hidden = true;
   $("resultEmpty").hidden = false;
   const query = $("categorySearch").value.trim();
-  if (query.length < 2 || !db) {
+  if (query.length < 2) {
     $("categoryResults").classList.remove("show");
+    return;
+  }
+  if (!db) {
+    const host = $("categoryResults");
+    host.innerHTML = "";
+    const message = document.createElement("div");
+    message.className = "no-results";
+    message.textContent = "Referensi kategori belum termuat. Kamu tetap bisa lanjut dengan tarif manual.";
+    const manualButton = document.createElement("button");
+    manualButton.type = "button";
+    manualButton.className = "result-option";
+    manualButton.innerHTML = "<strong>Lanjutkan dengan kategori manual</strong><small>Isi tarif administrasi sesuai Seller Centre.</small>";
+    manualButton.addEventListener("click", showCustomCategory);
+    host.append(message, manualButton);
+    host.classList.add("show");
     return;
   }
   renderSearchResults(searchShopeeCategories(query, db.rows, 8));
@@ -769,14 +794,27 @@ $("shopeeLogo").addEventListener("error", (event) => {
 
 async function start() {
   try {
-    const response = await fetch("./data/shopee-rates.json", { cache: "no-cache" });
-    if (!response.ok) throw new Error("Database kategori tidak dapat dimuat.");
-    db = await response.json();
-    $("saveState").textContent = "Referensi kategori siap · " + db.metadata.rowCount + " baris.";
+    const ratesUrl = new URL("./data/shopee-rates.json", document.baseURI);
+    const response = await fetch(ratesUrl.href, { cache: "no-store" });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const data = await response.json();
+    if (!data || !Array.isArray(data.rows) || data.rows.length === 0) {
+      throw new Error("format database kategori tidak valid");
+    }
+    db = data;
+    const count = db.rows.length;
+    $("saveState").textContent = "Referensi kategori siap · " + count + " baris.";
+    $("databaseStatus").textContent =
+      "Referensi kategori siap (" + count + " baris). Ketik nama produk, lalu pilih salah satu saran untuk menampilkan tarif admin.";
   } catch (error) {
-    $("saveState").textContent = "Database kategori gagal dimuat. Periksa koneksi lalu muat ulang.";
-    $("resultEmpty").querySelector("b").textContent = "Database belum tersedia";
-    $("resultEmpty").querySelector("p").textContent = "Pencarian kategori belum bisa digunakan. Coba muat ulang halaman.";
+    db = null;
+    const reason = error && error.message ? error.message : "file tidak dapat dijangkau";
+    $("saveState").textContent = "Database kategori gagal dimuat: " + reason;
+    $("databaseStatus").textContent =
+      "Database kategori gagal dimuat (" + reason + "). Pencarian tetap bisa dilanjutkan dengan kategori manual dan tarif dari Seller Centre.";
+    $("resultEmpty").querySelector("b").textContent = "Referensi kategori belum tersedia";
+    $("resultEmpty").querySelector("p").textContent =
+      "Pilih kategori manual dari daftar setelah mengetik nama produk, lalu masukkan tarif administrasi sesuai Seller Centre.";
   }
 }
 start();
