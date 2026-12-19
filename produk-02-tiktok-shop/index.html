@@ -101,7 +101,7 @@ function selectCategory(row,clearSearch=true){
 }
 $("categorySearch").addEventListener("input",()=>{
  const found=searchTikTokCategories($("categorySearch").value,rows,9),box=$("matches");
- box.innerHTML=found.map((x,i)=>'<button class="match" type="button" data-i="'+i+'">'+x.label+'</button>').join("");
+ box.innerHTML=found.length?found.map((x,i)=>'<button class="match" type="button" data-i="'+i+'">'+x.label+'</button>').join(""):'<div class="match">Kategori belum ditemukan. Coba kata kunci yang lebih umum.</div>';
  box.style.display=found.length?"block":"none";
  box.querySelectorAll("button").forEach((b,i)=>b.addEventListener("click",()=>selectCategory(found[i].row)));
 });
