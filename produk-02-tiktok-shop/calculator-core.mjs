@@ -93,7 +93,7 @@ export function calculateTikTokOrder({
   adCostPerOrder = 0, affiliatePercent = 0, growthXtraPercent = 0,
   platformSavingsPercent = 0, preOrder = false, logisticsFee = 0,
   processingFee = ORDER_PROCESSING_FEE, processingFeeExempt = false,
-  additionalCostPerOrder = 0, mallFeeBasePerUnit = null,
+  additionalCostPerOrder = 0, mallFeeBasePerUnit = null, preOrderRate = 3,
   manualPlatformRate = null, manualDynamicRate = null, manualDynamicCap = null,
   manualMallRate = null
 }) {
@@ -121,7 +121,7 @@ export function calculateTikTokOrder({
   if (platformRate == null || dynamicRate == null || dynamicCap == null) {
     return {ok:false,error:"Tarif setelah 22 Desember 2026 belum terverifikasi. Isi komisi platform, komisi dinamis, dan batas komisi dinamis dari Seller Center."};
   }
-  if ([platformBaseRate,dynamicRate,affiliate,growth,savings,mallRate].some(v => v != null && (v < 0 || v > 100))) {
+  if ([platformBaseRate,dynamicRate,affiliate,growth,savings,mallRate,preOrderRate].some(v => v != null && (v < 0 || v > 100))) {
     return {ok:false,error:"Persentase harus berada di antara 0% dan 100%."};
   }
 
@@ -134,7 +134,7 @@ export function calculateTikTokOrder({
     add("Biaya layanan Mall", Math.min(mallBase * qty * mallRate / 100, 50000 * qty), mallRate + "%; maksimal Rp50.000 per unit; basis pembayaran pelanggan dapat berbeda");
   }
   if (growth > 0) add("Growth Xtra (input manual)", totalBase * growth / 100, growth + "% sesuai biaya efektif yang terlihat di Seller Center");
-  if (preOrder) add("Biaya layanan Pre-order", totalBase * 3 / 100, "3% dari harga setelah diskon seller");
+  if (preOrder) add("Biaya layanan Pre-order", totalBase * money(preOrderRate) / 100, money(preOrderRate) + "% dari harga setelah diskon seller");
   if (affiliate > 0) add("Komisi affiliate", totalBase * affiliate / 100, affiliate + "% dari harga setelah diskon seller");
   add("Biaya pemrosesan pesanan", processingFeeExempt ? 0 : money(processingFee), processingFeeExempt ? "Dianggap bebas biaya untuk 50 pesanan pertama yang memenuhi syarat" : "Rp1.250 per pesanan, bukan per unit");
   if (money(logisticsFee) > 0) add("Biaya layanan logistik", money(logisticsFee), "Input manual per pesanan sesuai Seller Center");
