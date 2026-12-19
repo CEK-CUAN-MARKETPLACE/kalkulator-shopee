@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run automated tests
-        run: npm test
       - name: Build production package
         run: npm run build
+      - name: Run automated tests
+        run: npm test
