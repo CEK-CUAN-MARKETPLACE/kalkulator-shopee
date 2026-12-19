@@ -158,3 +158,13 @@ Tidak boleh dijual sebelum:
 5. Panduan dan batasan produk sesuai fitur aktual.
 6. File/akses pembeli dan alur pengiriman diuji.
 7. Harga ditetapkan setelah riset nilai dan kompetitor selesai.
+
+
+## 9. Status checkpoint terakhir
+- Draft PR #3: https://github.com/CEK-CUAN-MARKETPLACE/kalkulator-shopee/pull/3
+- Branch: `product-02-tiktok-shop`
+- Belum di-merge, belum dideploy, dan belum dipublikasikan.
+- Tes otomatis sudah ditulis, tetapi belum ada hasil eksekusi CI yang terkonfirmasi.
+- QA browser/HP dan perbandingan settlement belum dilakukan.
+- KYC Lynk.id Product 01 tetap berjalan terpisah dan tidak menghalangi pengembangan Product 02.
+- Langkah berikutnya: verifikasi tarif baru setelah 22 Desember, perbarui dataset, jalankan tes otomatis, lakukan QA desktop/HP, lalu validasi settlement sebelum menetapkan harga.
