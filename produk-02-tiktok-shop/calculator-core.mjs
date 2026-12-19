@@ -155,13 +155,14 @@ export function calculateTikTokOrder({
 export function recommendTikTokPrice(options) {
   const target = money(options.hpp) * Math.max(0,Number(options.targetProfitPercent)||0)/100 * Math.max(1,Math.floor(money(options.quantity)||1));
   const step = Math.max(1,money(options.rounding)||1000);
-  const evaluate = (candidate) => calculateTikTokOrder({...options,price:candidate});
+  const evaluate = (candidate) => calculateTikTokOrder({...options,price:candidate, mallFeeBasePerUnit: options.storeType === "Mall" ? null : options.mallFeeBasePerUnit});
   let low=0, high=Math.max(10000,money(options.hpp)*2+money(options.sellerDiscount)+10000);
   let result=evaluate(high), tries=0;
   while(result.ok && result.profit<target && tries<50){high*=2;result=evaluate(high);tries++;}
   if(!result.ok || result.profit<target) return null;
   for(let i=0;i<90;i++){const mid=(low+high)/2;const r=evaluate(mid);if(r.ok&&r.profit>=target)high=mid;else low=mid;}
   const rounded=Math.ceil(high/step)*step;
-  const checked=evaluate(rounded);
-  return checked.ok&&checked.profit>=target?rounded:Math.ceil((rounded+step)/step)*step;
+  let finalPrice=rounded, checked=evaluate(finalPrice), safety=0;
+  while(checked.ok && checked.profit<target && safety<100){finalPrice+=step;checked=evaluate(finalPrice);safety++;}
+  return checked.ok&&checked.profit>=target?finalPrice:null;
 }
