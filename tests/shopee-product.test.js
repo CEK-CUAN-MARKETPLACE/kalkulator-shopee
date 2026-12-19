@@ -76,3 +76,20 @@ test("category database is labelled partial secondary reference and is packaged 
   assert.ok(html.includes("./data/shopee-rates.json"));
   assert.ok(html.includes("./calculator-core.mjs"));
 });
+
+test("beginner flow clearly tells users to select a category suggestion before expecting an admin rate", () => {
+  assert.ok(html.includes('id="databaseStatus"'));
+  assert.ok(html.includes("pilih salah satu saran untuk menampilkan tarif admin"));
+});
+
+test("category search remains usable with a manual category when the reference database cannot load", () => {
+  assert.ok(html.includes("Lanjutkan dengan kategori manual"));
+  assert.ok(html.includes("Isi tarif administrasi sesuai Seller Centre."));
+  assert.ok(html.includes('new URL("./data/shopee-rates.json", document.baseURI)'));
+  assert.ok(html.includes('cache: "no-store"'));
+});
+
+test("runtime script errors produce a visible status instead of silently leaving the calculator idle", () => {
+  assert.ok(html.includes('window.addEventListener("error"'));
+  assert.ok(html.includes("Aplikasi mengalami kendala saat memuat kalkulator."));
+});
