@@ -40,6 +40,7 @@ details{border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin
 <div class="section"><div class="section-title">03 · Pengaturan biaya</div><div class="grid">
 <div class="field"><label for="storeType">Jenis toko</label><select id="storeType"><option value="Marketplace">Marketplace / Non-Mall</option><option value="Mall">TikTok Shop Mall</option></select></div>
 <div class="field"><label for="transactionDate">Tanggal transaksi</label><input id="transactionDate" type="date" value="2026-12-19"></div>
+</div><details id="advancedFees"><summary>Pengaturan tarif dan biaya tambahan (opsional)</summary><div class="grid">
 <div class="field"><label for="platformRate">Komisi platform (%)</label><input id="platformRate" type="number" min="0" max="100" step="0.01" placeholder="Otomatis jika tarif berlaku"><div class="hint" id="platformHint">Dipilih dari kategori.</div></div>
 <div class="field"><label for="dynamicRate">Komisi dinamis (%)</label><input id="dynamicRate" type="number" min="0" max="100" step="0.01" placeholder="Otomatis jika tarif berlaku"><div class="hint" id="dynamicHint">Dipilih dari kategori utama.</div></div>
 <div class="field"><label for="dynamicCap">Batas komisi dinamis per unit (Rp)</label><input id="dynamicCap" type="number" min="0" value="60000"></div><div class="field" id="mallFeeBaseWrap"><label for="mallFeeBase">Dasar Mall Fee per unit (Rp, opsional)</label><input id="mallFeeBase" type="number" min="0" placeholder="Gunakan estimasi otomatis"><div class="hint">Untuk toko Mall, isi nilai pembayaran pelanggan setelah refund bila diketahui.</div></div>
@@ -49,7 +50,7 @@ details{border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin
 <div class="field"><label for="packaging">Biaya kemasan per pesanan (Rp)</label><input id="packaging" type="number" min="0" value="0"></div>
 <div class="field"><label for="ads">Biaya iklan per pesanan (Rp)</label><input id="ads" type="number" min="0" value="0"></div><div class="field"><label for="additionalCost">Pajak / biaya tambahan per pesanan (Rp)</label><input id="additionalCost" type="number" min="0" value="0"><div class="hint">Contoh PPh 22 jika memang dipungut.</div></div>
 <div class="field full"><div class="checkline"><input id="preOrder" type="checkbox"><label for="preOrder">Produk Pre-order (biaya layanan 3%)</label></div></div><div class="field full"><div class="checkline"><input id="processingExempt" type="checkbox"><label for="processingExempt">Toko masih memenuhi pembebasan biaya proses untuk 50 pesanan pertama</label></div></div>
-</div>
+</div></details>
 <div id="manualConfirmWrap" class="field full" hidden style="margin-top:10px"><div class="checkline"><input id="manualConfirm" type="checkbox"><label for="manualConfirm">Saya sudah mencocokkan tarif platform, komisi dinamis, dan batasnya dengan Seller Center untuk tanggal transaksi ini.</label></div></div>
 </div>
 <div class="section"><div class="section-title">04 · Target keuntungan</div><div class="grid">
