@@ -1,0 +1,21 @@
+name: Validate Product 02 - TikTok Shop
+on:
+  push:
+    branches:
+      - product-02-tiktok-shop
+  pull_request:
+    branches:
+      - ce-cuan-marketplace-redesign
+      - main
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run automated tests
+        run: npm test
+      - name: Build production package
+        run: npm run build
