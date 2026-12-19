@@ -37,9 +37,9 @@ const LOCAL_L1 = {
   "Office Equipment & Supplies":"Peralatan dan Perlengkapan Kantor"
 };
 const LOCAL_SEARCH = {
-  "alas kaki":"shoes","baju wanita":"womenswear","pakaian wanita":"womenswear",
+  "alas kaki":"shoes","sepatu wanita":"shoes womens","sepatu pria":"shoes mens","sepatu olahraga":"sports shoes","sandal wanita":"shoes womens","sandal pria":"shoes mens","baju wanita":"womenswear","pakaian wanita":"womenswear",
   "baju pria":"menswear","pakaian pria":"menswear","fashion muslim":"muslim fashion",
-  "hijab":"muslim fashion","tas":"luggage bags","koper":"luggage bags",
+  "hijab":"muslim fashion","tas":"luggage bags","koper":"luggage bags","celana wanita":"womenswear","dress":"womenswear","kaos pria":"menswear","baju anak":"kids fashion",
   "elektronik":"phones electronics","hp":"phones electronics","handphone":"phones electronics",
   "laptop":"computers office equipment","komputer":"computers office equipment",
   "perabot":"home textiles furnishings","kecantikan":"beauty personal care",
