@@ -98,6 +98,7 @@ function selectCategory(row,clearSearch=true){
  const mall=$("storeType").value==="Mall";
  if(rates.scheduleValid){$("platformRate").value=mall?(rates.mallPlatformRate??""):(rates.platformRate??"");$("dynamicRate").value=rates.dynamicRate??"";$("dynamicCap").value=rates.dynamicCap??60000;}
  else{$("platformRate").value="";$("dynamicRate").value="";$("dynamicCap").value="";$("manualConfirm").checked=false;}
+ if(typeof calculate==="function") calculate();
 }
 $("categorySearch").addEventListener("input",()=>{
  const found=searchTikTokCategories($("categorySearch").value,rows,9),box=$("matches");
