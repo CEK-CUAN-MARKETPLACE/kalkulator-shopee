@@ -40,6 +40,6 @@ test("local data protection includes backup, restore and CSV template workflow",
 });
 
 test("the app discloses that it does not connect automatically to platform accounts", () => {
-  assert.match(html, /Tidak terhubung otomatis ke akun Shopee atau TikTok Shop/);
+  assert.match(html, /Tidak mengambil data otomatis dari Shopee atau TikTok Shop/);
   assert.match(html, /Data tersimpan di browser/);
 });
