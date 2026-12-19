@@ -52,7 +52,7 @@ export function calculateTikTokOrder({
   const growth = money(growthXtraPercent);
   const rates = getTikTokRates(row, dynamicRows, transactionDate);
   const platformDefault = storeType === "Mall" ? rates.mallPlatformRate : rates.platformRate;
-  const platformRate = manualPlatformRate === "" || manualPlatformRate == null ? platformDefault : money(manualPlatformRate);
+  const platformBaseRate = manualPlatformRate === "" || manualPlatformRate == null ? platformDefault : money(manualPlatformRate);\n  const platformRate = platformBaseRate == null ? null : Math.max(0, platformBaseRate - savings);
   const dynamicRate = manualDynamicRate === "" || manualDynamicRate == null ? rates.dynamicRate : money(manualDynamicRate);
   const dynamicCap = manualDynamicCap === "" || manualDynamicCap == null ? rates.dynamicCap : money(manualDynamicCap);
   const mallRate = manualMallRate === "" || manualMallRate == null ? 1.8 : money(manualMallRate);
@@ -60,7 +60,7 @@ export function calculateTikTokOrder({
   if (!row) return {ok:false,error:"Pilih kategori produk terlebih dahulu."};
   if (unitPrice <= 0 || unitHpp <= 0) return {ok:false,error:"Isi harga jual dan HPP/modal per unit."};
   if (platformRate == null || dynamicRate == null || dynamicCap == null) return {ok:false,error:"Tarif setelah 22 Desember 2026 belum terverifikasi. Isi komisi platform, komisi dinamis, dan batas komisi dinamis dari Seller Center."};
-  if ([platformRate,dynamicRate,affiliate,growth,mallRate].some(v => v < 0 || v > 100)) return {ok:false,error:"Persentase harus berada di antara 0% dan 100%."};
+  if ([platformBaseRate,dynamicRate,affiliate,growth,savings,mallRate].some(v => v != null && (v < 0 || v > 100))) return {ok:false,error:"Persentase harus berada di antara 0% dan 100%."};
 
   const items = [];
   const add = (name, amount, note) => items.push({name,amount:Math.round(amount),note});
@@ -70,15 +70,15 @@ export function calculateTikTokOrder({
   if (growth > 0) add("Growth Xtra (input manual)", totalBase * growth / 100, growth + "% sesuai biaya efektif yang terlihat di Seller Center");
   if (preOrder) add("Biaya layanan Pre-order", totalBase * 3 / 100, "3% dari harga setelah diskon seller");
   if (affiliate > 0) add("Komisi affiliate", totalBase * affiliate / 100, affiliate + "% dari harga setelah diskon seller");
-  add("Biaya pemrosesan pesanan", money(processingFee), "Per pesanan, bukan per unit");
-  if (money(logisticsFee) > 0) add("Biaya layanan logistik", money(logisticsFee), "Input manual per pesanan sesuai Seller Center");
+  add("Biaya pemrosesan pesanan", processingFeeExempt ? 0 : money(processingFee), processingFeeExempt ? "Dianggap bebas biaya untuk 50 pesanan pertama yang memenuhi syarat" : "Rp1.250 per pesanan, bukan per unit");
+  if (money(logisticsFee) > 0) add("Biaya layanan logistik", money(logisticsFee), "Input manual per pesanan sesuai Seller Center");\n  if (money(additionalCostPerOrder) > 0) add("Pajak / biaya tambahan", money(additionalCostPerOrder), "Input manual per pesanan, misalnya PPh 22 jika benar-benar dipungut");
   const feeTotal = items.reduce((s,x)=>s+x.amount,0);
   const payout = Math.max(0,totalBase-feeTotal);
   const totalHpp = unitHpp * qty;
   const profitBeforeAds = payout-totalHpp-packaging;
   const profit = profitBeforeAds-ads;
   const marginPercent = totalBase > 0 ? profit/totalBase*100 : 0;
-  return {ok:true,qty,unitPrice,sellerDiscount:discount,totalBase,platformRate,dynamicRate,dynamicCap,items,feeTotal,payout,totalHpp,packagingCost:packaging,adCostPerOrder:ads,profitBeforeAds,profit,marginPercent,sourceNote:rates.sourceNote};
+  return {ok:true,qty,unitPrice,sellerDiscount:discount,totalBase,platformRate,platformBaseRate,platformSavingsPercent:savings,dynamicRate,dynamicCap,items,feeTotal,payout,totalHpp,packagingCost:packaging,adCostPerOrder:ads,profitBeforeAds,profit,marginPercent,sourceNote:rates.sourceNote};
 }
 
 export function recommendTikTokPrice(options) {
