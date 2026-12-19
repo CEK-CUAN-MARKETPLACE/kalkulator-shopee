@@ -28,7 +28,8 @@ jobs:
           for (const file of ['produk-01-shopee/index.html', 'produk-01-shopee/panduan.html']) {
             const html = fs.readFileSync(file, 'utf8');
             if (!html.includes('<!doctype html>') || !html.includes('</html>')) throw new Error('Invalid HTML shell: ' + file);
-            for (const match of html.matchAll(/<script>([\\s\\S]*?)</script>/g)) new Function(match[1]);
+            const scripts = html.split('<script>').slice(1).map(part => part.split('</script>')[0]);
+            for (const script of scripts) new Function(script);
             console.log('Validated ' + file);
           }
           const built = 'dist/produk-01-shopee/index.html';

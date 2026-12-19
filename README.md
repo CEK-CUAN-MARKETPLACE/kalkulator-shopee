@@ -21,6 +21,12 @@ Subdomain `workers.dev` akun masih dalam proses rebranding. Jangan salin URL sem
 
 Produk Shopee mandiri dibangun di folder `produk-01-shopee/`. Tarif administrasi kategori harus diisi dari Seller Centre; lihat dokumentasi sumber tarif sebelum menggunakan angka.
 
+## Produk 02 — CEK CUAN TikTok Shop Calculator
+
+- [Buka aplikasi TikTok Shop Calculator](./produk-02-tiktok-shop/index.html)
+- [Panduan pengguna](./produk-02-tiktok-shop/panduan.html)
+- Status: prototipe awal; tarif 22 Desember 2026 dan QA akhir masih perlu diverifikasi.
+
 ## Produk 01 — CEK CUAN Shopee Seller Profit Kit
 
 - [Buka aplikasi](./produk-01-shopee/index.html)
