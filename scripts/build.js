@@ -30,7 +30,8 @@ const appFiles = [
   "produk-01-shopee/bonus/bank-hook-konten-seller.md",
   "produk-02-tiktok-shop/index.html",
   "produk-02-tiktok-shop/calculator-core.mjs",
-  "produk-02-tiktok-shop/panduan.html"
+  "produk-02-tiktok-shop/panduan.html",
+  "produk-03-uang-usaha/index.html"
 ];
 
 for (const relativePath of appFiles) {
