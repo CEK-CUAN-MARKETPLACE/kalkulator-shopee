@@ -11,7 +11,12 @@ test("Indonesian keyword finds English official category row",()=>{
  assert.match(formatTikTokCategory(found[0].row),/^Sepatu/);
 });
 
-test("Indonesian multiword keyword finds women shoes",()=>{\n const found=searchTikTokCategories("sepatu wanita",[row]);\n assert.equal(found.length,1);\n});\n\ntest("calculates pre-22 December fee schedule and order-level fees",()=>{
+test("Indonesian multiword keyword finds women shoes",()=>{
+ const found=searchTikTokCategories("sepatu wanita",[row]);
+ assert.equal(found.length,1);
+});
+
+test("calculates pre-22 December fee schedule and order-level fees",()=>{
  const r=calculateTikTokOrder({row,dynamicRows,transactionDate:"2026-12-21",price:100000,hpp:50000,quantity:2,sellerDiscount:5000,logisticsFee:1000});
  assert.equal(r.ok,true);
  assert.equal(r.totalBase,190000);
@@ -36,7 +41,13 @@ test("uses manual rates and cap for post-change transactions",()=>{
  assert.equal(r.items.find(x=>x.name==="Komisi dinamis").amount,6000);
 });
 
-test("dynamic commission cap is applied per unit, not once per order",()=>{\n const r=calculateTikTokOrder({row,dynamicRows,transactionDate:"2026-12-21",price:1000000,hpp:500000,quantity:2});\n assert.equal(r.ok,true);\n assert.equal(r.items.find(x=>x.name==="Komisi dinamis").amount,120000);\n});\n\ntest("recommends a price that reaches target profit",()=>{
+test("dynamic commission cap is applied per unit, not once per order",()=>{
+ const r=calculateTikTokOrder({row,dynamicRows,transactionDate:"2026-12-21",price:1000000,hpp:500000,quantity:2});
+ assert.equal(r.ok,true);
+ assert.equal(r.items.find(x=>x.name==="Komisi dinamis").amount,120000);
+});
+
+test("recommends a price that reaches target profit",()=>{
  const options={row,dynamicRows,transactionDate:"2026-12-21",hpp:50000,quantity:1,sellerDiscount:0,logisticsFee:0,packagingCost:0,adCostPerOrder:0,affiliatePercent:0,growthXtraPercent:0,preOrder:false};
  const price=recommendTikTokPrice({...options,targetProfitPercent:30,rounding:1000});
  assert.ok(price>50000);
