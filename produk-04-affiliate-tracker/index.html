@@ -83,16 +83,16 @@ function load(){try{return JSON.parse(localStorage.getItem(KEY))||{commissions:[
 function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
 const $=id=>document.getElementById(id);
 const money=n=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(n)||0);
-const dateNow=()=>new Date().toISOString().slice(0,10);
+const dateNow=()=>localISO(new Date());
 const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const paid=x=>Number(x.gross||0)-Number(x.deduct||0);
 function toast(t){$("toast").textContent=t;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2400)}
-function monthRange(mode){const d=new Date();let start,end;if(mode==="all")return[null,null];if(mode==="last"){start=new Date(d.getFullYear(),d.getMonth()-1,1);end=new Date(d.getFullYear(),d.getMonth(),0)}else{start=new Date(d.getFullYear(),d.getMonth(),1);end=new Date(d.getFullYear(),d.getMonth()+1,0)}return[start.toISOString().slice(0,10),end.toISOString().slice(0,10)]}
+function localISO(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}function monthRange(mode){const d=new Date();let start,end;if(mode==="all")return[null,null];if(mode==="last"){start=new Date(d.getFullYear(),d.getMonth()-1,1);end=new Date(d.getFullYear(),d.getMonth(),0)}else{start=new Date(d.getFullYear(),d.getMonth(),1);end=new Date(d.getFullYear(),d.getMonth()+1,0)}return[localISO(start),localISO(end)]}
 function filtered(){const [a,b]=monthRange($("period")?.value||"month"),p=$("platformFilter")?.value||"all";return db.commissions.filter(x=>(!a||x.date>=a&&x.date<=b)&&(p==="all"||x.platform===p))}
 function statusText(s){return({estimasi:"Estimasi",pending:"Menunggu validasi",approved:"Disetujui",paid:"Dibayar",cancel:"Batal / Refund"})[s]||s}
 function badge(s){return '<span class="pill '+s+'">'+statusText(s)+'</span>'}
-function renderDashboard(){const a=filtered(),valid=a.filter(x=>x.status!=="cancel"),sum=(xs)=>xs.reduce((n,x)=>n+paid(x),0),est=sum(valid.filter(x=>["estimasi","pending"].includes(x.status))),approved=sum(valid.filter(x=>x.status==="approved")),paidSum=sum(valid.filter(x=>x.status==="paid")),gross=sum(valid),cost=db.expenses.filter(x=>{const[r1,r2]=monthRange($("period")?.value||"month");return(!r1||x.date>=r1&&x.date<=r2)}).reduce((n,x)=>n+Number(x.amount||0),0),net=paidSum-cost;
+function renderDashboard(){const a=filtered(),valid=a.filter(x=>x.status!=="cancel"),sum=(xs)=>xs.reduce((n,x)=>n+paid(x),0),est=sum(valid.filter(x=>["estimasi","pending"].includes(x.status))),approved=sum(valid.filter(x=>x.status==="approved")),[payFrom,payTo]=monthRange($("period")?.value||"month"),platform=$("platformFilter")?.value||"all",paidRows=db.commissions.filter(x=>x.status==="paid"&&(platform==="all"||x.platform===platform)&&(!payFrom||((x.paidDate||x.date)>=payFrom&&(x.paidDate||x.date)<=payTo))),paidSum=sum(paidRows),gross=sum(valid),cost=db.expenses.filter(x=>(platform==="all"||x.platform==="Umum"||x.platform===platform)&&(!payFrom||x.date>=payFrom&&x.date<=payTo)).reduce((n,x)=>n+Number(x.amount||0),0),net=paidSum-cost;
 $("metrics").innerHTML=[
 ["Estimasi & menunggu",money(est),"Belum final","gold"],
 ["Komisi disetujui",money(approved),"Belum dicairkan","green"],
