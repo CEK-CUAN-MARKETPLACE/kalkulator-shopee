@@ -55,6 +55,12 @@ test("recommends a price that reaches target profit",()=>{
  assert.ok(r.ok && r.profit>=15000);
 });
 
+test("Mall service fee cap is applied per unit",()=>{
+ const r=calculateTikTokOrder({row,dynamicRows,transactionDate:"2026-12-21",storeType:"Mall",price:5000000,hpp:1000000,quantity:2,mallFeeBasePerUnit:5000000,manualMallRate:1.8});
+ assert.equal(r.ok,true);
+ assert.equal(r.items.find(x=>x.name==="Biaya layanan Mall").amount,100000);
+});
+
 test("Mall price recommendation recalculates estimated Mall fee as price changes",()=>{
  const options={row,dynamicRows,transactionDate:"2026-12-21",storeType:"Mall",hpp:50000,quantity:1,mallFeeBasePerUnit:60000,targetProfitPercent:30,rounding:1000};
  const price=recommendTikTokPrice(options);
