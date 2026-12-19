@@ -106,7 +106,8 @@ $("categorySearch").addEventListener("input",()=>{
  box.querySelectorAll("button").forEach((b,i)=>b.addEventListener("click",()=>selectCategory(found[i].row)));
 });
 $("transactionDate").addEventListener("change",refreshSchedule);
-function updateMallFeeInput(){$("mallFeeBaseWrap").hidden=$("storeType").value!=="Mall";}\n$("storeType").addEventListener("change",()=>{if(selectedRow)selectCategory(selectedRow,false);updateMallFeeInput();});
+function updateMallFeeInput(){$("mallFeeBaseWrap").hidden=$("storeType").value!=="Mall";}
+$("storeType").addEventListener("change",()=>{if(selectedRow)selectCategory(selectedRow,false);updateMallFeeInput();});
 function options(){
  return {row:selectedRow,dynamicRows,transactionDate:$("transactionDate").value,storeType:$("storeType").value,price:val("price"),hpp:val("hpp"),quantity:val("qty"),sellerDiscount:val("discount"),packagingCost:val("packaging"),adCostPerOrder:val("ads"),affiliatePercent:val("affiliate"),growthXtraPercent:val("growth"),platformSavingsPercent:val("platformSavings"),preOrder:$("preOrder").checked,processingFeeExempt:$("processingExempt").checked,additionalCostPerOrder:val("additionalCost"),logisticsFee:val("logistics"),manualPlatformRate:$("platformRate").value,manualDynamicRate:$("dynamicRate").value,manualDynamicCap:$("dynamicCap").value,mallFeeBasePerUnit:$("mallFeeBase").value};
 }
@@ -123,5 +124,6 @@ $("calculate").addEventListener("click",()=>{
  $("resultNote").textContent=r.sourceNote+(val("logistics")>0?" Biaya logistik memakai angka manual.":" Biaya logistik belum dimasukkan, sehingga profit dapat lebih tinggi dari hasil aktual.")+(opt.storeType==="Mall"&&$("mallFeeBase").value===""?" Dasar Mall Fee memakai pendekatan harga setelah diskon seller; cocokkan dengan settlement.":"");
 });
 $("reset").addEventListener("click",()=>{["price","hpp","discount","qty","logistics","growth","platformSavings","affiliate","packaging","ads","additionalCost","mallFeeBase"].forEach((id)=>$(id).value=({price:100000,hpp:50000,discount:0,qty:1,logistics:0,growth:0,platformSavings:0,affiliate:0,packaging:0,ads:0,additionalCost:0,mallFeeBase:""})[id]);$("preOrder").checked=false;$("processingExempt").checked=false;$("manualConfirm").checked=false;$("categorySearch").value="";$("selectedCategory").textContent="Belum ada kategori dipilih.";$("matches").style.display="none";selectedRow=null;$("platformRate").value="";$("dynamicRate").value="";$("empty").hidden=false;$("empty").innerHTML="<b>Siap cek keuntungan?</b><p>Pilih kategori, isi harga dan modal, lalu tekan Hitung profit.</p>";$("results").hidden=true;$("status").textContent="MENUNGGU INPUT";refreshSchedule();});
+updateMallFeeInput();
 refreshSchedule();
 </script></body></html>
