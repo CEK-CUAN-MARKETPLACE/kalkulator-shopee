@@ -95,3 +95,12 @@ Input diproses di browser. Tidak ada sinkronisasi profil atau data antarperangka
 - [Riset profil dan biaya marketplace](./RISET-PROFIL-DAN-BIAYA-MARKETPLACE.md)
 - [Referensi tarif Shopee](./REFERENSI-TARIF-SHOPEE.md)
 - [Audit teknis](./AUDIT-TEKNIS.md)
+
+
+## Produk 05 — CEK CUAN Seller Financial Management
+
+- [Buka aplikasi](./produk-05-seller-financial-management/index.html)
+- [Panduan pengguna](./produk-05-seller-financial-management/panduan.html)
+- Fokus: rekonsiliasi laporan pesanan dan dana yang sudah dilepas, HPP per SKU, biaya usaha di luar marketplace, serta simulasi alokasi laba.
+- Mendukung Shopee dan TikTok Shop. Impor dilakukan dari file CSV/XLSX yang diekspor seller; tidak ada koneksi otomatis ke akun marketplace.
+- Data disimpan lokal di browser/perangkat dan harus di-backup secara berkala.
