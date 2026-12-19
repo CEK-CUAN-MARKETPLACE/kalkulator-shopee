@@ -4,7 +4,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 
 const html = fs.readFileSync(new URL("../produk-04-affiliate-tracker/index.html", import.meta.url), "utf8");
-const script = html.match(/<script>([\\s\\S]*?)<\\/script>/)?.[1];
+const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
 
 test("affiliate tracker page has its core creator-facing identity", () => {
   assert.match(html, /CEK CUAN AFFILIATE TRACKER/);
