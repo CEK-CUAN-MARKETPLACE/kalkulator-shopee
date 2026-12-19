@@ -3,7 +3,7 @@ export const LEGACY_VALID_THROUGH = "2026-12-21";
 const money = (v) => Math.max(0, Number.isFinite(Number(v)) ? Number(v) : 0);
 const norm = (v) => String(v ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 
-export function searchTikTokCategories(query, rows = [], limit = 10) {
+export function formatTikTokCategory(row) {\n  if (!row) return "";\n  return [LOCAL_L1[row.categoryL1] || row.categoryL1,row.categoryL2,row.categoryL3].filter(x => x && x !== "—").join(" › ");\n}\n\nexport function searchTikTokCategories(query, rows = [], limit = 10) {
   const q = norm(query);
   if (q.length < 2) return [];
   const tokens = q.split(" ");
