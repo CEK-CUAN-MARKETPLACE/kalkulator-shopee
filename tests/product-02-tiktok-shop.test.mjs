@@ -55,6 +55,14 @@ test("recommends a price that reaches target profit",()=>{
  assert.ok(r.ok && r.profit>=15000);
 });
 
+test("Mall price recommendation recalculates estimated Mall fee as price changes",()=>{
+ const options={row,dynamicRows,transactionDate:"2026-12-21",storeType:"Mall",hpp:50000,quantity:1,mallFeeBasePerUnit:60000,targetProfitPercent:30,rounding:1000};
+ const price=recommendTikTokPrice(options);
+ assert.ok(price>50000);
+ const result=calculateTikTokOrder({...options,price,mallFeeBasePerUnit:null});
+ assert.ok(result.ok && result.profit>=15000);
+});
+
 test("separates platform commission savings from Growth Xtra fee and first-50 order exemption",()=>{
  const r=calculateTikTokOrder({row,dynamicRows,transactionDate:"2026-12-21",price:100000,hpp:50000,platformSavingsPercent:2,growthXtraPercent:3,processingFeeExempt:true});
  assert.equal(r.ok,true);
