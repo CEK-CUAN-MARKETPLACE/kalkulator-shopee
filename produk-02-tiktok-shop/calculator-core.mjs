@@ -144,7 +144,7 @@ export function calculateTikTokOrder({
   const feeTotal = items.reduce((s,x)=>s+x.amount,0);
   const affiliateFee = items.find(x => x.name === "Komisi affiliate")?.amount || 0;
   const profitBeforeAffiliate = totalBase - (feeTotal - affiliateFee) - totalHpp - packaging - ads;
-  const maxSafeAffiliatePercent = totalBase > 0 ? Math.max(0, profitBeforeAffiliate / totalBase * 100) : 0;
+  const maxSafeAffiliatePercent = totalBase > 0 ? Math.min(100, Math.max(0, profitBeforeAffiliate / totalBase * 100)) : 0;
   const payout = Math.max(0,totalBase-feeTotal);
   const profitBeforeAds = payout-totalHpp-packaging;
   const profit = profitBeforeAds-ads;
