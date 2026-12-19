@@ -8,9 +8,9 @@ export function searchTikTokCategories(query, rows = [], limit = 10) {
   if (q.length < 2) return [];
   const tokens = q.split(" ");
   return rows.map(row => {
-    const label = [row.categoryL1,row.categoryL2,row.categoryL3].filter(x => x && x !== "—").join(" › ");
-    const hay = norm([row.categoryL1,row.categoryL2,row.categoryL3].join(" "));
-    if (!tokens.every(t => hay.includes(t))) return null;
+    const label = [LOCAL_L1[row.categoryL1] || row.categoryL1,row.categoryL2,row.categoryL3].filter(x => x && x !== "—").join(" › ");
+    const local = LOCAL_L1[row.categoryL1] || row.categoryL1;\n    const expanded = LOCAL_SEARCH[q] || q;\n    const hay = norm([row.categoryL1,local,row.categoryL2,row.categoryL3].join(" "));
+    const searchTokens = norm(expanded).split(" ");\n    if (!tokens.every(t => hay.includes(t)) && !searchTokens.every(t => hay.includes(t))) return null;
     const leaf = norm(row.categoryL3 || row.categoryL2 || row.categoryL1);
     const score = (leaf === q ? 120 : leaf.startsWith(q) ? 90 : leaf.includes(q) ? 60 : 0) + tokens.length * 10;
     return {row,label,score};
