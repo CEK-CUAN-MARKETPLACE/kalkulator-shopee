@@ -81,7 +81,7 @@ const rows=platformData?.rows||[],dynamicRows=dynamicData?.rates||[];
 function refreshSchedule(){
  const date=$("transactionDate").value||today(),valid=date<="2026-12-21";
  $("scheduleAlert").hidden=valid;
- if(!valid){$("advancedFees").open=true;$("dynamicCap").value="";$("scheduleAlert").innerHTML="<strong>Perhatian: tarif berubah mulai 22 Desember 2026.</strong>Database lama hanya berlaku sampai 21 Desember. Isi komisi platform, komisi dinamis, dan batas komisi dinamis sesuai Seller Center. Tarif lama tidak akan dipakai otomatis.";}
+ if(!valid){$("advancedFees").open=true;$("manualConfirm").checked=false;$("dynamicCap").value="";$("scheduleAlert").innerHTML="<strong>Perhatian: tarif berubah mulai 22 Desember 2026.</strong>Database lama hanya berlaku sampai 21 Desember. Isi komisi platform, komisi dinamis, dan batas komisi dinamis sesuai Seller Center. Tarif lama tidak akan dipakai otomatis.";}
  $("manualConfirmWrap").hidden=valid;
  $("platformHint").textContent=valid?"Tarif referensi sesuai kategori; bisa dikoreksi manual.":"Wajib isi tarif baru dari Seller Center.";
  $("dynamicHint").textContent=valid?"Tarif referensi kategori utama; bisa dikoreksi manual.":"Wajib isi tarif baru dari Seller Center.";
@@ -97,7 +97,7 @@ function selectCategory(row,clearSearch=true){
  const rates=getTikTokRates(row,dynamicRows,$("transactionDate").value||today());
  const mall=$("storeType").value==="Mall";
  if(rates.scheduleValid){$("platformRate").value=mall?(rates.mallPlatformRate??""):(rates.platformRate??"");$("dynamicRate").value=rates.dynamicRate??"";$("dynamicCap").value=rates.dynamicCap??60000;}
- else{$("platformRate").value="";$("dynamicRate").value="";$("dynamicCap").value="";}
+ else{$("platformRate").value="";$("dynamicRate").value="";$("dynamicCap").value="";$("manualConfirm").checked=false;}
 }
 $("categorySearch").addEventListener("input",()=>{
  const found=searchTikTokCategories($("categorySearch").value,rows,9),box=$("matches");
