@@ -53,9 +53,11 @@ details{border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin
 <div class="section"><div class="section-title">2. Harga & modal</div><div class="grid">
 <div class="field"><label for="price">Harga jual per unit (Rp)</label><input id="price" type="number" min="0" placeholder="Masukkan harga jual"></div>
 <div class="field"><label for="hpp">Modal / HPP per unit (Rp)</label><input id="hpp" type="number" min="0" placeholder="Masukkan modal per unit"></div>
+<div class="field"><label for="qty">Jumlah unit per pesanan</label><input id="qty" type="number" min="1" step="1" value="1"></div>
+<div class="field"><label for="discount">Diskon dari penjual (Rp)</label><input id="discount" type="number" min="0" value="0"><div class="hint">Isi 0 jika tidak ada diskon.</div></div>
 
 </div></div>
-<div class="section" style="display:none"><div class="section-title">03 · Pengaturan biaya</div><div class="grid">
+<div class="section"><details><summary>Pengaturan biaya lanjutan (opsional)</summary><div class="section-title">03 · Pengaturan biaya</div><div class="grid">
 <div class="field"><label for="storeType">Jenis toko</label><select id="storeType"><option value="Marketplace">Marketplace / Non-Mall</option><option value="Mall">TikTok Shop Mall</option></select></div>
 <div class="field"><label for="transactionDate">Tanggal transaksi</label><input id="transactionDate" type="date" value="2026-12-19"></div>
 </div><details id="advancedFees"><summary>Pengaturan tarif dan biaya tambahan (opsional)</summary><div class="grid">
@@ -71,10 +73,10 @@ details{border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin
 </div></details>
 <div id="manualConfirmWrap" class="field full" hidden style="margin-top:10px"><div class="checkline"><input id="manualConfirm" type="checkbox"><label for="manualConfirm">Saya sudah mencocokkan tarif platform, komisi dinamis, dan batasnya dengan Seller Center untuk tanggal transaksi ini.</label></div></div>
 </div>
-<div class="section" style="display:none"><div class="section-title">04 · Target keuntungan</div><div class="grid">
+<div class="section"><details><summary>Target keuntungan & pembulatan harga</summary><div class="section-title">04 · Target keuntungan</div><div class="grid">
 <div class="field"><label for="target">Target profit dari modal (%)</label><select id="target"><option value="20">20%</option><option value="30" selected>30%</option><option value="40">40%</option><option value="50">50%</option></select></div>
 <div class="field"><label for="rounding">Pembulatan harga saran</label><select id="rounding"><option value="500">Rp500</option><option value="1000" selected>Rp1.000</option><option value="5000">Rp5.000</option></select></div>
-</div></div>
+</div></details></div>
 <div class="actions"><button class="secondary" id="reset">Reset</button></div><p class="hint">Tidak perlu tekan tombol hitung. Hasil muncul otomatis setelah kategori, harga jual, dan modal diisi.</p>
 <div class="note">Catatan: satu simulasi menghitung satu SKU dalam satu pesanan. Tarif logistik dimasukkan manual karena bergantung pada rute, layanan, dan berat paket.</div>
 </section>
@@ -138,16 +140,17 @@ function calculate(){
  const opt=options();
  if(opt.transactionDate>"2026-12-21"&&!$("manualConfirm").checked){showError("Centang konfirmasi setelah tarif dan batas komisi dicocokkan dengan Seller Center.");return;}
  const r=calculateTikTokOrder(opt);if(!r.ok){showError(r.error);return;}lastResult=r;
- const target=30,suggest=recommendTikTokPrice({...opt,targetProfitPercent:target,rounding:1000});
+ const target=val("target")||30,suggest=recommendTikTokPrice({...opt,targetProfitPercent:target,rounding:val("rounding")||1000});
  $("empty").hidden=true;$("results").hidden=false;$("status").textContent=r.profit>=0?"PROFIT POSITIF":"PROFIT NEGATIF";$("status").classList.remove("bad");
  $("profitValue").textContent=money(r.profit);$("profitSub").textContent="Profit untuk "+r.qty+" unit dalam satu pesanan.";
  $("payoutValue").textContent=money(r.payout);$("feeValue").textContent=money(r.feeTotal);$("marginValue").textContent=r.marginPercent.toFixed(2).replace(".",",")+"%";$("hppValue").textContent=money(r.totalHpp);$("affiliateSafeValue").textContent=r.maxSafeAffiliatePercent.toFixed(2).replace(".",",")+"%";$("suggestValue").textContent=suggest?money(suggest):"Belum dapat dihitung";
  $("feeRows").innerHTML=r.items.map(x=>'<div class="fee"><div>'+x.name+'<small>'+x.note+'</small></div><b>'+money(x.amount)+'</b></div>').join("")+'<div class="fee"><b>Total biaya marketplace</b><b>'+money(r.feeTotal)+'</b></div>';
  $("resultNote").textContent=r.sourceNote+(val("logistics")>0?" Biaya logistik memakai angka manual.":" Biaya logistik belum dimasukkan, sehingga profit dapat lebih tinggi dari hasil aktual.")+(opt.storeType==="Mall"&&$("mallFeeBase").value===""?" Dasar Mall Fee memakai pendekatan harga setelah diskon seller; cocokkan dengan settlement.":"");
 }
-["price","hpp"].forEach(id=>$(id).addEventListener("input",calculate));
+["price","hpp","qty","discount"].forEach(id=>$(id).addEventListener("input",calculate));
+["storeType","platformRate","dynamicRate","dynamicCap","mallRate","processingFee","preOrderRate","mallFeeBase","logistics","growth","platformSavings","affiliate","packaging","ads","additionalCost","target","rounding","preOrder","processingExempt","manualConfirm"].forEach(id=>{const el=$(id);if(el)el.addEventListener("input",calculate);});
 $("categorySearch").addEventListener("change",()=>{if(selectedRow)calculate();});
-$("reset").addEventListener("click",()=>{["price","hpp","discount","qty","logistics","growth","platformSavings","affiliate","packaging","ads","additionalCost","mallFeeBase","mallRate","processingFee","preOrderRate"].forEach((id)=>$(id).value=({price:"",hpp:"",discount:0,qty:1,logistics:0,growth:0,platformSavings:0,affiliate:0,packaging:0,ads:0,additionalCost:0,mallFeeBase:"",mallRate:1.8,processingFee:1250,preOrderRate:3})[id]);$("preOrder").checked=false;$("processingExempt").checked=false;$("manualConfirm").checked=false;$("categorySearch").value="";$("selectedCategory").textContent="Belum ada kategori dipilih.";$("matches").style.display="none";selectedRow=null;$("platformRate").value="";$("dynamicRate").value="";$("empty").hidden=false;$("empty").innerHTML="<b>Siap cek keuntungan?</b><p>Pilih kategori, isi harga dan modal, lalu tekan Hitung profit.</p>";$("results").hidden=true;$("status").textContent="MENUNGGU INPUT";refreshSchedule();});
+$("reset").addEventListener("click",()=>{["price","hpp","discount","qty","logistics","growth","platformSavings","affiliate","packaging","ads","additionalCost","mallFeeBase","mallRate","processingFee","preOrderRate"].forEach((id)=>{const el=$(id);if(el)el.value=({price:"",hpp:"",discount:0,qty:1,logistics:0,growth:0,platformSavings:0,affiliate:0,packaging:0,ads:0,additionalCost:0,mallFeeBase:"",mallRate:1.8,processingFee:1250,preOrderRate:3})[id];});$("preOrder").checked=false;$("processingExempt").checked=false;$("manualConfirm").checked=false;$("categorySearch").value="";$("selectedCategory").textContent="Belum ada kategori dipilih.";$("matches").style.display="none";selectedRow=null;$("platformRate").value="";$("dynamicRate").value="";$("empty").hidden=false;$("empty").innerHTML="<b>Siap cek keuntungan?</b><p>Pilih kategori, isi harga dan modal, dan hasil akan muncul otomatis.</p>";$("results").hidden=true;$("status").textContent="MENUNGGU INPUT";refreshSchedule();});
 updateMallFeeInput();
 refreshSchedule();
 </script></body></html>
