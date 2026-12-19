@@ -70,7 +70,7 @@ input,select{width:100%;border:1px solid #ccd7e3;border-radius:10px;background:#
 <footer>© CEK CUAN MARKETPLACE · Alat bantu independen, bukan aplikasi resmi atau afiliasi TikTok Shop by Tokopedia.</footer>
 </main>
 <script type="module">
-import {searchTikTokCategories,getTikTokRates,calculateTikTokOrder,recommendTikTokPrice} from "./calculator-core.mjs";
+import {searchTikTokCategories,formatTikTokCategory,getTikTokRates,calculateTikTokOrder,recommendTikTokPrice} from "./calculator-core.mjs";
 const $=id=>document.getElementById(id), money=n=>"Rp"+Math.round(Number(n)||0).toLocaleString("id-ID"), val=id=>Number($(id).value)||0;
 let platformData=null,dynamicData=null,selectedRow=null,lastResult=null;
 const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
@@ -80,7 +80,7 @@ const rows=platformData?.rows||[],dynamicRows=dynamicData?.rates||[];
 function refreshSchedule(){
  const date=$("transactionDate").value||today(),valid=date<="2026-12-21";
  $("scheduleAlert").hidden=valid;
- if(!valid){$("scheduleAlert").innerHTML="<strong>Perhatian: tarif berubah mulai 22 Desember 2026.</strong>Database lama hanya berlaku sampai 21 Desember. Isi komisi platform, komisi dinamis, dan batas komisi dinamis sesuai Seller Center. Tarif lama tidak akan dipakai otomatis.";}
+ if(!valid){$("dynamicCap").value="";$("scheduleAlert").innerHTML="<strong>Perhatian: tarif berubah mulai 22 Desember 2026.</strong>Database lama hanya berlaku sampai 21 Desember. Isi komisi platform, komisi dinamis, dan batas komisi dinamis sesuai Seller Center. Tarif lama tidak akan dipakai otomatis.";}
  $("manualConfirmWrap").hidden=valid;
  $("platformHint").textContent=valid?"Tarif referensi sesuai kategori; bisa dikoreksi manual.":"Wajib isi tarif baru dari Seller Center.";
  $("dynamicHint").textContent=valid?"Tarif referensi kategori utama; bisa dikoreksi manual.":"Wajib isi tarif baru dari Seller Center.";
@@ -90,7 +90,7 @@ function refreshSchedule(){
 }
 function selectCategory(row,clearSearch=true){
  selectedRow=row;
- const label=[row.categoryL1,row.categoryL2,row.categoryL3].filter(x=>x&&x!=="—").join(" › ");
+ const label=formatTikTokCategory(row);
  $("selectedCategory").textContent=label;
  if(clearSearch){$("categorySearch").value=label;$("matches").style.display="none";}
  const rates=getTikTokRates(row,dynamicRows,$("transactionDate").value||today());
@@ -100,7 +100,7 @@ function selectCategory(row,clearSearch=true){
 }
 $("categorySearch").addEventListener("input",()=>{
  const found=searchTikTokCategories($("categorySearch").value,rows,9),box=$("matches");
- box.innerHTML=found.map((x,i)=>'<button class="match" type="button" data-i="'+i+'">'+x.row.categoryL3+'<small>'+x.row.categoryL1+' › '+x.row.categoryL2+'</small></button>').join("");
+ box.innerHTML=found.map((x,i)=>'<button class="match" type="button" data-i="'+i+'">'+x.label+'</button>').join("");
  box.style.display=found.length?"block":"none";
  box.querySelectorAll("button").forEach((b,i)=>b.addEventListener("click",()=>selectCategory(found[i].row)));
 });
