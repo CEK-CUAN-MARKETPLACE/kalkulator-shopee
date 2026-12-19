@@ -146,7 +146,7 @@ export function calculateTikTokOrder({
   const profitBeforeAds = payout-totalHpp-packaging;
   const profit = profitBeforeAds-ads;
   const marginPercent = totalBase > 0 ? profit/totalBase*100 : 0;
-  return {ok:true,qty,unitPrice,sellerDiscount:discount,totalBase,platformRate,platformBaseRate,platformSavingsPercent:savings,dynamicRate,dynamicCap,items,feeTotal,payout,totalHpp,packagingCost:packaging,adCostPerOrder:ads,profitBeforeAds,profit,marginPercent,sourceNote:rates.sourceNote};
+  return {ok:true,qty,unitPrice,sellerDiscount:discount,totalBase,platformRate,platformBaseRate,platformSavingsPercent:savings,dynamicRate,dynamicCap,items,feeTotal,payout,totalHpp,packagingCost:packaging,adCostPerOrder:ads,profitBeforeAds,profit,marginPercent,affiliateFee,profitBeforeAffiliate,maxSafeAffiliatePercent,sourceNote:rates.sourceNote};
 }
 
 export function recommendTikTokPrice(options) {
